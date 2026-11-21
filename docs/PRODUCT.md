@@ -1,0 +1,148 @@
+# Rise & Shine Morning: app spec (draft 1, waiting for approval)
+
+Working name. Based on LEM's printable **Rise & Shine Adapted Morning Work Binder** (แฟ้มกิจวัตรยามเช้าแสนสดใส):
+daily calendar, visual routines and life skills, in 3 activity levels, for special education.
+Nothing here is decided until the owner approves it.
+
+## 1. The idea
+
+The morning binder as an app for tablets. Every morning a child does the same calm routine:
+what day it is, the weather, how they feel, what happens today. The app reads every word aloud,
+checks answers gently, and lets the child grow from Level 1 to Level 3.
+
+Why an app helps, compared with paper:
+- no laminating, Velcro or lost cards
+- the app knows today's date, so it can check the answer itself
+- every word is spoken, in Thai or English
+- tracing with a finger, with guide arrows
+- the teacher or parent sees what the child did each day
+
+## 2. Who it is for
+
+- **Children:** about 4–10 years, in special education or early years, including children who
+  do not read yet. They use it.
+- **Teachers and parents:** they set it up, choose levels, and look at progress. They pay.
+- Thailand first, then Sweden and English-speaking buyers of the printable binder.
+
+## 3. Principles
+
+1. **Calm and predictable.** Same order every day. No flashing, no time pressure, no loud surprises.
+2. **Errorless when needed.** A wrong answer never says "wrong" loudly; the card slides back and the
+   right answer is hinted. The adult can turn hints up or down.
+3. **Everything spoken.** Every word and card can be heard by tapping it.
+4. **Big and simple.** Touch targets at least 64 px for children (larger than the usual 48). Few things on screen.
+5. **Private.** No account, no internet, no ads, no tracking. Everything stays on the tablet.
+6. **Grown-up things are locked.** Settings, progress and buying sit behind a grown-up lock.
+
+## 4. Features
+
+### A. Today's calendar (from the binder)
+
+| ID | Feature | What the child does |
+|---|---|---|
+| CAL-1 | Today is… | Finds today's day of the week |
+| CAL-2 | The date is… | Finds today's date number |
+| CAL-3 | The month is… | Finds the month |
+| CAL-4 | The year is… | Finds the year. In Thai the year can be shown in พ.ศ. (2569) or ค.ศ. (2026) |
+| CAL-5 | Yesterday / tomorrow (Level 3) | "Yesterday was…", "Tomorrow will be…" |
+
+### B. The 3 levels (from the binder)
+
+| ID | Level | How it works in the app |
+|---|---|---|
+| LV-1 | **Match** | The answer is shown; the child drags the same card onto it |
+| LV-2 | **Choose** | 2 to 4 cards; the child picks the right one |
+| LV-3 | **Trace & Write** | The child traces the word or number with a finger, with guide arrows |
+
+The adult chooses the level for each part separately (for example: day at Level 2, date at Level 1).
+
+### C. Today it is… (weather)
+
+| ID | Feature | What it does |
+|---|---|---|
+| WX-1 | Weather cards | sunny, partly cloudy, cloudy, rainy, stormy, snowy, windy, foggy (from the binder). The child looks outside and picks one; there is no right or wrong answer |
+| WX-2 | What to wear (life skill) | After the weather: pick what to wear (raincoat, hat…) |
+
+### D. How do I feel?
+
+| ID | Feature | What it does |
+|---|---|---|
+| FE-1 | Feelings check-in | Happy, sad, tired, angry, calm, worried… as picture cards. Saved for the adult to see |
+
+### E. My day (visual routine)
+
+| ID | Feature | What it does |
+|---|---|---|
+| DAY-1 | Visual schedule | Picture cards for the day's steps (circle time, snack, play, toilet, go home…) set up by the adult |
+| DAY-2 | Tick off | The child taps a step when it is done; the next one is shown big |
+| DAY-3 | First / then | "First work, then play": two cards side by side |
+
+### F. Rewards and progress
+
+| ID | Feature | What it does |
+|---|---|---|
+| RW-1 | Sticker at the end | A sticker or star when the morning routine is finished |
+| RW-2 | Progress for adults | Which parts the child did each day, at which level, and how many hints were needed |
+| RW-3 | Several children | A teacher can add a few children, each with their own levels and progress |
+
+### G. Settings (grown-up area)
+
+| ID | Feature | What it does |
+|---|---|---|
+| ST-1 | Grown-up lock | A simple adult check (for example, hold a button for 3 seconds and answer a sum) |
+| ST-2 | Choose parts and order | Turn parts on or off, change the order |
+| ST-3 | Language | Thai or English (Swedish later), for words on screen and spoken words |
+| ST-4 | Sound and voice | Voice on/off, speed, sound effects on/off |
+| ST-5 | Calm mode | Fewer animations, softer colours |
+
+### H. Free and Full (Android, Google Play)
+
+| ID | Feature | What it does |
+|---|---|---|
+| PAY-1 | Free | Today's calendar and weather, Level 1 (Match), one child |
+| PAY-2 | Full, one payment | All 3 levels, feelings, My day, What to wear, rewards, progress, several children |
+| PAY-3 | Buying is locked | The buy button is only in the grown-up area (Google's rule for children's apps) |
+
+## 5. First version (MVP)
+
+CAL-1 to CAL-4, LV-1 to LV-3, WX-1, FE-1, DAY-1, DAY-2, RW-1, RW-2, ST-1 to ST-4, PAY-1 to PAY-3,
+Thai and English. Android tablets and phones.
+
+Later: CAL-5, WX-2, DAY-3, RW-3, ST-5, Swedish, iPad.
+
+## 6. Technical choices (not decided)
+
+- **App:** Flutter (same as HukTalk and the planner), so an iPad version needs no rewrite later.
+- **No server.** Everything is saved on the tablet. No account, no internet needed.
+- **Voice:** the tablet's built-in voice to start (free). Option: record a real voice for the
+  ~150 words the app says, which sounds much nicer to children (see section 9).
+- **Payment:** Google Play's own payment system, through RevenueCat (already used in HukTalk, free at this size).
+
+## 7. Costs
+
+| Item | Cost |
+|---|---|
+| Google Play account | ฿0, already paid |
+| Running the app | ≈ ฿0 a month (no server, no AI) |
+| Privacy policy page | ฿0–500 a year (needed for children's apps; simple because no data leaves the tablet) |
+| Recorded voice (optional) | Your own voice: ฿0. A paid voice actor: ask for a quote |
+| iPad later | Apple ฿3,400 a year, covers all apps |
+| Store fee | Google keeps 15% of each sale |
+
+## 8. Google's rules to plan for
+
+- **Closed test:** 12 testers for 14 days in a row before the app can go public (personal account rule).
+- **Families policy:** no ads, no tracking, privacy policy, purchases behind a grown-up lock,
+  age group declared in Play Console.
+
+## 9. Open questions for the owner
+
+1. **The binder pages.** Please share the binder PDF (and the Thai edition). The app should follow its
+   real pages, words and pictures.
+2. **The pictures.** Are you allowed to use the binder's artwork in an app? Fine if you made it
+   yourself or with AI; clipart bought with a "printables only" licence usually does not cover apps.
+3. **Life skills.** Which life-skills pages are in the binder? They decide what goes in section C/E.
+4. **The voice.** Built-in tablet voice, or record a real voice (yours or someone else's)?
+5. **The name.** Pearson sells an English course called "Rise and Shine". For an app, adding your brand
+   (for example "LEM Rise & Shine Morning") lowers the risk. Not legal advice; worth a check.
+6. **Price.** Suggested: free part + one payment of about ฿149–199 (49 kr in Sweden).

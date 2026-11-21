@@ -1,0 +1,4 @@
+.env
+*.keystore
+*.jks
+key.properties

@@ -1,0 +1,53 @@
+# Rise & Shine Morning: milestones (draft, waiting for approval)
+
+One milestone at a time. Each ends with something you can try yourself.
+Feature IDs refer to `PRODUCT.md` section 4.
+
+## Milestone 0 — Look and content
+
+- Get the binder pages and confirm the pictures may be used in an app.
+- Screen design for the child's screens and the grown-up area, for approval.
+- Decide the voice (built-in or recorded) and check the name.
+
+Done when: the design is approved and we know which pictures and words to use.
+
+## Milestone 1 — Today's calendar, Level 1
+
+- Flutter app for Android, Thai and English.
+- Today's calendar: day, date, month, year at Level 1 (Match) (CAL-1 to CAL-4, LV-1).
+- Every word spoken by the tablet voice.
+- Gentle "try again" and a cheer when it is right.
+
+Done when: a child can do "Today is Monday, 23 November 2026" by dragging cards, and hear it, on a tablet.
+
+## Milestone 2 — All 3 levels, weather and feelings
+
+- Level 2 Choose and Level 3 Trace & Write (LV-2, LV-3).
+- Weather (WX-1) and feelings (FE-1).
+- Sticker at the end (RW-1).
+
+Done when: the full morning routine works at all three levels.
+
+## Milestone 3 — My day
+
+- Visual schedule with picture cards, set up by the adult (DAY-1, DAY-2).
+
+## Milestone 4 — Grown-up area
+
+- Grown-up lock, choose parts and order, levels, language, voice (ST-1 to ST-4).
+- Progress for adults (RW-2).
+
+## Milestone 5 — Free and Full, store preparation
+
+- Free part and one-payment unlock through Google Play (PAY-1 to PAY-3).
+- Privacy policy page, Google Families forms, store pictures and text in Thai and English.
+
+## Milestone 6 — Closed test and launch
+
+- 12 testers for 14 days (teachers and parents with Android tablets or phones).
+- Fix what they find, then publish on Google Play.
+
+## After launch
+
+Yesterday/tomorrow (CAL-5), what to wear (WX-2), first/then (DAY-3), several children (RW-3),
+calm mode (ST-5), Swedish, iPad.

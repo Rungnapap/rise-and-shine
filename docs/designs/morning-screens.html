@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise &amp; Shine Morning — screen design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky:#FFF8EC; --paper:#FFFFFF; --ink:#1B2A4A; --muted:#6B7690;
+    --sun:#FFB627; --sun-soft:#FFF1CC; --pink:#F7A6C1; --blue:#5B8DEF; --blue-soft:#E6EEFF;
+    --green:#3FB27F; --green-soft:#E2F6EC; --purple:#6C4BC4; --line:#E7E2D6; --dash:#B9C3D8;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 48px; background:#2B2F3A; color:#EEF0F4;
+         font-family:"Baloo 2","Sarabun",system-ui,sans-serif; }
+  h1 { font-size:22px; margin:0 0 4px; } .lead { color:#B8BECC; margin:0 0 22px; max-width:900px; line-height:1.5; font-family:system-ui,sans-serif; font-size:14px; }
+  .row { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+  .cap { font-size:13px; color:#B8BECC; margin:0 0 8px; font-family:system-ui,sans-serif; }
+
+  /* tablet in landscape */
+  .tab { width:760px; max-width:100%; aspect-ratio: 4 / 3; border-radius:28px; border:12px solid #111; overflow:hidden;
+         background:var(--sky); color:var(--ink); display:flex; flex-direction:column; position:relative; }
+  .bar { display:flex; align-items:center; gap:14px; padding:14px 20px 6px; }
+  .logo { display:flex; align-items:center; gap:8px; font-weight:800; font-size:20px; }
+  .logo .sunb { width:34px; height:34px; border-radius:50%; background:var(--sun); box-shadow:0 0 0 6px var(--sun-soft); }
+  .logo b { color:var(--blue); } .logo i { font-style:normal; color:#F08A2B; }
+  .steps { display:flex; gap:8px; margin-left:auto; }
+  .steps span { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--paper); border:2px solid var(--line); font-size:20px; }
+  .steps .done { background:var(--green-soft); border-color:var(--green); }
+  .steps .now { background:var(--sun-soft); border-color:var(--sun); transform:scale(1.12); }
+  .grown { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:transparent; color:var(--muted); font-size:22px; border:2px dashed var(--line); }
+
+  .card { margin:10px 22px 0; background:var(--paper); border-radius:24px; padding:18px 22px; border:2px solid var(--line); }
+  .q { display:flex; align-items:center; gap:14px; font-size:34px; font-weight:700; }
+  .speak { width:64px; height:64px; border-radius:50%; background:var(--blue-soft); display:grid; place-items:center; font-size:28px; flex:none; }
+  .slot { min-width:220px; height:84px; border-radius:18px; border:4px dashed var(--dash); display:grid; place-items:center; color:var(--dash); font-size:30px; }
+  .slot.hint { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+  .slot.ok { border:4px solid var(--green); background:var(--green-soft); color:var(--ink); }
+  .tray { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin:18px 22px 0; }
+  .wc { min-width:150px; height:84px; padding:0 18px; border-radius:18px; background:var(--paper); border:3px solid var(--line);
+        box-shadow:0 5px 0 var(--line); display:grid; place-items:center; font-size:30px; font-weight:700; }
+  .wc.drag { transform:rotate(-4deg) translateY(-8px); box-shadow:0 14px 24px rgba(27,42,74,.18); border-color:var(--blue); }
+  .lvl { position:absolute; left:22px; bottom:18px; display:flex; gap:8px; font-family:system-ui,sans-serif; font-size:13px; }
+  .lvl span { padding:6px 12px; border-radius:999px; background:var(--paper); border:2px solid var(--line); color:var(--muted); }
+  .lvl .on { background:#FDE3EC; border-color:var(--pink); color:var(--ink); font-weight:700; }
+
+  .wx { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:16px 22px 0; }
+  .wx div { background:var(--paper); border-radius:20px; border:3px solid var(--line); height:126px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .wx div big { font-size:52px; line-height:1; }
+  .wx .pick { border-color:var(--sun); background:var(--sun-soft); transform:scale(1.04); }
+
+  .trace { margin:14px 22px 0; background:var(--paper); border-radius:24px; border:2px solid var(--line); height:300px; display:grid; place-items:center; position:relative; }
+  .trace svg { width:88%; height:auto; }
+
+  .cheer { position:absolute; inset:0; display:grid; place-items:center; background:rgba(255,248,236,.92); }
+  .cheer div { text-align:center; font-size:40px; font-weight:800; }
+  .cheer big { font-size:96px; display:block; }
+  .notes { color:#D5D9E2; font-family:system-ui,sans-serif; font-size:14px; line-height:1.6; max-width:900px; }
+  .notes b { color:#fff; }
+</style>
+</head>
+<body>
+<h1>Rise &amp; Shine Morning — child screens</h1>
+<p class="lead">Design proposal for Milestone 0. Tablet, landscape. Colours and feel follow the printable binder's cover. Example: Monday 23 November 2026. Pictures here are emoji stand-ins; the real app would use the binder's artwork if its licence allows.</p>
+
+<div class="row">
+  <div>
+    <p class="cap">1 · Today is… · Level 1 Match (child drags "Monday" onto its twin)</p>
+    <div class="tab">
+      <div class="bar">
+        <div class="logo"><span class="sunb"></span><b>Rise</b>&amp;<i>Shine</i></div>
+        <div class="steps"><span class="now">📅</span><span>🌤️</span><span>😊</span><span>🧩</span><span>⭐</span></div>
+        <div class="grown" title="Grown-ups: hold for 3 seconds">⚙</div>
+      </div>
+      <div class="card">
+        <div class="q"><div class="speak">🔊</div>Today is <div class="slot hint">Monday</div></div>
+      </div>
+      <div class="tray">
+        <div class="wc drag">Monday</div>
+      </div>
+      <div class="lvl"><span class="on">Level 1 · Match</span><span>Level 2 · Choose</span><span>Level 3 · Trace</span></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">2 · Today is… · Level 2 Choose (in Thai)</p>
+    <div class="tab">
+      <div class="bar">
+        <div class="logo"><span class="sunb"></span><b>Rise</b>&amp;<i>Shine</i></div>
+        <div class="steps"><span class="now">📅</span><span>🌤️</span><span>😊</span><span>🧩</span><span>⭐</span></div>
+        <div class="grown">⚙</div>
+      </div>
+      <div class="card">
+        <div class="q" style="font-family:Sarabun"><div class="speak">🔊</div>วันนี้คือ <div class="slot">?</div></div>
+      </div>
+      <div class="tray" style="font-family:Sarabun">
+        <div class="wc">วันอาทิตย์</div><div class="wc">วันจันทร์</div><div class="wc">วันอังคาร</div>
+      </div>
+      <div class="lvl"><span>Level 1</span><span class="on">Level 2 · Choose</span><span>Level 3</span></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">3 · The date is… · Level 3 Trace &amp; Write</p>
+    <div class="tab">
+      <div class="bar">
+        <div class="logo"><span class="sunb"></span><b>Rise</b>&amp;<i>Shine</i></div>
+        <div class="steps"><span class="now">📅</span><span>🌤️</span><span>😊</span><span>🧩</span><span>⭐</span></div>
+        <div class="grown">⚙</div>
+      </div>
+      <div class="card" style="padding:12px 22px">
+        <div class="q" style="font-size:30px"><div class="speak">🔊</div>The date is <div class="slot ok" style="min-width:130px;height:70px">2 3</div></div>
+      </div>
+      <div class="trace">
+        <svg viewBox="0 0 600 260" aria-hidden="true">
+          <text x="110" y="215" font-family="Baloo 2" font-size="250" font-weight="700" fill="none" stroke="#B9C3D8" stroke-width="5" stroke-dasharray="14 12">2</text>
+          <text x="330" y="215" font-family="Baloo 2" font-size="250" font-weight="700" fill="none" stroke="#B9C3D8" stroke-width="5" stroke-dasharray="14 12">3</text>
+          <path d="M140 92 C 160 40, 250 40, 255 95 C 258 135, 170 170, 135 215 L 260 215" fill="none" stroke="#5B8DEF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="358" cy="70" r="14" fill="#3FB27F"/><text x="352" y="76" font-size="18" fill="#fff" font-family="system-ui">1</text>
+        </svg>
+      </div>
+      <div class="lvl"><span>Level 1</span><span>Level 2</span><span class="on">Level 3 · Trace</span></div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">4 · Today it is… (weather, no wrong answer)</p>
+    <div class="tab">
+      <div class="bar">
+        <div class="logo"><span class="sunb"></span><b>Rise</b>&amp;<i>Shine</i></div>
+        <div class="steps"><span class="done">📅</span><span class="now">🌤️</span><span>😊</span><span>🧩</span><span>⭐</span></div>
+        <div class="grown">⚙</div>
+      </div>
+      <div class="card"><div class="q"><div class="speak">🔊</div>Today it is…</div></div>
+      <div class="wx">
+        <div class="pick"><big>☀️</big>sunny</div><div><big>⛅</big>partly cloudy</div><div><big>☁️</big>cloudy</div><div><big>🌧️</big>rainy</div>
+        <div><big>⛈️</big>stormy</div><div><big>❄️</big>snowy</div><div><big>🌬️</big>windy</div><div><big>🌫️</big>foggy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 style="font-size:16px;margin:30px 0 10px">How it behaves</h2>
+<div class="notes">
+<b>Every word can be heard.</b> The 🔊 button reads the sentence; tapping any card says its word.<br>
+<b>Gentle answers.</b> A wrong card slides back softly and the right place glows (Level 1 hint). No "wrong" sound, no red crosses.<br>
+<b>The steps along the top</b> show the morning: calendar → weather → feelings → my day → sticker. Done steps turn green.<br>
+<b>Grown-ups only:</b> the ⚙ corner opens settings only after holding it for 3 seconds and answering a simple sum. Purchases live there too.<br>
+<b>Big targets:</b> every card is at least 64 px tall; the real cards are around 84 px.<br>
+<b>Thai mode</b> uses Thai words and voice, and can show the year as พ.ศ. 2569.
+</div>
+</body>
+</html>
