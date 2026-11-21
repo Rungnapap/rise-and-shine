@@ -469,6 +469,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calm mode: Sunny stays still'**
   String get calmMode;
+
+  /// No description provided for @childVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Child-like voice (Sunny\'s voice)'**
+  String get childVoice;
 }
 
 class _AppLocalizationsDelegate

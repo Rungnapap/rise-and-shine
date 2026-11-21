@@ -11,9 +11,13 @@ import 'package:rise_and_shine/features/calendar/presentation/sunny.dart';
 /// Remembers everything the app said.
 class RecordingSpeaker implements Speaker {
   final said = <(String, String)>[];
+  final childVoice = <bool>[];
 
   @override
-  Future<void> say(String text, String languageCode) async => said.add((text, languageCode));
+  Future<void> say(String text, String languageCode, {bool child = true}) async {
+    said.add((text, languageCode));
+    childVoice.add(child);
+  }
 }
 
 final _today = DateTime(2026, 11, 23, 8, 30); // Monday
@@ -373,6 +377,29 @@ void main() {
 
       await _openSettings(tester);
       expect(find.text('Grown-up settings'), findsOneWidget);
+    });
+
+    testWidgets('the child-like voice is on by default and can be switched off', (tester) async {
+      final speaker = await _start(tester);
+      await tester.tap(_card('Monday'));
+      await tester.pump();
+      expect(speaker.childVoice, everyElement(isTrue));
+
+      await _openSettings(tester);
+      await tester.ensureVisible(find.text("Child-like voice (Sunny's voice)"));
+      await tester.tap(find.text("Child-like voice (Sunny's voice)"));
+      await tester.pumpAndSettle();
+      expect(speaker.said.last.$1, 'Good morning!', reason: 'the adult hears the new voice at once');
+      expect(speaker.childVoice.last, isFalse);
+      await tester.ensureVisible(find.text('Close'));
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+
+      await _next(tester);
+      await tester.tap(_card('23'));
+      await tester.pump();
+      expect(speaker.childVoice.last, isFalse);
+      await _next(tester);
     });
 
     testWidgets('a grown-up can switch to Thai and to the common-era year', (tester) async {

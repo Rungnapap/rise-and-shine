@@ -6,7 +6,16 @@ import '../features/calendar/domain/calendar_steps.dart';
 /// Grown-up settings. Kept in memory for now; saving them comes with the
 /// grown-up area in Milestone 4.
 class AppSettings {
-  const AppSettings({this.locale, this.buddhistYear = true, this.level = Level.match, this.calm = false});
+  const AppSettings({
+    this.locale,
+    this.buddhistYear = true,
+    this.level = Level.match,
+    this.calm = false,
+    this.childVoice = true,
+  });
+
+  /// A higher, child-like voice (on by default; the owner asked for children's voices).
+  final bool childVoice;
 
   /// null = the tablet's own language.
   final Locale? locale;
@@ -20,11 +29,19 @@ class AppSettings {
   /// Calm mode: Sunny stays still (SU-3).
   final bool calm;
 
-  AppSettings copyWith({Locale? Function()? locale, bool? buddhistYear, Level? level, bool? calm}) => AppSettings(
+  AppSettings copyWith({
+    Locale? Function()? locale,
+    bool? buddhistYear,
+    Level? level,
+    bool? calm,
+    bool? childVoice,
+  }) =>
+      AppSettings(
         locale: locale == null ? this.locale : locale(),
         buddhistYear: buddhistYear ?? this.buddhistYear,
         level: level ?? this.level,
         calm: calm ?? this.calm,
+        childVoice: childVoice ?? this.childVoice,
       );
 }
 
@@ -36,6 +53,7 @@ class SettingsController extends Notifier<AppSettings> {
   void setBuddhistYear(bool value) => state = state.copyWith(buddhistYear: value);
   void setLevel(Level level) => state = state.copyWith(level: level);
   void setCalm(bool value) => state = state.copyWith(calm: value);
+  void setChildVoice(bool value) => state = state.copyWith(childVoice: value);
 }
 
 final settingsProvider = NotifierProvider<SettingsController, AppSettings>(SettingsController.new);

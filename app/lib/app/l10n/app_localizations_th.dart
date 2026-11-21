@@ -210,4 +210,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get calmMode => 'โหมดสงบ: ซันนี่อยู่นิ่ง ๆ';
+
+  @override
+  String get childVoice => 'เสียงเด็ก (เสียงของซันนี่)';
 }

@@ -79,5 +79,6 @@
   "level1": "Level 1: Match",
   "level2": "Level 2: Choose",
   "level3": "Level 3: Trace & Write",
-  "calmMode": "Calm mode: Sunny stays still"
+  "calmMode": "Calm mode: Sunny stays still",
+  "childVoice": "Child-like voice (Sunny's voice)"
 }

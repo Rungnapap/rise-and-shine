@@ -210,4 +210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calmMode => 'Calm mode: Sunny stays still';
+
+  @override
+  String get childVoice => 'Child-like voice (Sunny\'s voice)';
 }

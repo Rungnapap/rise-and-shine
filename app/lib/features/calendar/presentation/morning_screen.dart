@@ -59,7 +59,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   String get _lang => Localizations.localeOf(context).languageCode;
   AppLocalizations get _t => AppLocalizations.of(context)!;
 
-  void _say(String text) => ref.read(speakerProvider).say(text, _lang);
+  void _say(String text) =>
+      ref.read(speakerProvider).say(text, _lang, child: ref.read(settingsProvider).childVoice);
 
   void _sunny(SunnyMove move) => setState(() {
         _move = move;
@@ -779,6 +780,15 @@ Future<void> showGrownUpSettings(BuildContext context) {
                   value: s.calm,
                   onChanged: c.setCalm,
                   title: Text(t.calmMode),
+                ),
+                SwitchListTile(
+                  value: s.childVoice,
+                  onChanged: (v) {
+                    c.setChildVoice(v);
+                    // Let the adult hear the difference straight away.
+                    ref.read(speakerProvider).say(t.goodMorning, Localizations.localeOf(context).languageCode, child: v);
+                  },
+                  title: Text(t.childVoice),
                 ),
                 const SizedBox(height: 8),
                 Text(t.language, style: heading),
