@@ -1,0 +1,39 @@
+{
+  "@@locale": "th",
+  "appTitle": "Rise & Shine",
+
+  "dayPrompt": "วันนี้คือ",
+  "datePrompt": "วันนี้วันที่",
+  "monthPrompt": "เดือนนี้คือเดือน",
+  "yearPromptBuddhist": "ปีนี้คือ พ.ศ.",
+  "yearPromptChristian": "ปีนี้คือ ค.ศ.",
+  "yearEraBuddhist": "พ.ศ. {year}",
+  "yearEraChristian": "ค.ศ. {year}",
+
+  "fullSentence": "วันนี้{day}ที่ {date} {month} {year}",
+
+  "partDay": "วัน",
+  "partDate": "วันที่",
+  "partMonth": "เดือน",
+  "partYear": "ปี",
+  "partFinish": "เสร็จแล้ว",
+  "stepState": "{part} {state}",
+  "stateDone": "ทำแล้ว",
+  "stateNow": "ตอนนี้",
+  "stateLater": "ทีหลัง",
+
+  "listen": "ฟัง",
+  "cardHint": "ลากไปใส่ช่องว่าง หรือแตะ",
+  "slotEmpty": "ช่องว่าง ใส่คำว่า {word} ตรงนี้",
+  "wellDone": "เก่งมาก!",
+  "startAgain": "เริ่มใหม่",
+
+  "grownUps": "สำหรับผู้ใหญ่: กดค้างไว้ 3 วินาที",
+  "settingsTitle": "ตั้งค่าสำหรับผู้ใหญ่",
+  "language": "ภาษา",
+  "langDevice": "ตามภาษาของแท็บเล็ต",
+  "yearStyle": "การแสดงปีภาษาไทย",
+  "yearBuddhist": "พ.ศ. (พุทธศักราช)",
+  "yearChristian": "ค.ศ. (คริสต์ศักราช)",
+  "close": "ปิด"
+}

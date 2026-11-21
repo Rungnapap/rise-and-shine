@@ -1,0 +1,44 @@
+{
+  "@@locale": "en",
+  "appTitle": "Rise & Shine",
+
+  "dayPrompt": "Today is",
+  "datePrompt": "The date is",
+  "monthPrompt": "The month is",
+  "yearPromptBuddhist": "The year is",
+  "yearPromptChristian": "The year is",
+  "yearEraBuddhist": "{year}",
+  "@yearEraBuddhist": {"placeholders": {"year": {"type": "String"}}},
+  "yearEraChristian": "{year}",
+  "@yearEraChristian": {"placeholders": {"year": {"type": "String"}}},
+
+  "fullSentence": "Today is {day}, {date} {month} {year}.",
+  "@fullSentence": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}, "month": {"type": "String"}, "year": {"type": "String"}}},
+
+  "partDay": "Day",
+  "partDate": "Date",
+  "partMonth": "Month",
+  "partYear": "Year",
+  "partFinish": "Finished",
+  "stepState": "{part}, {state}",
+  "@stepState": {"placeholders": {"part": {"type": "String"}, "state": {"type": "String"}}},
+  "stateDone": "done",
+  "stateNow": "now",
+  "stateLater": "later",
+
+  "listen": "Listen",
+  "cardHint": "Drag to the empty box, or tap",
+  "slotEmpty": "Empty box. Put {word} here.",
+  "@slotEmpty": {"placeholders": {"word": {"type": "String"}}},
+  "wellDone": "Well done!",
+  "startAgain": "Start again",
+
+  "grownUps": "Grown-ups: hold for 3 seconds",
+  "settingsTitle": "Grown-up settings",
+  "language": "Language",
+  "langDevice": "Same as the tablet",
+  "yearStyle": "Year in Thai",
+  "yearBuddhist": "พ.ศ. (Buddhist era)",
+  "yearChristian": "ค.ศ. (Common era)",
+  "close": "Close"
+}
