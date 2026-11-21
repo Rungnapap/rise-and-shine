@@ -283,6 +283,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning!'**
+  String get goodMorning;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s try again.'**
+  String get tryAgain;
+
+  /// No description provided for @partWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get partWeather;
+
+  /// No description provided for @partFeeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling'**
+  String get partFeeling;
+
+  /// No description provided for @traceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the dotted numbers with your finger'**
+  String get traceHint;
+
+  /// No description provided for @traceArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace {text}'**
+  String traceArea(String text);
+
+  /// No description provided for @traceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get traceDone;
+
+  /// No description provided for @traceClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get traceClear;
+
+  /// No description provided for @weatherPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today it is…'**
+  String get weatherPrompt;
+
+  /// No description provided for @weatherSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Today it is {weather}.'**
+  String weatherSentence(String weather);
+
+  /// No description provided for @weatherSunny.
+  ///
+  /// In en, this message translates to:
+  /// **'sunny'**
+  String get weatherSunny;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'partly cloudy'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'cloudy'**
+  String get weatherCloudy;
+
+  /// No description provided for @weatherRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'rainy'**
+  String get weatherRainy;
+
+  /// No description provided for @weatherStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'stormy'**
+  String get weatherStormy;
+
+  /// No description provided for @weatherSnowy.
+  ///
+  /// In en, this message translates to:
+  /// **'snowy'**
+  String get weatherSnowy;
+
+  /// No description provided for @weatherWindy.
+  ///
+  /// In en, this message translates to:
+  /// **'windy'**
+  String get weatherWindy;
+
+  /// No description provided for @weatherFoggy.
+  ///
+  /// In en, this message translates to:
+  /// **'foggy'**
+  String get weatherFoggy;
+
+  /// No description provided for @feelPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I feel?'**
+  String get feelPrompt;
+
+  /// No description provided for @feelSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel {feeling}.'**
+  String feelSentence(String feeling);
+
+  /// No description provided for @feelHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'happy'**
+  String get feelHappy;
+
+  /// No description provided for @feelSad.
+  ///
+  /// In en, this message translates to:
+  /// **'sad'**
+  String get feelSad;
+
+  /// No description provided for @feelTired.
+  ///
+  /// In en, this message translates to:
+  /// **'tired'**
+  String get feelTired;
+
+  /// No description provided for @feelAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'angry'**
+  String get feelAngry;
+
+  /// No description provided for @feelCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'calm'**
+  String get feelCalm;
+
+  /// No description provided for @feelWorried.
+  ///
+  /// In en, this message translates to:
+  /// **'worried'**
+  String get feelWorried;
+
+  /// No description provided for @levelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get levelTitle;
+
+  /// No description provided for @level1.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1: Match'**
+  String get level1;
+
+  /// No description provided for @level2.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 2: Choose'**
+  String get level2;
+
+  /// No description provided for @level3.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 3: Trace & Write'**
+  String get level3;
+
+  /// No description provided for @calmMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm mode: Sunny stays still'**
+  String get calmMode;
 }
 
 class _AppLocalizationsDelegate

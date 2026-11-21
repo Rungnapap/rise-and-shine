@@ -111,4 +111,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get goodMorning => 'Good morning!';
+
+  @override
+  String get tryAgain => 'Let\'s try again.';
+
+  @override
+  String get partWeather => 'Weather';
+
+  @override
+  String get partFeeling => 'Feeling';
+
+  @override
+  String get traceHint => 'Trace the dotted numbers with your finger';
+
+  @override
+  String traceArea(String text) {
+    return 'Trace $text';
+  }
+
+  @override
+  String get traceDone => 'Done';
+
+  @override
+  String get traceClear => 'Clear';
+
+  @override
+  String get weatherPrompt => 'Today it is…';
+
+  @override
+  String weatherSentence(String weather) {
+    return 'Today it is $weather.';
+  }
+
+  @override
+  String get weatherSunny => 'sunny';
+
+  @override
+  String get weatherPartlyCloudy => 'partly cloudy';
+
+  @override
+  String get weatherCloudy => 'cloudy';
+
+  @override
+  String get weatherRainy => 'rainy';
+
+  @override
+  String get weatherStormy => 'stormy';
+
+  @override
+  String get weatherSnowy => 'snowy';
+
+  @override
+  String get weatherWindy => 'windy';
+
+  @override
+  String get weatherFoggy => 'foggy';
+
+  @override
+  String get feelPrompt => 'How do I feel?';
+
+  @override
+  String feelSentence(String feeling) {
+    return 'I feel $feeling.';
+  }
+
+  @override
+  String get feelHappy => 'happy';
+
+  @override
+  String get feelSad => 'sad';
+
+  @override
+  String get feelTired => 'tired';
+
+  @override
+  String get feelAngry => 'angry';
+
+  @override
+  String get feelCalm => 'calm';
+
+  @override
+  String get feelWorried => 'worried';
+
+  @override
+  String get levelTitle => 'Level';
+
+  @override
+  String get level1 => 'Level 1: Match';
+
+  @override
+  String get level2 => 'Level 2: Choose';
+
+  @override
+  String get level3 => 'Level 3: Trace & Write';
+
+  @override
+  String get calmMode => 'Calm mode: Sunny stays still';
 }

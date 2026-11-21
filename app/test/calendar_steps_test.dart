@@ -43,6 +43,27 @@ void main() {
     expect(buildSteps(december31, 'en', buddhistYear: true)[2].choices, containsAll(['December', 'January']));
   });
 
+  test('Level 2 gives three different cards, the answer among them', () {
+    for (final day in [monday, december31, DateTime(2026, 2, 1), DateTime(2027, 1, 16)]) {
+      for (final step in buildSteps(day, 'th', buddhistYear: true, level: Level.choose)) {
+        expect(step.mode, StepMode.choose);
+        expect(step.choices.toSet().length, 3, reason: '$day ${step.part}');
+        expect(step.choices, contains(step.answer));
+      }
+    }
+  });
+
+  test('Level 3 traces the numbers and chooses the words', () {
+    final s = buildSteps(monday, 'en', buddhistYear: true, level: Level.trace);
+    expect(s.map((x) => x.mode), [StepMode.choose, StepMode.trace, StepMode.choose, StepMode.trace]);
+    expect(s[1].choices, isEmpty);
+  });
+
+  test('the months next to January are February and December', () {
+    final s = buildSteps(DateTime(2027, 1, 10), 'en', buddhistYear: true, level: Level.choose);
+    expect(s[2].choices.toSet(), {'January', 'February', 'December'});
+  });
+
   test('the right card changes side from day to day', () {
     final odd = buildSteps(monday, 'en', buddhistYear: true).first;
     final even = buildSteps(DateTime(2026, 11, 24), 'en', buddhistYear: true).first;

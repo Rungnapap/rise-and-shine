@@ -35,5 +35,41 @@
   "yearStyle": "การแสดงปีภาษาไทย",
   "yearBuddhist": "พ.ศ. (พุทธศักราช)",
   "yearChristian": "ค.ศ. (คริสต์ศักราช)",
-  "close": "ปิด"
+  "close": "ปิด",
+
+  "goodMorning": "สวัสดีตอนเช้า!",
+  "tryAgain": "ลองอีกครั้งนะ",
+  "partWeather": "อากาศ",
+  "partFeeling": "ความรู้สึก",
+
+  "traceHint": "ใช้นิ้วลากตามเส้นประ",
+  "traceArea": "ลากเส้นตัวเลข {text}",
+  "traceDone": "เสร็จแล้ว",
+  "traceClear": "ลบ",
+
+  "weatherPrompt": "วันนี้อากาศเป็นอย่างไร",
+  "weatherSentence": "วันนี้{weather}",
+  "weatherSunny": "แดดออก",
+  "weatherPartlyCloudy": "มีเมฆบางส่วน",
+  "weatherCloudy": "มีเมฆมาก",
+  "weatherRainy": "ฝนตก",
+  "weatherStormy": "มีพายุ",
+  "weatherSnowy": "หิมะตก",
+  "weatherWindy": "ลมแรง",
+  "weatherFoggy": "มีหมอก",
+
+  "feelPrompt": "วันนี้หนูรู้สึกอย่างไร",
+  "feelSentence": "หนูรู้สึก{feeling}",
+  "feelHappy": "มีความสุข",
+  "feelSad": "เศร้า",
+  "feelTired": "เหนื่อย",
+  "feelAngry": "โกรธ",
+  "feelCalm": "สงบ",
+  "feelWorried": "กังวล",
+
+  "levelTitle": "ระดับ",
+  "level1": "ระดับ 1: จับคู่",
+  "level2": "ระดับ 2: เลือก",
+  "level3": "ระดับ 3: ลากเส้นและเขียน",
+  "calmMode": "โหมดสงบ: ซันนี่อยู่นิ่ง ๆ"
 }

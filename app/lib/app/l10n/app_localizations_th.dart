@@ -111,4 +111,103 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get close => 'ปิด';
+
+  @override
+  String get goodMorning => 'สวัสดีตอนเช้า!';
+
+  @override
+  String get tryAgain => 'ลองอีกครั้งนะ';
+
+  @override
+  String get partWeather => 'อากาศ';
+
+  @override
+  String get partFeeling => 'ความรู้สึก';
+
+  @override
+  String get traceHint => 'ใช้นิ้วลากตามเส้นประ';
+
+  @override
+  String traceArea(String text) {
+    return 'ลากเส้นตัวเลข $text';
+  }
+
+  @override
+  String get traceDone => 'เสร็จแล้ว';
+
+  @override
+  String get traceClear => 'ลบ';
+
+  @override
+  String get weatherPrompt => 'วันนี้อากาศเป็นอย่างไร';
+
+  @override
+  String weatherSentence(String weather) {
+    return 'วันนี้$weather';
+  }
+
+  @override
+  String get weatherSunny => 'แดดออก';
+
+  @override
+  String get weatherPartlyCloudy => 'มีเมฆบางส่วน';
+
+  @override
+  String get weatherCloudy => 'มีเมฆมาก';
+
+  @override
+  String get weatherRainy => 'ฝนตก';
+
+  @override
+  String get weatherStormy => 'มีพายุ';
+
+  @override
+  String get weatherSnowy => 'หิมะตก';
+
+  @override
+  String get weatherWindy => 'ลมแรง';
+
+  @override
+  String get weatherFoggy => 'มีหมอก';
+
+  @override
+  String get feelPrompt => 'วันนี้หนูรู้สึกอย่างไร';
+
+  @override
+  String feelSentence(String feeling) {
+    return 'หนูรู้สึก$feeling';
+  }
+
+  @override
+  String get feelHappy => 'มีความสุข';
+
+  @override
+  String get feelSad => 'เศร้า';
+
+  @override
+  String get feelTired => 'เหนื่อย';
+
+  @override
+  String get feelAngry => 'โกรธ';
+
+  @override
+  String get feelCalm => 'สงบ';
+
+  @override
+  String get feelWorried => 'กังวล';
+
+  @override
+  String get levelTitle => 'ระดับ';
+
+  @override
+  String get level1 => 'ระดับ 1: จับคู่';
+
+  @override
+  String get level2 => 'ระดับ 2: เลือก';
+
+  @override
+  String get level3 => 'ระดับ 3: ลากเส้นและเขียน';
+
+  @override
+  String get calmMode => 'โหมดสงบ: ซันนี่อยู่นิ่ง ๆ';
 }

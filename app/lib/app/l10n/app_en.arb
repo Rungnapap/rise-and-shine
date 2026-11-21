@@ -40,5 +40,44 @@
   "yearStyle": "Year in Thai",
   "yearBuddhist": "พ.ศ. (Buddhist era)",
   "yearChristian": "ค.ศ. (Common era)",
-  "close": "Close"
+  "close": "Close",
+
+  "goodMorning": "Good morning!",
+  "tryAgain": "Let's try again.",
+  "partWeather": "Weather",
+  "partFeeling": "Feeling",
+
+  "traceHint": "Trace the dotted numbers with your finger",
+  "traceArea": "Trace {text}",
+  "@traceArea": {"placeholders": {"text": {"type": "String"}}},
+  "traceDone": "Done",
+  "traceClear": "Clear",
+
+  "weatherPrompt": "Today it is…",
+  "weatherSentence": "Today it is {weather}.",
+  "@weatherSentence": {"placeholders": {"weather": {"type": "String"}}},
+  "weatherSunny": "sunny",
+  "weatherPartlyCloudy": "partly cloudy",
+  "weatherCloudy": "cloudy",
+  "weatherRainy": "rainy",
+  "weatherStormy": "stormy",
+  "weatherSnowy": "snowy",
+  "weatherWindy": "windy",
+  "weatherFoggy": "foggy",
+
+  "feelPrompt": "How do I feel?",
+  "feelSentence": "I feel {feeling}.",
+  "@feelSentence": {"placeholders": {"feeling": {"type": "String"}}},
+  "feelHappy": "happy",
+  "feelSad": "sad",
+  "feelTired": "tired",
+  "feelAngry": "angry",
+  "feelCalm": "calm",
+  "feelWorried": "worried",
+
+  "levelTitle": "Level",
+  "level1": "Level 1: Match",
+  "level2": "Level 2: Choose",
+  "level3": "Level 3: Trace & Write",
+  "calmMode": "Calm mode: Sunny stays still"
 }

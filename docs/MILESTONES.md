@@ -20,11 +20,14 @@ Done when: the design is approved and we know which pictures and words to use.
 
 Done when: a child can do "Today is Monday, 23 November 2026" by dragging cards, and hear it, on a tablet.
 
-## Milestone 2 — All 3 levels, weather and feelings
+## Milestone 2 — All 3 levels, weather, feelings and Sunny
 
-- Level 2 Choose and Level 3 Trace & Write (LV-2, LV-3).
-- Weather (WX-1) and feelings (FE-1).
-- Sticker at the end (RW-1).
+- Level 2 Choose and Level 3 Trace & Write (LV-2, LV-3). At Level 3 the child traces the numbers
+  (date and year) and chooses the words (day and month). Owner's go-ahead 2026-11-22.
+- Weather (WX-1) and feelings (FE-1), with placeholder pictures until the binder art arrives.
+- Sunny the mascot and calm mode (SU-1 to SU-3), owner's request 2026-11-22.
+- Level and calm mode in the grown-up settings (one level for the whole morning for now).
+- The finish screen reads the date, the weather and the feeling (RW-1).
 
 Done when: the full morning routine works at all three levels.
 

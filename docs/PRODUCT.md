@@ -85,6 +85,18 @@ The adult chooses the level for each part separately (for example: day at Level 
 | RW-2 | Progress for adults | Which parts the child did each day, at which level, and how many hints were needed |
 | RW-3 | Several children | A teacher can add a few children, each with their own levels and progress |
 
+### F2. Sunny, the mascot (added 2026-11-22, owner's request)
+
+The smiling sun from the binder's cover becomes a cute moving friend (ดุ๊กดิ๊ก), drawn and animated in code.
+
+| ID | Feature | What it does |
+|---|---|---|
+| SU-1 | Sunny reacts | Waves hello, bobs gently while waiting, jumps and claps on a right answer, tilts its head ("hmm?") on a wrong one, dances at the finish |
+| SU-2 | Sunny's faces | Happy, excited, thinking, sad, tired, angry, calm, worried. The feelings cards use the same faces |
+| SU-3 | Calm mode | Sunny stays still (faces still change). Also on automatically when the tablet's "remove animations" setting is on |
+
+Sunny moves at moments, not all the time, so the child can concentrate. A professional animated character can replace it later without rebuilding the app.
+
 ### G. Settings (grown-up area)
 
 | ID | Feature | What it does |
