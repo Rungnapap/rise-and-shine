@@ -213,4 +213,220 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childVoice => 'Child-like voice (Sunny\'s voice)';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get lockTitle => 'Grown-ups only';
+
+  @override
+  String lockQuestion(int a, int b) {
+    return 'What is $a + $b?';
+  }
+
+  @override
+  String get lockedHint => 'In the full version';
+
+  @override
+  String get levelsEach => 'A level for each part';
+
+  @override
+  String get partsTitle => 'Parts of the morning';
+
+  @override
+  String get partMyDay => 'My day';
+
+  @override
+  String get myDayEdit => 'Change the picture schedule';
+
+  @override
+  String get voiceTitle => 'Voice and Sunny';
+
+  @override
+  String get voiceOn => 'Read words aloud';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressOpen => 'See the last mornings';
+
+  @override
+  String get progressEmpty => 'No mornings finished yet.';
+
+  @override
+  String progressHints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hints',
+      one: '1 hint',
+      zero: 'no help needed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLevel(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String get progressMixed => 'Mixed levels';
+
+  @override
+  String progressMyDayToday(int done, int total) {
+    return 'My day today: $done of $total done';
+  }
+
+  @override
+  String get fullTitle => 'Full version';
+
+  @override
+  String get fullPitch => 'Unlock all 3 levels, feelings, My day and progress with one payment.';
+
+  @override
+  String get fullFeature1 => 'All 3 levels: Match, Choose, Trace & Write';
+
+  @override
+  String get fullFeature2 => 'How do I feel?';
+
+  @override
+  String get fullFeature3 => 'My day picture schedule';
+
+  @override
+  String get fullFeature4 => 'Progress for grown-ups';
+
+  @override
+  String fullBuy(String price) {
+    return 'Buy for $price';
+  }
+
+  @override
+  String get fullRestore => 'I already bought it';
+
+  @override
+  String get fullUnavailable => 'Buying is not available yet.';
+
+  @override
+  String get fullThanks => 'Thank you! Everything is unlocked.';
+
+  @override
+  String get fullFailed => 'The purchase did not finish. Please try again.';
+
+  @override
+  String get fullNothingToRestore => 'No earlier purchase was found.';
+
+  @override
+  String get fullOwned => 'You have the full version. Thank you!';
+
+  @override
+  String get myDayTitle => 'My day';
+
+  @override
+  String get myDayPrompt => 'Today I will…';
+
+  @override
+  String get myDayReady => 'I\'m ready!';
+
+  @override
+  String get myDayNow => 'Now:';
+
+  @override
+  String get myDayDone => 'Done!';
+
+  @override
+  String myDayDoneSay(String activity) {
+    return '$activity, done!';
+  }
+
+  @override
+  String get myDayAllDone => 'You did everything today!';
+
+  @override
+  String get scheduleFirst => 'First';
+
+  @override
+  String get scheduleThen => ', then ';
+
+  @override
+  String get scheduleEnd => '.';
+
+  @override
+  String get editorTitle => 'Picture schedule';
+
+  @override
+  String get editorAdd => 'Add a picture';
+
+  @override
+  String editorRemove(String activity) {
+    return 'Remove $activity';
+  }
+
+  @override
+  String get editorReset => 'Use the example school day';
+
+  @override
+  String get editorEmpty => 'No pictures yet.';
+
+  @override
+  String get actArrive => 'arrive at school';
+
+  @override
+  String get actCircleTime => 'circle time';
+
+  @override
+  String get actLearning => 'learning';
+
+  @override
+  String get actSnack => 'snack';
+
+  @override
+  String get actPlay => 'play';
+
+  @override
+  String get actOutside => 'play outside';
+
+  @override
+  String get actWashHands => 'wash hands';
+
+  @override
+  String get actToilet => 'toilet';
+
+  @override
+  String get actLunch => 'lunch';
+
+  @override
+  String get actRest => 'rest';
+
+  @override
+  String get actStory => 'story time';
+
+  @override
+  String get actArt => 'art';
+
+  @override
+  String get actMusic => 'music';
+
+  @override
+  String get actSpeech => 'speech practice';
+
+  @override
+  String get actExercise => 'exercise';
+
+  @override
+  String get actBreakfast => 'breakfast';
+
+  @override
+  String get actGetDressed => 'get dressed';
+
+  @override
+  String get actBath => 'bath';
+
+  @override
+  String get actBedtime => 'bedtime';
+
+  @override
+  String get actGoHome => 'go home';
 }

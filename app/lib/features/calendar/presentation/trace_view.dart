@@ -107,43 +107,42 @@ class _TraceViewState extends State<TraceView> {
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: RiseColors.line, width: 2),
             ),
-            child: LayoutBuilder(builder: (context, box) {
-              _size = Size(box.maxWidth, box.maxHeight);
-              // Wins every touch that starts here, so the page does not
-              // scroll while the child is drawing.
-              return RawGestureDetector(
-                key: const ValueKey('trace'),
-                gestures: {
-                  EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
-                    EagerGestureRecognizer.new,
-                    (_) {},
+            child: LayoutBuilder(
+              builder: (context, box) {
+                _size = Size(box.maxWidth, box.maxHeight);
+                // Wins every touch that starts here, so the page does not
+                // scroll while the child is drawing.
+                return RawGestureDetector(
+                  key: const ValueKey('trace'),
+                  gestures: {
+                    EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                      EagerGestureRecognizer.new,
+                      (_) {},
+                    ),
+                  },
+                  child: Listener(
+                    onPointerDown: (e) {
+                      if (_pointer != null || _finished) return;
+                      _pointer = e.pointer;
+                      setState(() => _strokes.add([e.localPosition]));
+                    },
+                    onPointerMove: (e) {
+                      if (e.pointer != _pointer) return;
+                      setState(() => _strokes.last.add(e.localPosition));
+                    },
+                    onPointerUp: (e) {
+                      if (e.pointer != _pointer) return;
+                      _pointer = null;
+                      _check();
+                    },
+                    onPointerCancel: (e) {
+                      if (e.pointer == _pointer) _pointer = null;
+                    },
+                    child: CustomPaint(size: _size, painter: _TracePainter(widget.text, _strokes)),
                   ),
-                },
-                child: Listener(
-                  onPointerDown: (e) {
-                    if (_pointer != null || _finished) return;
-                    _pointer = e.pointer;
-                    setState(() => _strokes.add([e.localPosition]));
-                  },
-                  onPointerMove: (e) {
-                    if (e.pointer != _pointer) return;
-                    setState(() => _strokes.last.add(e.localPosition));
-                  },
-                  onPointerUp: (e) {
-                    if (e.pointer != _pointer) return;
-                    _pointer = null;
-                    _check();
-                  },
-                  onPointerCancel: (e) {
-                    if (e.pointer == _pointer) _pointer = null;
-                  },
-                  child: CustomPaint(
-                    size: _size,
-                    painter: _TracePainter(widget.text, _strokes),
-                  ),
-                ),
-              );
-            }),
+                );
+              },
+            ),
           ),
         ),
       ],

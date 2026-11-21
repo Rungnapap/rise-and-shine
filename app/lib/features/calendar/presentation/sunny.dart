@@ -189,11 +189,14 @@ class SunnyPainter extends CustomPainter {
           ..lineTo(c.dx + r * 1.15 * cos(a + 0.13), c.dy + r * 1.15 * sin(a + 0.13))
           ..close();
         canvas.drawPath(path, ray);
-        canvas.drawPath(path, Paint()
-          ..color = _sun
-          ..style = PaintingStyle.stroke
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = r * 0.1);
+        canvas.drawPath(
+          path,
+          Paint()
+            ..color = _sun
+            ..style = PaintingStyle.stroke
+            ..strokeJoin = StrokeJoin.round
+            ..strokeWidth = r * 0.1,
+        );
       }
     }
 
@@ -231,14 +234,24 @@ class SunnyPainter extends CustomPainter {
       switch (mood) {
         case SunnyMood.excited:
           // Happy closed eyes: ^ ^
-          canvas.drawArc(Rect.fromCenter(center: e + Offset(0, 0.05 * r), width: 0.28 * r, height: 0.24 * r),
-              pi, pi, false, line);
+          canvas.drawArc(
+            Rect.fromCenter(center: e + Offset(0, 0.05 * r), width: 0.28 * r, height: 0.24 * r),
+            pi,
+            pi,
+            false,
+            line,
+          );
         case SunnyMood.calm:
           canvas.drawArc(Rect.fromCenter(center: e, width: 0.26 * r, height: 0.18 * r), 0, pi, false, line);
         case SunnyMood.tired:
           canvas.drawLine(e + Offset(-0.12 * r, 0.02 * r), e + Offset(0.12 * r, 0.02 * r), line);
-          canvas.drawArc(Rect.fromCenter(center: e + Offset(0, 0.02 * r), width: 0.24 * r, height: 0.16 * r),
-              0, pi, false, line);
+          canvas.drawArc(
+            Rect.fromCenter(center: e + Offset(0, 0.02 * r), width: 0.24 * r, height: 0.16 * r),
+            0,
+            pi,
+            false,
+            line,
+          );
         default:
           if (closed) {
             canvas.drawLine(e + Offset(-0.1 * r, 0), e + Offset(0.1 * r, 0), line);
@@ -253,7 +266,10 @@ class SunnyPainter extends CustomPainter {
   void _brows(Canvas canvas, Offset c, double r, Paint line) {
     final y = c.dy - 0.4 * r;
     void brow(double side, double inner, double outer) => canvas.drawLine(
-        Offset(c.dx + side * 0.22 * r, y + inner * r), Offset(c.dx + side * 0.5 * r, y + outer * r), line);
+      Offset(c.dx + side * 0.22 * r, y + inner * r),
+      Offset(c.dx + side * 0.5 * r, y + outer * r),
+      line,
+    );
     switch (mood) {
       case SunnyMood.angry:
         brow(-1, 0.08, -0.04);
@@ -272,18 +288,33 @@ class SunnyPainter extends CustomPainter {
     final m = c + Offset(0, 0.3 * r);
     switch (mood) {
       case SunnyMood.happy:
-        canvas.drawArc(Rect.fromCenter(center: m - Offset(0, 0.1 * r), width: 0.62 * r, height: 0.42 * r),
-            0.15 * pi, 0.7 * pi, false, line);
+        canvas.drawArc(
+          Rect.fromCenter(center: m - Offset(0, 0.1 * r), width: 0.62 * r, height: 0.42 * r),
+          0.15 * pi,
+          0.7 * pi,
+          false,
+          line,
+        );
       case SunnyMood.excited:
         final mouth = Rect.fromCenter(center: m - Offset(0, 0.02 * r), width: 0.6 * r, height: 0.5 * r);
         canvas.drawArc(mouth, 0, pi, true, fill);
         canvas.drawCircle(m + Offset(0, 0.14 * r), 0.1 * r, Paint()..color = const Color(0xFFF26D7D));
       case SunnyMood.calm:
-        canvas.drawArc(Rect.fromCenter(center: m - Offset(0, 0.06 * r), width: 0.36 * r, height: 0.22 * r),
-            0.15 * pi, 0.7 * pi, false, line);
+        canvas.drawArc(
+          Rect.fromCenter(center: m - Offset(0, 0.06 * r), width: 0.36 * r, height: 0.22 * r),
+          0.15 * pi,
+          0.7 * pi,
+          false,
+          line,
+        );
       case SunnyMood.sad:
-        canvas.drawArc(Rect.fromCenter(center: m + Offset(0, 0.12 * r), width: 0.5 * r, height: 0.34 * r),
-            1.15 * pi, 0.7 * pi, false, line);
+        canvas.drawArc(
+          Rect.fromCenter(center: m + Offset(0, 0.12 * r), width: 0.5 * r, height: 0.34 * r),
+          1.15 * pi,
+          0.7 * pi,
+          false,
+          line,
+        );
       case SunnyMood.tired:
         canvas.drawOval(Rect.fromCenter(center: m, width: 0.16 * r, height: 0.2 * r), line);
       case SunnyMood.angry:

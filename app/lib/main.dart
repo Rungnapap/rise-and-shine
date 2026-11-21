@@ -1,15 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 import 'core/speaker.dart';
+import 'core/storage.dart';
+import 'features/unlock/store.dart';
+
+/// Test builds can pretend to buy the full version:
+///   flutter build apk --dart-define=FAKE_STORE=true
+const _fakeStore = bool.fromEnvironment('FAKE_STORE');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
-  runApp(ProviderScope(
-    overrides: [speakerProvider.overrideWithValue(TtsSpeaker())],
-    child: const RiseApp(),
-  ));
+  final prefs = await SharedPreferences.getInstance();
+  runApp(
+    ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        speakerProvider.overrideWithValue(TtsSpeaker()),
+        if (_fakeStore) storeProvider.overrideWithValue(FakeStore()),
+      ],
+      child: const RiseApp(),
+    ),
+  );
 }

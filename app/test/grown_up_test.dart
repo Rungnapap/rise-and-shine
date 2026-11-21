@@ -1,0 +1,189 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:rise_and_shine/features/unlock/store.dart';
+
+import 'helpers.dart';
+
+void main() {
+  setUpAll(initializeDateFormatting);
+
+  group('the grown-up lock', () {
+    testWidgets('a quick tap or a short hold does nothing', (tester) async {
+      await startApp(tester);
+      final button = find.byKey(const ValueKey('grown-up'));
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.text('Grown-ups only'), findsNothing);
+
+      final hold = await tester.startGesture(tester.getCenter(button));
+      await tester.pump(const Duration(seconds: 1));
+      await hold.up();
+      await tester.pumpAndSettle();
+      expect(find.text('Grown-ups only'), findsNothing);
+    });
+
+    testWidgets('a 3-second hold asks a sum; only the right answer opens the settings', (tester) async {
+      await startApp(tester);
+      await openGrownUps(tester, answer: 8);
+      expect(find.text('Grown-up settings'), findsNothing, reason: 'wrong answer');
+      await openGrownUps(tester);
+      expect(find.text('Grown-up settings'), findsOneWidget);
+      expect(find.text('What is 3 + 4?'), findsNothing);
+    });
+  });
+
+  group('saved settings', () {
+    testWidgets('settings are remembered after the app is closed', (tester) async {
+      final first = await startApp(tester);
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text('Calm mode: Sunny stays still'));
+      await tapVisible(tester, find.text('Level 2: Choose'));
+      await tapVisible(tester, find.text('ไทย'));
+      await tapVisible(tester, find.text('ปิด').last);
+      expect(find.text('วันนี้คือ'), findsOneWidget);
+
+      await startApp(tester, prefs: first.prefs); // like opening the app again
+      expect(find.text('วันนี้คือ'), findsOneWidget, reason: 'still Thai');
+      expect(card('วันอาทิตย์'), findsOneWidget, reason: 'still Level 2: three cards');
+    });
+  });
+
+  group('parts and levels', () {
+    testWidgets('turning a part off removes it from the morning', (tester) async {
+      await startApp(tester);
+      await openGrownUps(tester);
+      await tapVisible(tester, find.byKey(const ValueKey('part-year')));
+      await tapVisible(tester, find.byKey(const ValueKey('part-myDay')));
+      await closeGrownUps(tester);
+
+      for (final word in ['Monday', '23', 'November']) {
+        await tapAndNext(tester, card(word));
+      }
+      expect(find.text('Today it is…'), findsOneWidget, reason: 'the year is skipped');
+      await tapAndNext(tester, pick('sunny'));
+      await tapAndNext(tester, pick('happy'));
+      expect(find.text('Well done!'), findsOneWidget, reason: 'my day is skipped');
+      expect(find.text('Today is Monday. The date is 23. The month is November'), findsOneWidget);
+      expect(find.byKey(const ValueKey('finish-myday')), findsNothing);
+    });
+
+    testWidgets('each part can have its own level', (tester) async {
+      await startApp(tester);
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text('A level for each part'));
+      await tapVisible(tester, find.byKey(const ValueKey('level-date')));
+      await tapVisible(tester, find.text('Level 3: Trace & Write').last);
+      await closeGrownUps(tester);
+
+      expect(card('Tuesday'), findsOneWidget, reason: 'the day is still Level 1');
+      await tapAndNext(tester, card('Monday'));
+      expect(find.byKey(const ValueKey('trace')), findsOneWidget, reason: 'the date is Level 3');
+    });
+
+    testWidgets('the voice can be switched off', (tester) async {
+      final app = await startApp(tester);
+      await chooseInSettings(tester, ['Read words aloud']);
+      final before = app.speaker.said.length;
+      await tester.tap(card('Monday'));
+      await tester.pump();
+      expect(app.speaker.said.length, before);
+      await next(tester);
+    });
+
+    testWidgets('the child-like voice is on by default and can be switched off', (tester) async {
+      final app = await startApp(tester);
+      await tester.tap(card('Monday'));
+      await tester.pump();
+      expect(app.speaker.childVoice, everyElement(isTrue));
+      await next(tester);
+
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text("Child-like voice (Sunny's voice)"));
+      expect(app.speaker.said.last.$1, 'Good morning!', reason: 'the adult hears the new voice at once');
+      expect(app.speaker.childVoice.last, isFalse);
+      await closeGrownUps(tester);
+
+      await tester.tap(card('23'));
+      await tester.pump();
+      expect(app.speaker.childVoice.last, isFalse);
+      await next(tester);
+    });
+
+    testWidgets('a grown-up can switch to Thai and to the common-era year', (tester) async {
+      await startApp(tester);
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text('ไทย'));
+      await tapVisible(tester, find.text('ค.ศ. (คริสต์ศักราช)'));
+      await tapVisible(tester, find.text('ปิด').last);
+      expect(find.text('วันนี้คือ'), findsOneWidget);
+
+      for (final word in ['วันจันทร์', '23', 'พฤศจิกายน']) {
+        await tapAndNext(tester, card(word));
+      }
+      expect(find.text('ปีนี้คือ ค.ศ.'), findsOneWidget);
+      expect(card('2026'), findsOneWidget);
+    });
+  });
+
+  group('progress', () {
+    testWidgets('a finished morning shows up in progress', (tester) async {
+      await startApp(tester);
+      await tapAndNext(tester, card('Tuesday')); // a wrong card: one hint
+      await tester.pumpAndSettle();
+      for (final word in ['Monday', '23', 'November', '2026']) {
+        await tapAndNext(tester, card(word));
+      }
+      await restOfMorning(tester, weather: 'rainy', feeling: 'tired');
+
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text('See the last mornings'));
+      expect(find.text('Monday, November 23, 2026'), findsOneWidget);
+      expect(find.text('Level 1'), findsOneWidget);
+      expect(find.text('1 hint'), findsOneWidget);
+      expect(find.text('rainy'), findsOneWidget);
+      expect(find.text('tired'), findsOneWidget);
+      expect(find.text('My day today: 0 of 10 done'), findsOneWidget);
+    });
+  });
+
+  group('free and full', () {
+    testWidgets('the free version: calendar and weather at Level 1 only', (tester) async {
+      await startApp(tester, full: false);
+      expect(find.byKey(const ValueKey('open-myday')), findsNothing);
+      await calendarLevel1(tester);
+      await tapAndNext(tester, pick('sunny'));
+      expect(find.text('Well done!'), findsOneWidget, reason: 'no feelings or my day in the free version');
+
+      await openGrownUps(tester);
+      expect(find.text('Full version'), findsWidgets);
+      final level2 = tester.widget<RadioListTile<Object?>>(
+        find.ancestor(of: find.text('Level 2: Choose'), matching: find.byWidgetPredicate((w) => w is RadioListTile)),
+      );
+      expect(level2.enabled, isFalse);
+      expect(find.text('In the full version'), findsWidgets);
+    });
+
+    testWidgets('until the store is set up, buying says it is not available', (tester) async {
+      await startApp(tester, full: false);
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text('Full version').first);
+      expect(find.byKey(const ValueKey('unavailable')), findsOneWidget);
+      expect(find.byKey(const ValueKey('buy')), findsNothing);
+    });
+
+    testWidgets('buying unlocks everything and is remembered', (tester) async {
+      final app = await startApp(tester, full: false, store: FakeStore());
+      await openGrownUps(tester);
+      await tapVisible(tester, find.text('Full version').first);
+      expect(find.text('Buy for ฿149'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('buy')));
+      expect(find.text('Thank you! Everything is unlocked.'), findsOneWidget);
+      expect(app.prefs.getBool('full'), isTrue);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await closeGrownUps(tester);
+      expect(find.byKey(const ValueKey('open-myday')), findsOneWidget, reason: 'my day is unlocked');
+    });
+  });
+}

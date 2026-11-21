@@ -213,4 +213,219 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get childVoice => 'เสียงเด็ก (เสียงของซันนี่)';
+
+  @override
+  String get back => 'กลับ';
+
+  @override
+  String get lockTitle => 'สำหรับผู้ใหญ่เท่านั้น';
+
+  @override
+  String lockQuestion(int a, int b) {
+    return '$a + $b เท่ากับเท่าไร';
+  }
+
+  @override
+  String get lockedHint => 'มีในเวอร์ชันเต็ม';
+
+  @override
+  String get levelsEach => 'ระดับของแต่ละส่วน';
+
+  @override
+  String get partsTitle => 'ส่วนต่าง ๆ ของกิจวัตรยามเช้า';
+
+  @override
+  String get partMyDay => 'ตารางวันนี้';
+
+  @override
+  String get myDayEdit => 'แก้ไขตารางภาพ';
+
+  @override
+  String get voiceTitle => 'เสียงและซันนี่';
+
+  @override
+  String get voiceOn => 'อ่านออกเสียง';
+
+  @override
+  String get progressTitle => 'ความก้าวหน้า';
+
+  @override
+  String get progressOpen => 'ดูกิจวัตรเช้าที่ผ่านมา';
+
+  @override
+  String get progressEmpty => 'ยังไม่มีกิจวัตรเช้าที่ทำเสร็จ';
+
+  @override
+  String progressHints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ช่วย $count ครั้ง',
+      zero: 'ไม่ต้องช่วยเลย',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String progressLevel(int n) {
+    return 'ระดับ $n';
+  }
+
+  @override
+  String get progressMixed => 'หลายระดับ';
+
+  @override
+  String progressMyDayToday(int done, int total) {
+    return 'ตารางวันนี้: ทำแล้ว $done จาก $total';
+  }
+
+  @override
+  String get fullTitle => 'เวอร์ชันเต็ม';
+
+  @override
+  String get fullPitch => 'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
+
+  @override
+  String get fullFeature1 => 'ครบ 3 ระดับ: จับคู่ เลือก ลากเส้นและเขียน';
+
+  @override
+  String get fullFeature2 => 'วันนี้หนูรู้สึกอย่างไร';
+
+  @override
+  String get fullFeature3 => 'ตารางภาพประจำวัน';
+
+  @override
+  String get fullFeature4 => 'ความก้าวหน้าสำหรับผู้ใหญ่';
+
+  @override
+  String fullBuy(String price) {
+    return 'ซื้อ $price';
+  }
+
+  @override
+  String get fullRestore => 'เคยซื้อแล้ว';
+
+  @override
+  String get fullUnavailable => 'ยังซื้อไม่ได้ในตอนนี้';
+
+  @override
+  String get fullThanks => 'ขอบคุณ! ปลดล็อกทุกอย่างแล้ว';
+
+  @override
+  String get fullFailed => 'การซื้อยังไม่สำเร็จ กรุณาลองใหม่';
+
+  @override
+  String get fullNothingToRestore => 'ไม่พบการซื้อก่อนหน้านี้';
+
+  @override
+  String get fullOwned => 'คุณมีเวอร์ชันเต็มแล้ว ขอบคุณ!';
+
+  @override
+  String get myDayTitle => 'ตารางวันนี้';
+
+  @override
+  String get myDayPrompt => 'วันนี้หนูจะ…';
+
+  @override
+  String get myDayReady => 'หนูพร้อมแล้ว!';
+
+  @override
+  String get myDayNow => 'ตอนนี้:';
+
+  @override
+  String get myDayDone => 'เสร็จแล้ว!';
+
+  @override
+  String myDayDoneSay(String activity) {
+    return '$activity เสร็จแล้ว!';
+  }
+
+  @override
+  String get myDayAllDone => 'วันนี้หนูทำครบทุกอย่างแล้ว!';
+
+  @override
+  String get scheduleFirst => 'อันดับแรก';
+
+  @override
+  String get scheduleThen => ' แล้วก็ ';
+
+  @override
+  String get scheduleEnd => '';
+
+  @override
+  String get editorTitle => 'ตารางภาพ';
+
+  @override
+  String get editorAdd => 'เพิ่มภาพ';
+
+  @override
+  String editorRemove(String activity) {
+    return 'เอา$activityออก';
+  }
+
+  @override
+  String get editorReset => 'ใช้ตัวอย่างวันไปโรงเรียน';
+
+  @override
+  String get editorEmpty => 'ยังไม่มีภาพ';
+
+  @override
+  String get actArrive => 'มาโรงเรียน';
+
+  @override
+  String get actCircleTime => 'นั่งล้อมวง';
+
+  @override
+  String get actLearning => 'เรียนหนังสือ';
+
+  @override
+  String get actSnack => 'กินของว่าง';
+
+  @override
+  String get actPlay => 'เล่น';
+
+  @override
+  String get actOutside => 'เล่นนอกห้อง';
+
+  @override
+  String get actWashHands => 'ล้างมือ';
+
+  @override
+  String get actToilet => 'เข้าห้องน้ำ';
+
+  @override
+  String get actLunch => 'กินข้าวกลางวัน';
+
+  @override
+  String get actRest => 'นอนพัก';
+
+  @override
+  String get actStory => 'ฟังนิทาน';
+
+  @override
+  String get actArt => 'ศิลปะ';
+
+  @override
+  String get actMusic => 'ดนตรี';
+
+  @override
+  String get actSpeech => 'ฝึกพูด';
+
+  @override
+  String get actExercise => 'ออกกำลังกาย';
+
+  @override
+  String get actBreakfast => 'กินข้าวเช้า';
+
+  @override
+  String get actGetDressed => 'แต่งตัว';
+
+  @override
+  String get actBath => 'อาบน้ำ';
+
+  @override
+  String get actBedtime => 'เข้านอน';
+
+  @override
+  String get actGoHome => 'กลับบ้าน';
 }

@@ -33,11 +33,11 @@ class CalendarStep {
 String yearNumber(DateTime d, {required bool buddhist}) => '${buddhist ? d.year + 543 : d.year}';
 
 StepMode modeFor(CalendarPart part, Level level) => switch (level) {
-      Level.match => StepMode.match,
-      Level.choose => StepMode.choose,
-      // Tracing long words is too much for young children: only numbers are traced.
-      Level.trace => part == CalendarPart.date || part == CalendarPart.year ? StepMode.trace : StepMode.choose,
-    };
+  Level.match => StepMode.match,
+  Level.choose => StepMode.choose,
+  // Tracing long words is too much for young children: only numbers are traced.
+  Level.trace => part == CalendarPart.date || part == CalendarPart.year ? StepMode.trace : StepMode.choose,
+};
 
 /// The steps for [today] in [lang] ('th' or 'en'). The Buddhist year only
 /// applies to Thai.
@@ -46,6 +46,7 @@ List<CalendarStep> buildSteps(
   String lang, {
   required bool buddhistYear,
   Level level = Level.match,
+  Level Function(CalendarPart)? levelFor,
 }) {
   final buddhist = lang == 'th' && buddhistYear;
   final day = DateFormat.EEEE(lang);
@@ -57,7 +58,7 @@ List<CalendarStep> buildSteps(
   final dateOther2 = d <= 20 ? d + 5 : d - 5;
 
   CalendarStep step(CalendarPart part, String right, String other, String other2) {
-    final mode = modeFor(part, level);
+    final mode = modeFor(part, levelFor?.call(part) ?? level);
     final List<String> cards = switch (mode) {
       // The right card swaps sides each day, so the child cannot learn "always left".
       StepMode.match => d.isEven ? [right, other] : [other, right],
@@ -68,11 +69,19 @@ List<CalendarStep> buildSteps(
   }
 
   return [
-    step(CalendarPart.day, day.format(today), day.format(today.add(const Duration(days: 1))),
-        day.format(today.subtract(const Duration(days: 1)))),
+    step(
+      CalendarPart.day,
+      day.format(today),
+      day.format(today.add(const Duration(days: 1))),
+      day.format(today.subtract(const Duration(days: 1))),
+    ),
     step(CalendarPart.date, '$d', '$dateOther', '$dateOther2'),
-    step(CalendarPart.month, month.format(today), month.format(DateTime(today.year, today.month % 12 + 1)),
-        month.format(DateTime(today.year, (today.month + 10) % 12 + 1))),
+    step(
+      CalendarPart.month,
+      month.format(today),
+      month.format(DateTime(today.year, today.month % 12 + 1)),
+      month.format(DateTime(today.year, (today.month + 10) % 12 + 1)),
+    ),
     step(CalendarPart.year, year(today.year), year(today.year + 1), year(today.year - 1)),
   ];
 }

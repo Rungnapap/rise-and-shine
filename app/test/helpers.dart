@@ -1,0 +1,160 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rise_and_shine/app/app.dart';
+import 'package:rise_and_shine/core/speaker.dart';
+import 'package:rise_and_shine/core/storage.dart';
+import 'package:rise_and_shine/features/calendar/domain/trace_shapes.dart';
+import 'package:rise_and_shine/features/calendar/presentation/morning_screen.dart';
+import 'package:rise_and_shine/features/grownup/lock.dart';
+import 'package:rise_and_shine/features/unlock/store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Remembers everything the app said.
+class RecordingSpeaker implements Speaker {
+  final said = <(String, String)>[];
+  final childVoice = <bool>[];
+
+  @override
+  Future<void> say(String text, String languageCode, {bool child = true}) async {
+    said.add((text, languageCode));
+    childVoice.add(child);
+  }
+}
+
+final monday = DateTime(2026, 11, 23, 8, 30);
+
+/// Starts the app like a fresh install (unless [prefs] is given), with the
+/// full version unless [full] is false. The grown-up sum is always 3 + 4.
+Future<({RecordingSpeaker speaker, SharedPreferences prefs})> startApp(
+  WidgetTester tester, {
+  String lang = 'en',
+  Size? size,
+  double text = 1,
+  bool animations = false,
+  bool full = true,
+  DateTime? today,
+  SharedPreferences? prefs,
+  PurchaseStore? store,
+}) async {
+  final speaker = RecordingSpeaker();
+  if (prefs == null) {
+    SharedPreferences.setMockInitialValues({'full': full});
+    prefs = await SharedPreferences.getInstance();
+  }
+  tester.platformDispatcher.localesTestValue = [Locale(lang)];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  tester.view.physicalSize = size ?? const Size(1280, 800); // tablet, landscape
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  tester.platformDispatcher.textScaleFactorTestValue = text;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  // Sunny's endless bobbing would keep tests waiting; most tests switch it off
+  // the same way a tablet's "remove animations" setting does.
+  if (!animations) {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  }
+  await tester.pumpWidget(
+    ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        speakerProvider.overrideWithValue(speaker),
+        clockProvider.overrideWithValue(() => today ?? monday),
+        lockSumProvider.overrideWithValue(() => (3, 4)),
+        if (store != null) storeProvider.overrideWithValue(store),
+      ],
+      child: const RiseApp(),
+    ),
+  );
+  if (animations) {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+  } else {
+    await tester.pumpAndSettle();
+  }
+  return (speaker: speaker, prefs: prefs);
+}
+
+Finder card(String word) => find.byKey(ValueKey('card-$word'));
+Finder pick(String name) => find.byKey(ValueKey('pick-$name'));
+
+Future<void> dragToSlot(WidgetTester tester, String word) async {
+  final from = tester.getCenter(card(word));
+  final to = tester.getCenter(find.byKey(const ValueKey('slot')));
+  await tester.dragFrom(from, to - from);
+  await tester.pump();
+}
+
+Future<void> next(WidgetTester tester) async {
+  await tester.pump(MorningScreen.nextStepDelay);
+  await tester.pumpAndSettle();
+}
+
+Future<void> tapAndNext(WidgetTester tester, Finder f) async {
+  await tester.ensureVisible(f);
+  await tester.pumpAndSettle();
+  await tester.tap(f);
+  await next(tester);
+}
+
+Future<void> tapVisible(WidgetTester tester, Finder f) async {
+  await tester.ensureVisible(f);
+  await tester.pumpAndSettle();
+  await tester.tap(f);
+  await tester.pumpAndSettle();
+}
+
+/// Hold the grown-up button for 3 seconds and answer 3 + 4.
+Future<void> openGrownUps(WidgetTester tester, {int answer = 7}) async {
+  final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('grown-up'))));
+  await tester.pump(const Duration(milliseconds: 3100));
+  await hold.up();
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(ValueKey('sum-$answer')));
+  await tester.pumpAndSettle();
+}
+
+Future<void> closeGrownUps(WidgetTester tester) async {
+  await tapVisible(tester, find.text('Close').last);
+}
+
+/// Open the grown-up area, tap each label, close it.
+Future<void> chooseInSettings(WidgetTester tester, List<String> labels) async {
+  await openGrownUps(tester);
+  for (final label in labels) {
+    await tapVisible(tester, find.text(label));
+  }
+  await closeGrownUps(tester);
+}
+
+/// Traces [text] along its own guide, as a careful child would.
+Future<void> trace(WidgetTester tester, String text) async {
+  final area = find.byKey(const ValueKey('trace'));
+  await tester.ensureVisible(area);
+  await tester.pumpAndSettle();
+  final origin = tester.getTopLeft(area);
+  final layout = traceLayout(text, tester.getSize(area));
+  for (final stroke in layout.strokes) {
+    final g = await tester.startGesture(origin + stroke.first);
+    for (final p in stroke.skip(1)) {
+      await g.moveTo(origin + p);
+    }
+    await g.up();
+    await tester.pump();
+  }
+}
+
+Future<void> calendarLevel1(WidgetTester tester) async {
+  for (final word in ['Monday', '23', 'November', '2026']) {
+    await tapAndNext(tester, card(word));
+  }
+}
+
+/// Weather, feelings and "I'm ready!" after the calendar.
+Future<void> restOfMorning(WidgetTester tester, {String weather = 'sunny', String feeling = 'happy'}) async {
+  await tapAndNext(tester, pick(weather));
+  await tapAndNext(tester, pick(feeling));
+  await tapAndNext(tester, find.byKey(const ValueKey('ready')));
+}

@@ -6,51 +6,97 @@ import 'dart:ui';
 /// stroke, drawn in that direction.
 
 List<Offset> _oval(double cx, double cy, double rx, double ry, {int n = 24}) => [
-      for (var i = 0; i <= n; i++)
-        Offset(cx + rx * cos(-pi / 2 - 2 * pi * i / n), cy + ry * sin(-pi / 2 - 2 * pi * i / n)),
-    ];
+  for (var i = 0; i <= n; i++) Offset(cx + rx * cos(-pi / 2 - 2 * pi * i / n), cy + ry * sin(-pi / 2 - 2 * pi * i / n)),
+];
 
 const double digitWidth = 0.6;
 const double digitGap = 0.2;
 
 final Map<String, List<List<Offset>>> digitStrokes = {
   '0': [_oval(0.3, 0.5, 0.25, 0.45)],
-  '1': [const [Offset(0.14, 0.2), Offset(0.32, 0.05), Offset(0.32, 0.95)]],
+  '1': [
+    const [Offset(0.14, 0.2), Offset(0.32, 0.05), Offset(0.32, 0.95)],
+  ],
   '2': [
     const [
-      Offset(0.07, 0.27), Offset(0.13, 0.12), Offset(0.3, 0.05), Offset(0.47, 0.12), Offset(0.53, 0.28),
-      Offset(0.45, 0.45), Offset(0.07, 0.95), Offset(0.55, 0.95),
-    ]
+      Offset(0.07, 0.27),
+      Offset(0.13, 0.12),
+      Offset(0.3, 0.05),
+      Offset(0.47, 0.12),
+      Offset(0.53, 0.28),
+      Offset(0.45, 0.45),
+      Offset(0.07, 0.95),
+      Offset(0.55, 0.95),
+    ],
   ],
   '3': [
     const [
-      Offset(0.08, 0.13), Offset(0.28, 0.05), Offset(0.47, 0.12), Offset(0.5, 0.3), Offset(0.4, 0.43),
-      Offset(0.26, 0.48), Offset(0.44, 0.54), Offset(0.53, 0.7), Offset(0.47, 0.88), Offset(0.28, 0.95),
+      Offset(0.08, 0.13),
+      Offset(0.28, 0.05),
+      Offset(0.47, 0.12),
+      Offset(0.5, 0.3),
+      Offset(0.4, 0.43),
+      Offset(0.26, 0.48),
+      Offset(0.44, 0.54),
+      Offset(0.53, 0.7),
+      Offset(0.47, 0.88),
+      Offset(0.28, 0.95),
       Offset(0.06, 0.87),
-    ]
+    ],
   ],
-  '4': [const [Offset(0.42, 0.95), Offset(0.42, 0.05), Offset(0.05, 0.68), Offset(0.58, 0.68)]],
+  '4': [
+    const [Offset(0.42, 0.95), Offset(0.42, 0.05), Offset(0.05, 0.68), Offset(0.58, 0.68)],
+  ],
   '5': [
     const [
-      Offset(0.52, 0.05), Offset(0.13, 0.05), Offset(0.09, 0.45), Offset(0.3, 0.39), Offset(0.49, 0.48),
-      Offset(0.54, 0.7), Offset(0.43, 0.9), Offset(0.23, 0.95), Offset(0.06, 0.86),
-    ]
+      Offset(0.52, 0.05),
+      Offset(0.13, 0.05),
+      Offset(0.09, 0.45),
+      Offset(0.3, 0.39),
+      Offset(0.49, 0.48),
+      Offset(0.54, 0.7),
+      Offset(0.43, 0.9),
+      Offset(0.23, 0.95),
+      Offset(0.06, 0.86),
+    ],
   ],
   '6': [
     const [
-      Offset(0.48, 0.1), Offset(0.33, 0.05), Offset(0.16, 0.17), Offset(0.08, 0.42), Offset(0.08, 0.7),
-      Offset(0.18, 0.9), Offset(0.32, 0.95), Offset(0.48, 0.87), Offset(0.53, 0.7), Offset(0.46, 0.54),
-      Offset(0.3, 0.49), Offset(0.15, 0.55), Offset(0.08, 0.68),
-    ]
+      Offset(0.48, 0.1),
+      Offset(0.33, 0.05),
+      Offset(0.16, 0.17),
+      Offset(0.08, 0.42),
+      Offset(0.08, 0.7),
+      Offset(0.18, 0.9),
+      Offset(0.32, 0.95),
+      Offset(0.48, 0.87),
+      Offset(0.53, 0.7),
+      Offset(0.46, 0.54),
+      Offset(0.3, 0.49),
+      Offset(0.15, 0.55),
+      Offset(0.08, 0.68),
+    ],
   ],
-  '7': [const [Offset(0.05, 0.05), Offset(0.55, 0.05), Offset(0.24, 0.95)]],
+  '7': [
+    const [Offset(0.05, 0.05), Offset(0.55, 0.05), Offset(0.24, 0.95)],
+  ],
   '8': [_oval(0.3, 0.27, 0.21, 0.22), _oval(0.3, 0.72, 0.25, 0.23)],
   '9': [
     const [
-      Offset(0.52, 0.3), Offset(0.45, 0.12), Offset(0.3, 0.05), Offset(0.13, 0.12), Offset(0.07, 0.3),
-      Offset(0.14, 0.46), Offset(0.3, 0.5), Offset(0.46, 0.44), Offset(0.52, 0.3), Offset(0.5, 0.62),
-      Offset(0.42, 0.85), Offset(0.25, 0.95), Offset(0.1, 0.9),
-    ]
+      Offset(0.52, 0.3),
+      Offset(0.45, 0.12),
+      Offset(0.3, 0.05),
+      Offset(0.13, 0.12),
+      Offset(0.07, 0.3),
+      Offset(0.14, 0.46),
+      Offset(0.3, 0.5),
+      Offset(0.46, 0.44),
+      Offset(0.52, 0.3),
+      Offset(0.5, 0.62),
+      Offset(0.42, 0.85),
+      Offset(0.25, 0.95),
+      Offset(0.1, 0.9),
+    ],
   ],
 };
 

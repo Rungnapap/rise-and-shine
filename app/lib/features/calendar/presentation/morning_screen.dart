@@ -8,6 +8,14 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
 import '../../../core/speaker.dart';
+import '../../../core/storage.dart';
+import '../../grownup/grown_up_screen.dart';
+import '../../grownup/lock.dart';
+import '../../myday/domain/activities.dart';
+import '../../myday/presentation/activity_words.dart';
+import '../../myday/presentation/my_day_screen.dart';
+import '../../progress/progress.dart';
+import '../../unlock/store.dart';
 import '../domain/calendar_steps.dart';
 import '../domain/weather_feelings.dart';
 import 'pick_grid.dart';
@@ -15,18 +23,24 @@ import 'sunny.dart';
 import 'trace_view.dart';
 import 'words.dart';
 
+/// The kinds of stage in the morning, in order.
+enum StageKind { calendar, weather, feeling, myDay, finish }
+
+class _Stage {
+  const _Stage(this.kind, [this.step]);
+  final StageKind kind;
+  final CalendarStep? step;
+}
+
 /// The morning routine: today's calendar (day, date, month, year), the
-/// weather, how I feel, then "well done". Sunny reacts along the way.
+/// weather, how I feel, my day, then "well done". Which parts appear, and at
+/// which level, is set by the grown-ups. Sunny reacts along the way.
 /// Design: docs/designs/morning-screens.html
 class MorningScreen extends ConsumerStatefulWidget {
   const MorningScreen({super.key});
 
   /// How long a right answer stays on screen before the next step.
   static const nextStepDelay = Duration(milliseconds: 1800);
-
-  static const weatherStage = 4;
-  static const feelingStage = 5;
-  static const finishStage = 6;
 
   @override
   ConsumerState<MorningScreen> createState() => _MorningScreenState();
@@ -36,6 +50,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   int _stage = 0;
   bool _placed = false;
   int _hints = 0;
+  int _totalHints = 0;
   Weather? _weather;
   Feeling? _feeling;
   Timer? _next;
@@ -59,13 +74,16 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   String get _lang => Localizations.localeOf(context).languageCode;
   AppLocalizations get _t => AppLocalizations.of(context)!;
 
-  void _say(String text) =>
-      ref.read(speakerProvider).say(text, _lang, child: ref.read(settingsProvider).childVoice);
+  void _say(String text) {
+    final s = ref.read(settingsProvider);
+    if (!s.voiceOn || text.isEmpty) return;
+    ref.read(speakerProvider).say(text, _lang, child: s.childVoice);
+  }
 
   void _sunny(SunnyMove move) => setState(() {
-        _move = move;
-        _moveId++;
-      });
+    _move = move;
+    _moveId++;
+  });
 
   void _greet() {
     if (!mounted) return;
@@ -73,43 +91,93 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     _sunny(SunnyMove.wave);
   }
 
-  List<CalendarStep> _steps() {
-    final s = ref.read(settingsProvider);
-    return buildSteps(ref.read(clockProvider)(), _lang, buddhistYear: s.buddhistYear, level: s.level);
-  }
-
+  bool get _full => ref.read(fullProvider);
+  bool _on(MorningPart p) => ref.read(settingsProvider).parts.contains(p) && partAllowed(p, full: _full);
   bool get _buddhist => _lang == 'th' && ref.read(settingsProvider).buddhistYear;
 
-  String _prompt(CalendarPart part) => switch (part) {
-        CalendarPart.day => _t.dayPrompt,
-        CalendarPart.date => _t.datePrompt,
-        CalendarPart.month => _t.monthPrompt,
-        CalendarPart.year => _buddhist ? _t.yearPromptBuddhist : _t.yearPromptChristian,
-      };
+  /// The stages for today, from the grown-ups' settings.
+  List<_Stage> _stages() {
+    final s = ref.read(settingsProvider);
+    final steps = buildSteps(
+      ref.read(clockProvider)(),
+      _lang,
+      buddhistYear: s.buddhistYear,
+      levelFor: (p) => levelAllowed(s.levelFor(p), full: _full),
+    );
+    return [
+      for (final step in steps)
+        if (_on(partOf(step.part))) _Stage(StageKind.calendar, step),
+      if (_on(MorningPart.weather)) const _Stage(StageKind.weather),
+      if (_on(MorningPart.feeling)) const _Stage(StageKind.feeling),
+      if (_on(MorningPart.myDay) && s.schedule.isNotEmpty) const _Stage(StageKind.myDay),
+      const _Stage(StageKind.finish),
+    ];
+  }
 
-  String _calendarSentence(List<CalendarStep> steps) {
-    final year = steps[3].answer;
-    return _t.fullSentence(steps[0].answer, steps[1].answer, steps[2].answer,
-        _buddhist ? _t.yearEraBuddhist(year) : _t.yearEraChristian(year));
+  /// A fingerprint of the stages: when it changes, the morning starts over.
+  String _shape() =>
+      [for (final st in _stages()) '${st.kind.name}:${st.step?.part.name}:${st.step?.mode.name}'].join(',');
+
+  String _prompt(CalendarPart part) => switch (part) {
+    CalendarPart.day => _t.dayPrompt,
+    CalendarPart.date => _t.datePrompt,
+    CalendarPart.month => _t.monthPrompt,
+    CalendarPart.year => _buddhist ? _t.yearPromptBuddhist : _t.yearPromptChristian,
+  };
+
+  /// "Today is Monday, 23 November 2026." when all four parts are on;
+  /// otherwise the sentences of the parts that are on.
+  String _calendarSentence(List<_Stage> stages) {
+    final steps = [for (final st in stages) ?st.step];
+    if (steps.length == 4) {
+      final year = steps[3].answer;
+      return _t.fullSentence(
+        steps[0].answer,
+        steps[1].answer,
+        steps[2].answer,
+        _buddhist ? _t.yearEraBuddhist(year) : _t.yearEraChristian(year),
+      );
+    }
+    return [for (final s in steps) '${_prompt(s.part)} ${s.answer}'].join('. ');
   }
 
   String _dayReport() => [
-        if (_weather != null) _t.weatherSentence(weatherWord(_t, _weather!)),
-        if (_feeling != null) _t.feelSentence(feelingWord(_t, _feeling!)),
-      ].join(' ');
+    if (_weather != null) _t.weatherSentence(weatherWord(_t, _weather!)),
+    if (_feeling != null) _t.feelSentence(feelingWord(_t, _feeling!)),
+  ].join(' ');
+
+  void _record(List<_Stage> stages) {
+    ref
+        .read(progressProvider.notifier)
+        .add(
+          MorningRecord(
+            day: dayKey(ref.read(clockProvider)()),
+            levels: {
+              for (final st in stages)
+                if (st.step != null)
+                  st.step!.part: levelAllowed(ref.read(settingsProvider).levelFor(st.step!.part), full: _full),
+            },
+            hints: _totalHints,
+            weather: _weather,
+            feeling: _feeling,
+          ),
+        );
+  }
 
   /// Moves to the next stage after a short pause, so the child sees the result.
   void _advanceSoon() {
     _next = Timer(MorningScreen.nextStepDelay, () {
       if (!mounted) return;
+      final stages = _stages();
       setState(() {
-        _stage++;
+        _stage = (_stage + 1).clamp(0, stages.length - 1);
         _placed = false;
         _hints = 0;
       });
-      if (_stage == MorningScreen.finishStage) {
+      if (stages[_stage].kind == StageKind.finish) {
         setState(() => _mood = SunnyMood.happy);
-        _say('${_t.wellDone} ${_calendarSentence(_steps())} ${_dayReport()}');
+        _record(stages);
+        _say('${_t.wellDone} ${_calendarSentence(stages)} ${_dayReport()}'.trim());
         _sunny(SunnyMove.dance);
       }
     });
@@ -119,7 +187,10 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     if (_placed) return;
     if (card != step.answer) {
       // Gently: the card stays, the box glows, Sunny says "hmm?".
-      setState(() => _hints++);
+      setState(() {
+        _hints++;
+        _totalHints++;
+      });
       _sunny(SunnyMove.hmm);
       // Level 1 shows the answer at once; Level 2 first says "try again".
       _say(step.mode == StepMode.match || _hints >= 2 ? step.answer : _t.tryAgain);
@@ -154,12 +225,21 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     _advanceSoon();
   }
 
+  void _ready() {
+    if (_placed) return;
+    setState(() => _placed = true);
+    _say(_t.myDayReady);
+    _sunny(SunnyMove.cheer);
+    _advanceSoon();
+  }
+
   void _restart() {
     _next?.cancel();
     setState(() {
       _stage = 0;
       _placed = false;
       _hints = 0;
+      _totalHints = 0;
       _weather = null;
       _feeling = null;
       _mood = SunnyMood.happy;
@@ -167,36 +247,74 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     _greet();
   }
 
+  Future<void> _openGrownUps() async {
+    if (!await askGrownUpSum(context, ref) || !mounted) return;
+    final before = _shape();
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GrownUpScreen()));
+    if (mounted && _shape() != before) _restart();
+  }
+
+  void _openMyDay() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
+
   @override
   Widget build(BuildContext context) {
     final t = _t;
     final settings = ref.watch(settingsProvider);
+    ref.watch(fullProvider);
     ref.watch(clockProvider);
-    final steps = _steps();
+    final stages = _stages();
+    final stage = stages[_stage.clamp(0, stages.length - 1)];
+    final hasMyDay = stages.any((s) => s.kind == StageKind.myDay);
+
+    String name(_Stage st) => switch (st.kind) {
+      StageKind.calendar => switch (st.step!.part) {
+        CalendarPart.day => t.partDay,
+        CalendarPart.date => t.partDate,
+        CalendarPart.month => t.partMonth,
+        CalendarPart.year => t.partYear,
+      },
+      StageKind.weather => t.partWeather,
+      StageKind.feeling => t.partFeeling,
+      StageKind.myDay => t.partMyDay,
+      StageKind.finish => t.partFinish,
+    };
+    IconData icon(_Stage st) => switch (st.kind) {
+      StageKind.calendar => switch (st.step!.part) {
+        CalendarPart.day => Icons.calendar_today_rounded,
+        CalendarPart.date => Icons.looks_one_rounded,
+        CalendarPart.month => Icons.date_range_rounded,
+        CalendarPart.year => Icons.event_rounded,
+      },
+      StageKind.weather => Icons.wb_sunny_rounded,
+      StageKind.feeling => Icons.emoji_emotions_rounded,
+      StageKind.myDay => Icons.view_agenda_rounded,
+      StageKind.finish => Icons.star_rounded,
+    };
 
     return Scaffold(
       body: SafeArea(
-        child: LayoutBuilder(builder: (context, box) {
-          final wide = box.maxWidth >= 720;
-          final sunny = Sunny(
-            key: const ValueKey('sunny'),
-            size: wide ? 150 : 52,
-            mood: _mood,
-            move: _move,
-            moveId: _moveId,
-            still: settings.calm,
-          );
-          final content = switch (_stage) {
-            < 4 => _CalendarStepView(
-                key: ValueKey('step-$_stage-${settings.level.name}'),
-                step: steps[_stage],
-                prompt: _prompt(steps[_stage].part),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final wide = box.maxWidth >= 720;
+            final sunny = Sunny(
+              key: const ValueKey('sunny'),
+              size: wide ? 150 : 52,
+              mood: _mood,
+              move: _move,
+              moveId: _moveId,
+              still: settings.calm,
+            );
+            final Widget content = switch (stage.kind) {
+              StageKind.calendar => _CalendarStepView(
+                key: ValueKey('step-$_stage-${stage.step!.mode.name}'),
+                step: stage.step!,
+                prompt: _prompt(stage.step!.part),
                 placed: _placed,
                 hints: _hints,
-                onTry: (card) => _tryCard(card, steps[_stage]),
+                onTry: (card) => _tryCard(card, stage.step!),
                 onSay: _say,
               ),
-            MorningScreen.weatherStage => _PickStage<Weather>(
+              StageKind.weather => _PickStage<Weather>(
                 key: const ValueKey('weather'),
                 prompt: t.weatherPrompt,
                 onSay: _say,
@@ -208,7 +326,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onPick: _pickWeather,
                 ),
               ),
-            MorningScreen.feelingStage => _PickStage<Feeling>(
+              StageKind.feeling => _PickStage<Feeling>(
                 key: const ValueKey('feeling'),
                 prompt: t.feelPrompt,
                 onSay: _say,
@@ -220,77 +338,98 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onPick: _pickFeeling,
                 ),
               ),
-            _ => _FinishView(
-                calendar: _calendarSentence(steps),
+              StageKind.myDay => _MyDayStage(
+                schedule: settings.schedule,
+                placed: _placed,
+                onSay: _say,
+                onReady: _ready,
+              ),
+              StageKind.finish => _FinishView(
+                calendar: _calendarSentence(stages),
                 weather: _weather,
                 feeling: _feeling,
                 showStar: !wide,
                 onSay: _say,
                 onRestart: _restart,
+                onMyDay: hasMyDay ? _openMyDay : null,
               ),
-          };
-          return Column(
-            children: [
-              _TopBar(
-                stage: _stage,
-                names: [
-                  t.partDay, t.partDate, t.partMonth, t.partYear, t.partWeather, t.partFeeling, t.partFinish,
-                ],
-                leading: wide ? null : sunny,
-                onOpenSettings: () => showGrownUpSettings(context),
-              ),
-              Expanded(
-                child: wide
-                    ? Row(
-                        children: [
-                          SizedBox(width: 180, child: Align(alignment: const Alignment(0, 0.5), child: sunny)),
-                          Expanded(child: content),
-                        ],
-                      )
-                    : content,
-              ),
-            ],
-          );
-        }),
+            };
+            return Column(
+              children: [
+                _TopBar(
+                  stage: _stage,
+                  names: [for (final st in stages) name(st)],
+                  icons: [for (final st in stages) icon(st)],
+                  leading: wide ? null : sunny,
+                  onMyDay: hasMyDay ? _openMyDay : null,
+                  onOpenSettings: _openGrownUps,
+                ),
+                Expanded(
+                  child: wide
+                      ? Row(
+                          children: [
+                            SizedBox(
+                              width: 180,
+                              child: Align(alignment: const Alignment(0, 0.5), child: sunny),
+                            ),
+                            Expanded(child: content),
+                          ],
+                        )
+                      : content,
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.stage, required this.names, required this.leading, required this.onOpenSettings});
+  const _TopBar({
+    required this.stage,
+    required this.names,
+    required this.icons,
+    required this.leading,
+    required this.onMyDay,
+    required this.onOpenSettings,
+  });
 
   final int stage;
   final List<String> names;
+  final List<IconData> icons;
 
   /// A small Sunny on narrow screens; the logo on wide ones.
   final Widget? leading;
+  final VoidCallback? onMyDay;
   final VoidCallback onOpenSettings;
-
-  static const _icons = [
-    Icons.calendar_today_rounded,
-    Icons.looks_one_rounded,
-    Icons.date_range_rounded,
-    Icons.event_rounded,
-    Icons.wb_sunny_rounded,
-    Icons.emoji_emotions_rounded,
-    Icons.star_rounded,
-  ];
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Row(
         children: [
           leading ??
               Text.rich(
-                const TextSpan(children: [
-                  TextSpan(text: 'Rise ', style: TextStyle(color: RiseColors.blue)),
-                  TextSpan(text: '& ', style: TextStyle(color: RiseColors.ink)),
-                  TextSpan(text: 'Shine', style: TextStyle(color: RiseColors.orange)),
-                ]),
+                const TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'Rise ',
+                      style: TextStyle(color: RiseColors.blue),
+                    ),
+                    TextSpan(
+                      text: '& ',
+                      style: TextStyle(color: RiseColors.ink),
+                    ),
+                    TextSpan(
+                      text: 'Shine',
+                      style: TextStyle(color: RiseColors.orange),
+                    ),
+                  ],
+                ),
                 textScaler: TextScaler.noScaling,
                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
               ),
@@ -307,8 +446,10 @@ class _TopBar extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
                         child: Semantics(
-                          label: t.stepState(names[i],
-                              i < stage ? t.stateDone : (i == stage ? t.stateNow : t.stateLater)),
+                          label: t.stepState(
+                            names[i],
+                            i < stage ? t.stateDone : (i == stage ? t.stateNow : t.stateLater),
+                          ),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 250),
                             width: i == stage ? 44 : 36,
@@ -320,15 +461,15 @@ class _TopBar extends StatelessWidget {
                               shape: BoxShape.circle,
                               border: Border.all(
                                 width: 2,
-                                color: i < stage
-                                    ? RiseColors.green
-                                    : (i == stage ? RiseColors.sun : RiseColors.line),
+                                color: i < stage ? RiseColors.green : (i == stage ? RiseColors.sun : RiseColors.line),
                               ),
                             ),
                             child: ExcludeSemantics(
-                              child: Icon(i < stage ? Icons.check_rounded : _icons[i],
-                                  size: i == stage ? 24 : 18,
-                                  color: i < stage ? RiseColors.green : RiseColors.ink),
+                              child: Icon(
+                                i < stage ? Icons.check_rounded : icons[i],
+                                size: i == stage ? 24 : 18,
+                                color: i < stage ? RiseColors.green : RiseColors.ink,
+                              ),
                             ),
                           ),
                         ),
@@ -338,6 +479,19 @@ class _TopBar extends StatelessWidget {
               ),
             ),
           ),
+          if (onMyDay != null) ...[
+            const SizedBox(width: 10),
+            SizedBox.square(
+              dimension: RiseSizes.childTouch,
+              child: IconButton.filledTonal(
+                key: const ValueKey('open-myday'),
+                tooltip: t.myDayTitle,
+                iconSize: 30,
+                onPressed: onMyDay,
+                icon: const Icon(Icons.view_agenda_rounded),
+              ),
+            ),
+          ],
           const SizedBox(width: 10),
           _GrownUpButton(onOpen: onOpenSettings),
         ],
@@ -346,8 +500,8 @@ class _TopBar extends StatelessWidget {
   }
 }
 
-/// Opens grown-up settings only after holding for 3 seconds (simple version of
-/// ST-1; the full lock comes in Milestone 4).
+/// Opens the grown-up area only after holding for 3 seconds and answering a
+/// sum (ST-1).
 class _GrownUpButton extends StatelessWidget {
   const _GrownUpButton({required this.onOpen});
   final VoidCallback onOpen;
@@ -375,6 +529,78 @@ class _GrownUpButton extends StatelessWidget {
           ),
           child: const Icon(Icons.settings_outlined, color: RiseColors.muted),
         ),
+      ),
+    );
+  }
+}
+
+/// "Today I will…": the day's pictures in order, then "I'm ready!".
+class _MyDayStage extends StatelessWidget {
+  const _MyDayStage({required this.schedule, required this.placed, required this.onSay, required this.onReady});
+
+  final List<Activity> schedule;
+  final bool placed;
+  final ValueChanged<String> onSay;
+  final VoidCallback onReady;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final short = MediaQuery.sizeOf(context).height < 560;
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(20, short ? 2 : 8, 20, short ? 8 : 24),
+      child: Column(
+        children: [
+          _PromptCard(
+            prompt: t.myDayPrompt,
+            onSay: onSay,
+            onListen: () => onSay(scheduleSentence(t, schedule)),
+            compact: short,
+          ),
+          SizedBox(height: short ? 8 : 16),
+          if (short)
+            // One row that scrolls sideways, so "I'm ready!" stays on screen.
+            SizedBox(
+              height: 112,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: schedule.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, i) => ScheduleCard(
+                  key: ValueKey('plan-$i'),
+                  activity: schedule[i],
+                  onTap: () => onSay(activityWord(t, schedule[i])),
+                ),
+              ),
+            )
+          else
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < schedule.length; i++)
+                  ScheduleCard(
+                    key: ValueKey('plan-$i'),
+                    activity: schedule[i],
+                    onTap: () => onSay(activityWord(t, schedule[i])),
+                  ),
+              ],
+            ),
+          SizedBox(height: short ? 10 : 20),
+          FilledButton.icon(
+            key: const ValueKey('ready'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(220, RiseSizes.childTouch),
+              backgroundColor: placed ? RiseColors.green : RiseColors.sun,
+              foregroundColor: RiseColors.ink,
+              textStyle: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+            ),
+            onPressed: placed ? null : onReady,
+            icon: const Icon(Icons.thumb_up_alt_rounded),
+            label: Text(t.myDayReady),
+          ),
+        ],
       ),
     );
   }
@@ -415,9 +641,10 @@ class _PromptCard extends StatelessWidget {
           _SpeakButton(label: t.listen, onPressed: onListen),
           GestureDetector(
             onTap: () => onSay(prompt),
-            child: Text(prompt,
-                style: TextStyle(
-                    fontSize: compact ? 28 : 34, fontWeight: FontWeight.w700, color: RiseColors.ink)),
+            child: Text(
+              prompt,
+              style: TextStyle(fontSize: compact ? 28 : 34, fontWeight: FontWeight.w700, color: RiseColors.ink),
+            ),
           ),
           ?slot,
         ],
@@ -548,26 +775,28 @@ class _Card extends StatelessWidget {
   final VoidCallback onTap;
 
   Widget _face({bool lifted = false}) => Container(
-        constraints: const BoxConstraints(minWidth: 150, minHeight: RiseSizes.card),
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
-        decoration: BoxDecoration(
-          color: RiseColors.paper,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: lifted ? RiseColors.blue : RiseColors.line, width: 3),
-          boxShadow: [
-            BoxShadow(
-              color: lifted ? RiseColors.ink.withValues(alpha: 0.18) : RiseColors.line,
-              offset: Offset(0, lifted ? 12 : 5),
-              blurRadius: lifted ? 20 : 0,
-            ),
-          ],
+    constraints: const BoxConstraints(minWidth: 150, minHeight: RiseSizes.card),
+    padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+    decoration: BoxDecoration(
+      color: RiseColors.paper,
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: lifted ? RiseColors.blue : RiseColors.line, width: 3),
+      boxShadow: [
+        BoxShadow(
+          color: lifted ? RiseColors.ink.withValues(alpha: 0.18) : RiseColors.line,
+          offset: Offset(0, lifted ? 12 : 5),
+          blurRadius: lifted ? 20 : 0,
         ),
-        child: Center(
-          widthFactor: 1,
-          child: Text(word,
-              style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: RiseColors.ink)),
-        ),
-      );
+      ],
+    ),
+    child: Center(
+      widthFactor: 1,
+      child: Text(
+        word,
+        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: RiseColors.ink),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -585,7 +814,10 @@ class _Card extends StatelessWidget {
           ),
         ),
         childWhenDragging: Opacity(opacity: 0.3, child: _face()),
-        child: GestureDetector(onTap: onTap, child: ExcludeSemantics(child: _face())),
+        child: GestureDetector(
+          onTap: onTap,
+          child: ExcludeSemantics(child: _face()),
+        ),
       ),
     );
   }
@@ -651,6 +883,7 @@ class _FinishView extends StatelessWidget {
     required this.showStar,
     required this.onSay,
     required this.onRestart,
+    required this.onMyDay,
   });
 
   final String calendar;
@@ -662,6 +895,9 @@ class _FinishView extends StatelessWidget {
   final ValueChanged<String> onSay;
   final VoidCallback onRestart;
 
+  /// Opens My day; null when My day is off.
+  final VoidCallback? onMyDay;
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
@@ -670,8 +906,7 @@ class _FinishView extends StatelessWidget {
       if (weather != null) t.weatherSentence(weatherWord(t, weather!)),
       if (feeling != null) t.feelSentence(feelingWord(t, feeling!)),
     ];
-    final sentenceStyle = TextStyle(
-        fontSize: short ? 24 : 28, fontWeight: FontWeight.w600, color: RiseColors.ink);
+    final sentenceStyle = TextStyle(fontSize: short ? 21 : 28, fontWeight: FontWeight.w600, color: RiseColors.ink);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(24, 0, 24, short ? 8 : 20),
       child: Column(
@@ -688,12 +923,14 @@ class _FinishView extends StatelessWidget {
                   curve: Curves.elasticOut,
                   builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
                   child: ExcludeSemantics(
-                      child: Icon(Icons.star_rounded, size: short ? 64 : 120, color: RiseColors.sun)),
+                    child: Icon(Icons.star_rounded, size: short ? 64 : 120, color: RiseColors.sun),
+                  ),
                 ),
-              Text(t.wellDone,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontSize: short ? 38 : 44, fontWeight: FontWeight.w800, color: RiseColors.ink)),
+              Text(
+                t.wellDone,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: short ? 32 : 44, fontWeight: FontWeight.w800, color: RiseColors.ink),
+              ),
             ],
           ),
           SizedBox(height: short ? 6 : 14),
@@ -720,108 +957,45 @@ class _FinishView extends StatelessWidget {
                   Text(report.first, style: sentenceStyle),
                 ],
                 if (feeling != null) ...[
-                  ExcludeSemantics(
-                      child: Sunny(size: 44, mood: moodFor(feeling!), still: true, rays: false)),
+                  ExcludeSemantics(child: Sunny(size: 44, mood: moodFor(feeling!), still: true, rays: false)),
                   Text(report.last, style: sentenceStyle),
                 ],
               ],
             ),
           ],
           SizedBox(height: short ? 8 : 24),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(220, RiseSizes.childTouch),
-              backgroundColor: RiseColors.sun,
-              foregroundColor: RiseColors.ink,
-              textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-            ),
-            onPressed: onRestart,
-            icon: const Icon(Icons.replay_rounded),
-            label: Text(t.startAgain),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 16,
+            runSpacing: 12,
+            children: [
+              if (onMyDay != null)
+                FilledButton.icon(
+                  key: const ValueKey('finish-myday'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(200, RiseSizes.childTouch),
+                    backgroundColor: RiseColors.blue,
+                    textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                  ),
+                  onPressed: onMyDay,
+                  icon: const Icon(Icons.view_agenda_rounded),
+                  label: Text(t.myDayTitle),
+                ),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(200, RiseSizes.childTouch),
+                  backgroundColor: RiseColors.sun,
+                  foregroundColor: RiseColors.ink,
+                  textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                ),
+                onPressed: onRestart,
+                icon: const Icon(Icons.replay_rounded),
+                label: Text(t.startAgain),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
-}
-
-/// Language, year style, level and calm mode, for adults.
-Future<void> showGrownUpSettings(BuildContext context) {
-  return showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (context) => Consumer(builder: (context, ref, _) {
-      final t = AppLocalizations.of(context)!;
-      final s = ref.watch(settingsProvider);
-      final c = ref.read(settingsProvider.notifier);
-      const heading = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
-      return SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(t.settingsTitle, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 12),
-                Text(t.levelTitle, style: heading),
-                RadioGroup<Level>(
-                  groupValue: s.level,
-                  onChanged: (v) => c.setLevel(v ?? Level.match),
-                  child: Column(children: [
-                    RadioListTile<Level>(value: Level.match, title: Text(t.level1)),
-                    RadioListTile<Level>(value: Level.choose, title: Text(t.level2)),
-                    RadioListTile<Level>(value: Level.trace, title: Text(t.level3)),
-                  ]),
-                ),
-                SwitchListTile(
-                  value: s.calm,
-                  onChanged: c.setCalm,
-                  title: Text(t.calmMode),
-                ),
-                SwitchListTile(
-                  value: s.childVoice,
-                  onChanged: (v) {
-                    c.setChildVoice(v);
-                    // Let the adult hear the difference straight away.
-                    ref.read(speakerProvider).say(t.goodMorning, Localizations.localeOf(context).languageCode, child: v);
-                  },
-                  title: Text(t.childVoice),
-                ),
-                const SizedBox(height: 8),
-                Text(t.language, style: heading),
-                RadioGroup<String>(
-                  groupValue: s.locale?.languageCode ?? 'device',
-                  onChanged: (v) => c.setLocale(v == null || v == 'device' ? null : Locale(v)),
-                  child: Column(children: [
-                    RadioListTile<String>(value: 'device', title: Text(t.langDevice)),
-                    const RadioListTile<String>(value: 'th', title: Text('ไทย')),
-                    const RadioListTile<String>(value: 'en', title: Text('English')),
-                  ]),
-                ),
-                const SizedBox(height: 8),
-                Text(t.yearStyle, style: heading),
-                RadioGroup<bool>(
-                  groupValue: s.buddhistYear,
-                  onChanged: (v) => c.setBuddhistYear(v ?? true),
-                  child: Column(children: [
-                    RadioListTile<bool>(value: true, title: Text(t.yearBuddhist)),
-                    RadioListTile<bool>(value: false, title: Text(t.yearChristian)),
-                  ]),
-                ),
-                const SizedBox(height: 12),
-                FilledButton(
-                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(t.close),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }),
-  );
 }

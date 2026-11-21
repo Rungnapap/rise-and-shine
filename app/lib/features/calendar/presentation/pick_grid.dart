@@ -49,10 +49,7 @@ class PickGrid<T extends Enum> extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 4 : 10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      width: 3,
-                      color: item == selected ? RiseColors.sun : RiseColors.line,
-                    ),
+                    border: Border.all(width: 3, color: item == selected ? RiseColors.sun : RiseColors.line),
                   ),
                   child: ExcludeSemantics(
                     child: Column(
@@ -63,12 +60,15 @@ class PickGrid<T extends Enum> extends StatelessWidget {
                         FittedBox(
                           // Long words ("partly cloudy") shrink a little instead of wrapping.
                           fit: compact ? BoxFit.scaleDown : BoxFit.none,
-                          child: Text(word(item),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  fontSize: compact ? 19 : 22,
-                                  fontWeight: FontWeight.w700,
-                                  color: RiseColors.ink)),
+                          child: Text(
+                            word(item),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: compact ? 19 : 22,
+                              fontWeight: FontWeight.w700,
+                              color: RiseColors.ink,
+                            ),
+                          ),
                         ),
                       ],
                     ),

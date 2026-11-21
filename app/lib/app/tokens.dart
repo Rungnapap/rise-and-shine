@@ -26,8 +26,10 @@ class RiseSizes {
 ThemeData buildTheme() {
   return ThemeData(
     useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(seedColor: RiseColors.blue, surface: RiseColors.sky)
-        .copyWith(primary: RiseColors.blue, onSurface: RiseColors.ink),
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: RiseColors.blue,
+      surface: RiseColors.sky,
+    ).copyWith(primary: RiseColors.blue, onSurface: RiseColors.ink),
     scaffoldBackgroundColor: RiseColors.sky,
     materialTapTargetSize: MaterialTapTargetSize.padded,
   );

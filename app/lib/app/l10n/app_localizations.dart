@@ -62,8 +62,7 @@ import 'app_localizations_th.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('th'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('th')];
 
   /// No description provided for @appTitle.
   ///
@@ -475,10 +469,399 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Child-like voice (Sunny\'s voice)'**
   String get childVoice;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown-ups only'**
+  String get lockTitle;
+
+  /// No description provided for @lockQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is {a} + {b}?'**
+  String lockQuestion(int a, int b);
+
+  /// No description provided for @lockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In the full version'**
+  String get lockedHint;
+
+  /// No description provided for @levelsEach.
+  ///
+  /// In en, this message translates to:
+  /// **'A level for each part'**
+  String get levelsEach;
+
+  /// No description provided for @partsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts of the morning'**
+  String get partsTitle;
+
+  /// No description provided for @partMyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'My day'**
+  String get partMyDay;
+
+  /// No description provided for @myDayEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the picture schedule'**
+  String get myDayEdit;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice and Sunny'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Read words aloud'**
+  String get voiceOn;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// No description provided for @progressOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See the last mornings'**
+  String get progressOpen;
+
+  /// No description provided for @progressEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mornings finished yet.'**
+  String get progressEmpty;
+
+  /// No description provided for @progressHints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no help needed} =1{1 hint} other{{count} hints}}'**
+  String progressHints(int count);
+
+  /// No description provided for @progressLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String progressLevel(int n);
+
+  /// No description provided for @progressMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed levels'**
+  String get progressMixed;
+
+  /// No description provided for @progressMyDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'My day today: {done} of {total} done'**
+  String progressMyDayToday(int done, int total);
+
+  /// No description provided for @fullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full version'**
+  String get fullTitle;
+
+  /// No description provided for @fullPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all 3 levels, feelings, My day and progress with one payment.'**
+  String get fullPitch;
+
+  /// No description provided for @fullFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'All 3 levels: Match, Choose, Trace & Write'**
+  String get fullFeature1;
+
+  /// No description provided for @fullFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I feel?'**
+  String get fullFeature2;
+
+  /// No description provided for @fullFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'My day picture schedule'**
+  String get fullFeature3;
+
+  /// No description provided for @fullFeature4.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress for grown-ups'**
+  String get fullFeature4;
+
+  /// No description provided for @fullBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy for {price}'**
+  String fullBuy(String price);
+
+  /// No description provided for @fullRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'I already bought it'**
+  String get fullRestore;
+
+  /// No description provided for @fullUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying is not available yet.'**
+  String get fullUnavailable;
+
+  /// No description provided for @fullThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Everything is unlocked.'**
+  String get fullThanks;
+
+  /// No description provided for @fullFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not finish. Please try again.'**
+  String get fullFailed;
+
+  /// No description provided for @fullNothingToRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier purchase was found.'**
+  String get fullNothingToRestore;
+
+  /// No description provided for @fullOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the full version. Thank you!'**
+  String get fullOwned;
+
+  /// No description provided for @myDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My day'**
+  String get myDayTitle;
+
+  /// No description provided for @myDayPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today I will…'**
+  String get myDayPrompt;
+
+  /// No description provided for @myDayReady.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m ready!'**
+  String get myDayReady;
+
+  /// No description provided for @myDayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now:'**
+  String get myDayNow;
+
+  /// No description provided for @myDayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done!'**
+  String get myDayDone;
+
+  /// No description provided for @myDayDoneSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{activity}, done!'**
+  String myDayDoneSay(String activity);
+
+  /// No description provided for @myDayAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You did everything today!'**
+  String get myDayAllDone;
+
+  /// No description provided for @scheduleFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get scheduleFirst;
+
+  /// No description provided for @scheduleThen.
+  ///
+  /// In en, this message translates to:
+  /// **', then '**
+  String get scheduleThen;
+
+  /// No description provided for @scheduleEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get scheduleEnd;
+
+  /// No description provided for @editorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture schedule'**
+  String get editorTitle;
+
+  /// No description provided for @editorAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a picture'**
+  String get editorAdd;
+
+  /// No description provided for @editorRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {activity}'**
+  String editorRemove(String activity);
+
+  /// No description provided for @editorReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the example school day'**
+  String get editorReset;
+
+  /// No description provided for @editorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pictures yet.'**
+  String get editorEmpty;
+
+  /// No description provided for @actArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'arrive at school'**
+  String get actArrive;
+
+  /// No description provided for @actCircleTime.
+  ///
+  /// In en, this message translates to:
+  /// **'circle time'**
+  String get actCircleTime;
+
+  /// No description provided for @actLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'learning'**
+  String get actLearning;
+
+  /// No description provided for @actSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'snack'**
+  String get actSnack;
+
+  /// No description provided for @actPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'play'**
+  String get actPlay;
+
+  /// No description provided for @actOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'play outside'**
+  String get actOutside;
+
+  /// No description provided for @actWashHands.
+  ///
+  /// In en, this message translates to:
+  /// **'wash hands'**
+  String get actWashHands;
+
+  /// No description provided for @actToilet.
+  ///
+  /// In en, this message translates to:
+  /// **'toilet'**
+  String get actToilet;
+
+  /// No description provided for @actLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'lunch'**
+  String get actLunch;
+
+  /// No description provided for @actRest.
+  ///
+  /// In en, this message translates to:
+  /// **'rest'**
+  String get actRest;
+
+  /// No description provided for @actStory.
+  ///
+  /// In en, this message translates to:
+  /// **'story time'**
+  String get actStory;
+
+  /// No description provided for @actArt.
+  ///
+  /// In en, this message translates to:
+  /// **'art'**
+  String get actArt;
+
+  /// No description provided for @actMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'music'**
+  String get actMusic;
+
+  /// No description provided for @actSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'speech practice'**
+  String get actSpeech;
+
+  /// No description provided for @actExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'exercise'**
+  String get actExercise;
+
+  /// No description provided for @actBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'breakfast'**
+  String get actBreakfast;
+
+  /// No description provided for @actGetDressed.
+  ///
+  /// In en, this message translates to:
+  /// **'get dressed'**
+  String get actGetDressed;
+
+  /// No description provided for @actBath.
+  ///
+  /// In en, this message translates to:
+  /// **'bath'**
+  String get actBath;
+
+  /// No description provided for @actBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'bedtime'**
+  String get actBedtime;
+
+  /// No description provided for @actGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'go home'**
+  String get actGoHome;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -487,8 +870,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'th'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'th'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

@@ -1,21 +1,34 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/storage.dart';
 import '../features/calendar/domain/calendar_steps.dart';
+import '../features/myday/domain/activities.dart';
 
-/// Grown-up settings. Kept in memory for now; saving them comes with the
-/// grown-up area in Milestone 4.
+/// The parts of the morning a grown-up can switch on or off (ST-2).
+enum MorningPart { day, date, month, year, weather, feeling, myDay }
+
+MorningPart partOf(CalendarPart p) => switch (p) {
+  CalendarPart.day => MorningPart.day,
+  CalendarPart.date => MorningPart.date,
+  CalendarPart.month => MorningPart.month,
+  CalendarPart.year => MorningPart.year,
+};
+
+/// Grown-up settings, saved on the tablet.
 class AppSettings {
   const AppSettings({
     this.locale,
     this.buddhistYear = true,
-    this.level = Level.match,
+    this.levels = const {},
+    this.parts = const {...MorningPart.values},
     this.calm = false,
     this.childVoice = true,
+    this.voiceOn = true,
+    this.schedule = defaultSchedule,
   });
-
-  /// A higher, child-like voice (on by default; the owner asked for children's voices).
-  final bool childVoice;
 
   /// null = the tablet's own language.
   final Locale? locale;
@@ -23,37 +36,126 @@ class AppSettings {
   /// Thai only: show the year as พ.ศ. (true) or ค.ศ. (false).
   final bool buddhistYear;
 
-  /// One level for the whole morning (per part in Milestone 4).
-  final Level level;
+  /// The level for each calendar part (LV-1 to LV-3). Missing = Level 1.
+  final Map<CalendarPart, Level> levels;
+
+  /// Which parts of the morning are on.
+  final Set<MorningPart> parts;
 
   /// Calm mode: Sunny stays still (SU-3).
   final bool calm;
 
+  /// A higher, child-like voice (on by default; the owner asked for children's voices).
+  final bool childVoice;
+
+  /// Read words aloud at all.
+  final bool voiceOn;
+
+  /// Today's picture schedule (DAY-1).
+  final List<Activity> schedule;
+
+  Level levelFor(CalendarPart part) => levels[part] ?? Level.match;
+
+  /// The level shown as "all parts", or null when the parts differ.
+  Level? get commonLevel {
+    final set = CalendarPart.values.map(levelFor).toSet();
+    return set.length == 1 ? set.first : null;
+  }
+
   AppSettings copyWith({
     Locale? Function()? locale,
     bool? buddhistYear,
-    Level? level,
+    Map<CalendarPart, Level>? levels,
+    Set<MorningPart>? parts,
     bool? calm,
     bool? childVoice,
-  }) =>
-      AppSettings(
-        locale: locale == null ? this.locale : locale(),
-        buddhistYear: buddhistYear ?? this.buddhistYear,
-        level: level ?? this.level,
-        calm: calm ?? this.calm,
-        childVoice: childVoice ?? this.childVoice,
-      );
+    bool? voiceOn,
+    List<Activity>? schedule,
+  }) => AppSettings(
+    locale: locale == null ? this.locale : locale(),
+    buddhistYear: buddhistYear ?? this.buddhistYear,
+    levels: levels ?? this.levels,
+    parts: parts ?? this.parts,
+    calm: calm ?? this.calm,
+    childVoice: childVoice ?? this.childVoice,
+    voiceOn: voiceOn ?? this.voiceOn,
+    schedule: schedule ?? this.schedule,
+  );
+
+  Map<String, Object?> toJson() => {
+    'locale': locale?.languageCode,
+    'buddhistYear': buddhistYear,
+    'levels': {for (final e in levels.entries) e.key.name: e.value.name},
+    'parts': [for (final p in parts) p.name],
+    'calm': calm,
+    'childVoice': childVoice,
+    'voiceOn': voiceOn,
+    'schedule': [for (final a in schedule) a.name],
+  };
+
+  /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
+  factory AppSettings.fromJson(Map<String, Object?> j) {
+    T? byName<T extends Enum>(List<T> values, Object? name) => values.where((v) => v.name == name).firstOrNull;
+    final levels = <CalendarPart, Level>{};
+    for (final e in (j['levels'] as Map? ?? const {}).entries) {
+      final part = byName(CalendarPart.values, e.key);
+      final level = byName(Level.values, e.value);
+      if (part != null && level != null) levels[part] = level;
+    }
+    final parts = {for (final n in (j['parts'] as List? ?? const [])) ?byName(MorningPart.values, n)};
+    final schedule = [for (final n in (j['schedule'] as List? ?? const [])) ?byName(Activity.values, n)];
+    final lang = j['locale'] as String?;
+    return AppSettings(
+      locale: lang == null ? null : Locale(lang),
+      buddhistYear: j['buddhistYear'] as bool? ?? true,
+      levels: levels,
+      parts: parts.isEmpty ? const {...MorningPart.values} : parts,
+      calm: j['calm'] as bool? ?? false,
+      childVoice: j['childVoice'] as bool? ?? true,
+      voiceOn: j['voiceOn'] as bool? ?? true,
+      schedule: j.containsKey('schedule') ? schedule : defaultSchedule,
+    );
+  }
 }
 
 class SettingsController extends Notifier<AppSettings> {
-  @override
-  AppSettings build() => const AppSettings();
+  static const _key = 'settings';
 
-  void setLocale(Locale? locale) => state = state.copyWith(locale: () => locale);
-  void setBuddhistYear(bool value) => state = state.copyWith(buddhistYear: value);
-  void setLevel(Level level) => state = state.copyWith(level: level);
-  void setCalm(bool value) => state = state.copyWith(calm: value);
-  void setChildVoice(bool value) => state = state.copyWith(childVoice: value);
+  @override
+  AppSettings build() {
+    final saved = ref.read(prefsProvider).getString(_key);
+    if (saved == null) return const AppSettings();
+    try {
+      return AppSettings.fromJson(jsonDecode(saved) as Map<String, Object?>);
+    } catch (_) {
+      return const AppSettings();
+    }
+  }
+
+  void _set(AppSettings s) {
+    state = s;
+    ref.read(prefsProvider).setString(_key, jsonEncode(s.toJson()));
+  }
+
+  void setLocale(Locale? locale) => _set(state.copyWith(locale: () => locale));
+  void setBuddhistYear(bool value) => _set(state.copyWith(buddhistYear: value));
+  void setCalm(bool value) => _set(state.copyWith(calm: value));
+  void setChildVoice(bool value) => _set(state.copyWith(childVoice: value));
+  void setVoiceOn(bool value) => _set(state.copyWith(voiceOn: value));
+  void setSchedule(List<Activity> value) => _set(state.copyWith(schedule: List.unmodifiable(value)));
+
+  /// The same level for every calendar part.
+  void setAllLevels(Level level) => _set(state.copyWith(levels: {for (final p in CalendarPart.values) p: level}));
+
+  void setLevel(CalendarPart part, Level level) => _set(state.copyWith(levels: {...state.levels, part: level}));
+
+  /// Turns a part on or off. The last part that is on cannot be turned off.
+  void setPart(MorningPart part, bool on) {
+    final parts = {...state.parts};
+    on ? parts.add(part) : parts.remove(part);
+    if (parts.isEmpty) return;
+    _set(state.copyWith(parts: parts));
+  }
 }
 
 final settingsProvider = NotifierProvider<SettingsController, AppSettings>(SettingsController.new);
