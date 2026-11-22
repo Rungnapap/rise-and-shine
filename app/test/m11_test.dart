@@ -38,11 +38,11 @@ int bestOf(Story s) => s.best.first;
 
 void main() {
   group('the stories (from What Would You Do?)', () {
-    test('36 stories, 6 per theme, each with a best choice and one to rethink', () {
-      expect(stories, hasLength(36));
-      expect([for (final s in stories) s.number], [for (var i = 1; i <= 36; i++) i]);
+    test('60 stories, 10 per theme, each with a best choice and one to rethink', () {
+      expect(stories, hasLength(60));
+      expect([for (final s in stories) s.number], [for (var i = 1; i <= 60; i++) i]);
       for (final theme in StoryTheme.values) {
-        expect(storiesOf(theme), hasLength(6));
+        expect(storiesOf(theme), hasLength(10));
       }
       for (final s in stories) {
         expect(s.choices, hasLength(3));
@@ -72,7 +72,7 @@ void main() {
 
     test('Thai stories are in Thai, with Thai names', () {
       final thai = RegExp('[฀-๿]');
-      const names = ['Mia', 'Leo', 'Sam', 'Ava', 'Kofi', 'Lily', 'Omar', 'Amara', 'Ben', 'Hana', 'Kai', 'Noor', 'Ravi', 'Zoe'];
+      const names = ['Mia', 'Leo', 'Sam', 'Ava', 'Kofi', 'Lily', 'Omar', 'Amara', 'Ben', 'Hana', 'Kai', 'Noor', 'Ravi', 'Zoe', 'Rosa'];
       for (final s in stories) {
         for (final w in [s.title, s.text, ...s.choices, s.why, s.talk]) {
           expect(thai.hasMatch(w.$2), isTrue, reason: '${s.number}: ${w.$2}');
@@ -118,8 +118,8 @@ void main() {
       }
       expect(find.byKey(const ValueKey('story-done')), findsOneWidget);
       final saved = jsonDecode(app.prefs.getString('stories')!) as Map;
-      expect(saved['done'], [1, 2, 3, 4, 5, 6]);
-      expect(saved['kindFirst'], [2, 3, 4, 5, 6], reason: 'story 1 needed a second try');
+      expect(saved['done'], [1, 2, 3, 4, 5, 6, 37, 38, 39, 40]);
+      expect(saved['kindFirst'], [2, 3, 4, 5, 6, 37, 38, 39, 40], reason: 'story 1 needed a second try');
     });
 
     testWidgets('an "also OK" choice says it can work too', (tester) async {
@@ -184,7 +184,7 @@ void main() {
       await openGrownUps(tester);
       await tapVisible(tester, find.text('See the last mornings'));
       expect(find.byKey(const ValueKey('story-progress')), findsOneWidget);
-      expect(find.text('1 of 6 stories · first choice kind or safe in 1'), findsOneWidget);
+      expect(find.text('1 of 10 stories · first choice kind or safe in 1'), findsOneWidget);
     });
 
     for (final lang in ['en', 'th']) {

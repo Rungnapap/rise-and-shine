@@ -125,7 +125,7 @@ class _StoriesScreenState extends ConsumerState<StoriesScreen> {
                             name: themeName(t, theme),
                             locked: !full && theme != StoryTheme.sharing,
                             done: storiesOf(theme).where((st) => done.contains(st.number)).length,
-                            total: full ? 6 : (theme == StoryTheme.sharing ? freeStories.length : 6),
+                            total: full || theme != StoryTheme.sharing ? storiesOf(theme).length : freeStories.length,
                             onTap: () {
                               if (!full && theme != StoryTheme.sharing) {
                                 askGrownUpToUnlock(context, ref, storyFriend);
@@ -211,16 +211,23 @@ class _ThemeTile extends StatelessWidget {
                     ),
                   ),
                   if (!locked)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var i = 0; i < total; i++)
-                          Icon(
-                            i < done ? Icons.star_rounded : Icons.star_border_rounded,
-                            size: 20,
-                            color: i < done ? RiseColors.sun : RiseColors.line,
-                          ),
-                      ],
+                    // One star per story (10 per theme): two rows of five, made smaller to fit.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SizedBox(
+                        width: 5 * 20,
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (var i = 0; i < total; i++)
+                              Icon(
+                                i < done ? Icons.star_rounded : Icons.star_border_rounded,
+                                size: 20,
+                                color: i < done ? RiseColors.sun : RiseColors.line,
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
                 ],
               ),

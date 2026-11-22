@@ -126,7 +126,7 @@ change each day. Suggested: one "about me" card a day, taking turns, with a grow
 Flutter). A grown-up "About this child" form; tests for every part, Thai name splitting, age on the
 day before and on the birthday, moving old data to child 1, and a small phone at 200% text.
 
-## Milestone 9 — Closed test and launch (in progress)
+## Milestone 9 — Closed test and launch (in progress; continues after Milestone 13)
 
 - Done 2026-11-22: real Google Play payment (`in_app_purchase`, product `full_version`), signed store build
   (`docs/STORE_BUILD.md`), name "LEM Rise & Shine Morning", privacy page `docs/store/privacy.html`, store text.
@@ -194,6 +194,57 @@ the sticker look and "one part of a picture moves".
   car rolls and bounces when tapped. Calm mode and "remove animations" checked by tests only; the
   feelings screen checked on the preview sheet, not on the emulator. Not checked: a real tablet or
   phone (smoothness on a slow device).
+
+## Milestone 13 — The owner's phone test, a main menu, and everything from the printed products
+
+Owner's go-ahead 2026-11-22, after trying the app on their Huawei P20 Pro. Screens in `docs/screens/m13/`.
+
+**Phone-test fixes (first)**
+
+- The voice is no longer cut off: a page moves on only after the voice has finished its sentence and a
+  short pause (at least the old time, so with the voice off nothing changes). Checked in every place that
+  moved on by itself: the morning's steps, questions inside a part (birthday, teachers, way home),
+  counting the days (each number said in full before the next dot), Learning time. Stories and My day
+  only move on when the child taps.
+- The grown-up button: bigger, with the word "Grown-ups / ผู้ใหญ่", a circle that fills during the
+  3-second hold, a finger may wobble a little, and a short tap shows "Hold for 3 seconds" (written, not
+  spoken).
+- A main menu after "Whose turn is it?": four big doors with their animal friends (My morning owl,
+  My day puppy, Learning time cat, Stories bear), each says its name. Locked doors (and locked Learning
+  topics and story themes) show a lock; a tap says "Ask a grown-up" and asks the grown-up sum, then the
+  Full version page. A small "⭐ Full version" button for grown-ups in a corner (sum first). The morning's
+  top bar has a home button back to the doors; the morning keeps its place.
+
+**Everything in the binder (MON-, LUNCH, LOGIN, YEAR, GRAPH, TEMP, COUNT-3)**
+
+- I know my lunch number (number keys), I know my computer login (user name and password with letter
+  tiles; off until a grown-up switches it on; a note in "About this child").
+- What month is it? Spell it (letter tiles); Months of the year (put the 12 months in order; at the end
+  the voice says all twelve).
+- Weather graph question "Most days were…" (today counted); thermometer in °C, or °F as a grown-up
+  choice; Level 3 slides the red up to the number.
+- Counting the days at Level 3: a tally mark for each day.
+- Level 3 words are written over the light word with a finger: day, month, weather, season, name,
+  school, grade, teachers, address, computer login. Numbers are still traced along their guide.
+- A level for "Weather, temperature, season, graph"; a "How to use" page in the grown-up area (binder
+  pages 2 to 5). Feelings stay picture cards at every level (not written).
+
+**Early Finisher Task Cards**
+
+- Every one of the 192 English cards was compared with the printed card (PDF pages 9 to 56): 66 cards had
+  choices in a different order or different pictures (shapes, dice, counting pictures, first sounds,
+  words, patterns, sorting) and now match. A test checks all 192 answers against the printed answer keys
+  (pages 62 to 69). The net picture (D2-7) was cut from the PDF.
+- Learning time starts with "I Finished Early! What do I do now?" (page 5, five steps, read aloud).
+- Grown-ups see Learning time day by day: topic, level, cards, right the first time (like the IEP sheet).
+
+**Stories: 10 per theme**
+
+- 24 new stories (37 to 60), 4 per theme, same style, Thai with Thai names (new: Rosa โรส, Grandpa คุณตา);
+  in Staying safe the best choice always tells a trusted adult. List: `docs/THAI_STORIES.md`.
+- Scenes are built from the existing story drawings by `app/tool/compose_scenes.py` (`tool/scenes.json`):
+  rooms, playground, street, lockers and library from one scene, children and objects from others.
+  Choice pictures are reused from the printed stories.
 
 ## After launch
 

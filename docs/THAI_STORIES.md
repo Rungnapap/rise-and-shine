@@ -3,7 +3,7 @@
 Made by `app/tool/thai_stories.dart` from `app/lib/features/stories/domain/stories.dart`.
 Tell me anything to change. Names in Thai: Mia มะลิ, Leo ต้น, Sam ภูมิ, Ava ใบเตย, Kofi โก้,
 Lily น้ำผึ้ง, Omar โอม, Amara ฟ้า, Ben เบนซ์, Hana ข้าวหอม, Kai กาย, Noor นูร, Ravi รวี, Mateo มาเตโอ
-(learning Thai in the Thai version), Zoe ส้ม. Words inside some pictures (sorry, ha ha, Hi!) stay English.
+(learning Thai in the Thai version), Zoe ส้ม, Rosa โรส (new in Milestone 13), Grandpa คุณตา. Stories 37 to 60 are new for the app (Milestone 13). Words inside some pictures (sorry, ha ha, Hi!) stay English.
 
 ## 1. The Last Red Crayon / สีเทียนแท่งสุดท้าย
 
@@ -400,4 +400,268 @@ Lily น้ำผึ้ง, Omar โอม, Amara ฟ้า, Ben เบนซ์
 - Best: B, C
 - Why: การบอกต้นคือความซื่อสัตย์ และผู้ใหญ่ช่วยซ่อมหน้าหนังสือได้ การซ่อนหนังสือทำให้ต้นไม่มีหนังสือ และก็ไม่ได้ซ่อม
 - Talk: หนูดูแลของที่ยืมมาอย่างไร
+
+## 37. Snack Time / เวลาของว่าง
+
+- You have a big bag of crackers. Sam forgot his snack today.
+- หนูมีขนมปังกรอบถุงใหญ่ วันนี้ภูมิลืมเอาขนมมา
+- **A** Eat them all, fast. / กินให้หมดเร็ว ๆ
+- **B** Ask Sam, “Do you want some?” / ถามภูมิว่า “กินด้วยกันไหม”
+- **C** Tell the teacher Sam has no snack. / บอกคุณครูว่าภูมิไม่มีขนม
+- Best: B · also OK: C
+- Why: การแบ่งขนมทำให้ได้กินทั้งสองคน การบอกคุณครูก็ช่วยได้เหมือนกัน การรีบกินให้หมดทำให้ภูมิหิวและเสียใจ
+- Talk: หนูรู้สึกอย่างไรเวลามีคนแบ่งของให้
+
+## 38. The Swing Line / ต่อแถวเล่นชิงช้า
+
+- You are waiting in line for the swing. Ben runs to the front.
+- หนูกำลังต่อแถวรอเล่นชิงช้า เบนซ์วิ่งมาแซงไปข้างหน้า
+- **A** Push Ben away. / ผลักเบนซ์ออกไป
+- **B** Say, “The line starts back here.” / บอกว่า “ต่อแถวข้างหลังนะ”
+- **C** Let Ben go first this time. / ให้เบนซ์ไปก่อนครั้งนี้
+- Best: B · also OK: C
+- Why: การบอกเบนซ์อย่างสุภาพว่าแถวเริ่มตรงไหนยุติธรรมกับทุกคน การให้เขาไปก่อนสักครั้งก็ใจดี การผลักอาจทำให้คนอื่นเจ็บ
+- Talk: ทำไมเราต้องต่อแถว
+
+## 39. The Marker Box / กล่องปากกาสี
+
+- You have the marker box. Kai needs a green marker for his picture.
+- หนูถือกล่องปากกาสีอยู่ กายอยากได้สีเขียวไประบายรูป
+- **A** Give Kai the green marker. / ให้สีเขียวกับกาย
+- **B** Say, “Find your own.” / บอกว่า “ไปหาเอาเองสิ”
+- **C** Put the box in the middle for both of you. / วางกล่องไว้ตรงกลางให้ใช้ด้วยกัน
+- Best: A, C
+- Why: การให้สีหรือวางกล่องไว้ตรงกลางทำให้ได้วาดทั้งสองคน การบอกว่า “ไปหาเอาเอง” ทำให้กายไม่ได้วาด
+- Talk: ในห้องเรียนเพื่อน ๆ แบ่งอะไรกันได้อีกบ้าง
+
+## 40. The Funny Book / หนังสือตลก
+
+- There is one funny book. You and Lily both want to read it.
+- มีหนังสือตลกอยู่เล่มเดียว หนูกับน้ำผึ้งอยากอ่านทั้งคู่
+- **A** Read it together. / อ่านด้วยกัน
+- **B** Hide it so Lily can’t find it. / ซ่อนไว้ไม่ให้น้ำผึ้งหาเจอ
+- **C** Read it first, then give it to Lily. / อ่านก่อน แล้วค่อยให้น้ำผึ้ง
+- Best: A · also OK: C
+- Why: อ่านด้วยกันสนุก และได้หัวเราะด้วยกัน การผลัดกันอ่านก็ได้ การซ่อนหนังสือไม่ยุติธรรม
+- Talk: หนังสือตลกเล่มไหนที่หนูชอบที่สุด
+
+## 41. Can I Play? / ขอเล่นด้วยได้ไหม
+
+- Some kids are playing ball. You want to play too.
+- เด็ก ๆ กำลังเล่นบอลกัน หนูก็อยากเล่นด้วย
+- **A** Ask, “Can I play too?” / ถามว่า “ขอเล่นด้วยได้ไหม”
+- **B** Grab the ball and run. / แย่งลูกบอลแล้ววิ่งหนี
+- **C** Watch first, then ask at a break. / ดูก่อน แล้วค่อยถามตอนหยุดพัก
+- Best: A · also OK: C
+- Why: การถามคือวิธีขอเล่นด้วยที่เป็นมิตร การดูก่อนแล้วถามตอนพักก็ได้ การแย่งลูกบอลทำให้ทุกคนเล่นต่อไม่ได้
+- Talk: ถ้าเพื่อนบอกว่า “ไม่ใช่ตอนนี้” หนูจะทำอย่างไร
+
+## 42. Different Ideas / อยากเล่นคนละอย่าง
+
+- You want to play tag. Omar wants to play ball.
+- หนูอยากเล่นวิ่งไล่จับ แต่โอมอยากเล่นบอล
+- **A** Take turns: tag first, then ball. / ผลัดกัน เล่นวิ่งไล่จับก่อน แล้วค่อยเล่นบอล
+- **B** Stomp off and play alone. / กระทืบเท้าแล้วไปเล่นคนเดียว
+- **C** Make up a new game together. / คิดเกมใหม่ด้วยกัน
+- Best: A, C
+- Why: การผลัดกันหรือคิดเกมใหม่ทำให้ได้เล่นสิ่งที่ชอบทั้งคู่ การกระทืบเท้าหนีทำให้ไม่สนุกทั้งสองคน
+- Talk: ถ้าเอาวิ่งไล่จับกับบอลมารวมกัน จะเป็นเกมอะไรได้บ้าง
+
+## 43. Moving Away / เพื่อนย้ายโรงเรียน
+
+- Rosa is moving to a new school. You feel sad.
+- โรสกำลังจะย้ายไปโรงเรียนใหม่ หนูรู้สึกเศร้า
+- **A** Make Rosa a card. / ทำการ์ดให้โรส
+- **B** Say, “I don’t care.” / พูดว่า “ไม่เห็นสนเลย”
+- **C** Tell Rosa, “I will miss you.” / บอกโรสว่า “จะคิดถึงนะ”
+- Best: A, C
+- Why: การ์ดและคำพูดดี ๆ ทำให้โรสรู้ว่าเธอสำคัญกับหนู การพูดว่า “ไม่สน” ซ่อนความเศร้าไว้และอาจทำให้โรสเสียใจ
+- Talk: เพื่อนที่อยู่ไกลกันยังเป็นเพื่อนกันได้อย่างไร
+
+## 44. Left Out / ไม่มีใครชวน
+
+- Two friends are playing together. They did not ask you.
+- เพื่อนสองคนเล่นด้วยกัน ไม่ได้ชวนหนู
+- **A** Ask, “Can I join you?” / ถามว่า “ขอเล่นด้วยได้ไหม”
+- **B** Say something mean to them. / พูดไม่ดีใส่เพื่อน
+- **C** Talk to a grown-up about how you feel. / เล่าให้ผู้ใหญ่ฟังว่ารู้สึกอย่างไร
+- Best: A · also OK: C
+- Why: การขอเล่นด้วยเป็นความกล้าและมักได้ผล การเล่าให้ผู้ใหญ่ฟังช่วยเรื่องความรู้สึกที่ไม่มีใครชวน คำพูดไม่ดีทำให้แย่ลง
+- Talk: หนูรู้สึกอย่างไรเวลาไม่มีใครชวน
+
+## 45. The Broken Crayon / สีเทียนหัก
+
+- You broke Leo’s crayon by accident.
+- หนูทำสีเทียนของต้นหักโดยไม่ตั้งใจ
+- **A** Hide it in your desk. / ซ่อนไว้ในโต๊ะ
+- **B** Tell Leo, “Sorry, I broke it.” / บอกต้นว่า “ขอโทษนะ ทำหัก”
+- **C** Say Sam did it. / บอกว่าภูมิเป็นคนทำ
+- Best: B
+- Why: การพูดความจริงและขอโทษคือความซื่อสัตย์ สีเทียนหักก็ยังระบายได้ การซ่อนหรือโทษภูมิไม่ยุติธรรม
+- Talk: หลังจากพูดความจริงแล้ว หนูรู้สึกอย่างไร
+
+## 46. Two Stickers / สติกเกอร์สองแผ่น
+
+- The teacher gave you two stickers by mistake. Everyone else got one.
+- คุณครูให้สติกเกอร์หนูสองแผ่นโดยไม่ตั้งใจ เพื่อนคนอื่นได้คนละแผ่น
+- **A** Keep both and say nothing. / เก็บไว้ทั้งสองแผ่นแล้วเงียบไว้
+- **B** Give one back to the teacher. / คืนให้คุณครูหนึ่งแผ่น
+- **C** Tell the teacher, “I got two.” / บอกคุณครูว่า “หนูได้สองแผ่น”
+- Best: B, C
+- Why: การคืนหนึ่งแผ่นหรือบอกคุณครูคือความซื่อสัตย์และยุติธรรมกับทุกคน การเก็บไว้เงียบ ๆ ไม่ยุติธรรม
+- Talk: ทำไมความซื่อสัตย์จึงสำคัญ แม้แต่เรื่องเล็ก ๆ
+
+## 47. Was It Out? / บอลออกหรือเปล่า
+
+- In a ball game, the ball went out. Only you saw it.
+- ตอนเล่นบอล ลูกบอลออกนอกเส้น มีหนูเห็นคนเดียว
+- **A** Say, “It went out.” / บอกว่า “บอลออกแล้ว”
+- **B** Say nothing, so your team wins. / เงียบไว้ ทีมเราจะได้ชนะ
+- **C** Say, “It was in!” / บอกว่า “บอลยังไม่ออก!”
+- Best: A
+- Why: การบอกตามที่เกิดขึ้นจริงทำให้เกมยุติธรรมและสนุก เพื่อนจะเชื่อใจหนูมากขึ้นเมื่อหนูซื่อสัตย์ แม้ทีมจะเสียแต้ม
+- Talk: ชนะแบบยุติธรรมหรือชนะแบบโกง แบบไหนสนุกกว่า เพราะอะไร
+
+## 48. My Turn Is Over / หมดตาของหนูแล้ว
+
+- The tablet timer rang, but no one heard it. You could keep playing.
+- นาฬิกาจับเวลาของแท็บเล็ตดังแล้ว แต่ไม่มีใครได้ยิน หนูเล่นต่อได้
+- **A** Keep playing quietly. / แอบเล่นต่อเงียบ ๆ
+- **B** Say, “My turn is over,” and pass it on. / บอกว่า “หมดตาหนูแล้ว” แล้วส่งต่อ
+- **C** Turn it off and tell the next kid. / ปิดเครื่องแล้วบอกเพื่อนคนต่อไป
+- Best: B, C
+- Why: การส่งต่อเมื่อหมดเวลาคือความซื่อสัตย์และยุติธรรม เพื่อนคนต่อไปรออยู่ การแอบเล่นต่อไม่ยุติธรรม
+- Talk: หนูรู้สึกอย่างไรเวลาที่หยุดเล่นได้ยาก
+
+## 49. Lost in the Store / หลงในห้าง
+
+- You are at the store. You can’t see your grown-up anymore.
+- หนูอยู่ในห้าง มองไม่เห็นผู้ใหญ่ที่มาด้วยแล้ว
+- **A** Run outside to look. / วิ่งออกไปหาข้างนอก
+- **B** Stay there. Ask a store worker or a trusted adult for help. / อยู่ตรงนั้น แล้วขอให้พนักงานร้านหรือผู้ใหญ่ที่ไว้ใจช่วย
+- **C** Hide and cry. / ไปแอบร้องไห้
+- Best: B
+- Why: การอยู่ที่เดิมทำให้ผู้ใหญ่หาหนูเจอง่ายขึ้น พนักงานในร้านเป็นผู้ใหญ่ที่ขอความช่วยเหลือได้อย่างปลอดภัย การวิ่งออกไปข้างนอกไม่ปลอดภัย
+- Talk: ถ้าหลงทาง ผู้ใหญ่คนไหนที่หนูขอความช่วยเหลือได้อย่างปลอดภัย
+
+## 50. Come With Me / มากับลุงสิ
+
+- A grown-up you don’t know says, “Your mom sent me. Come with me.”
+- ผู้ใหญ่ที่หนูไม่รู้จักพูดว่า “แม่ให้ลุงมารับ มากับลุงสิ”
+- **A** Go with them. / ไปด้วย
+- **B** Say “No!”, get away and tell a trusted adult. / พูดว่า “ไม่!” ออกมาให้ห่าง แล้วบอกผู้ใหญ่ที่ไว้ใจ
+- **C** Stay and talk with them. / ยืนคุยกับเขาต่อ
+- Best: B
+- Why: อย่าไปกับคนที่ไม่รู้จัก พูดว่า “ไม่!” ออกมาให้ห่าง แล้วรีบบอกผู้ใหญ่ที่ไว้ใจทันที แม้คนนั้นจะดูใจดี
+- Talk: ใครบ้างที่มารับหนูได้
+
+## 51. A Hurt Arm / แขนเจ็บ
+
+- You fell on the playground. Your arm hurts a lot.
+- หนูหกล้มที่สนามเด็กเล่น แขนเจ็บมาก
+- **A** Keep playing and say nothing. / เล่นต่อและไม่บอกใคร
+- **B** Tell a trusted adult, like your teacher, right away. / บอกผู้ใหญ่ที่ไว้ใจ เช่น คุณครู ทันที
+- **C** Hide behind the slide and cry. / ไปแอบร้องไห้หลังสไลเดอร์
+- Best: B
+- Why: เวลาเจ็บ ให้รีบบอกผู้ใหญ่ทันทีเพื่อให้เขาช่วยได้ การแอบหรือไม่บอกใครอาจทำให้แย่ลง
+- Talk: ที่โรงเรียน ถ้าหนูเจ็บ ผู้ใหญ่คนไหนช่วยได้บ้าง
+
+## 52. A Scary Secret / ความลับที่น่ากลัว
+
+- A big kid says, “Don’t tell anyone, or else.” You feel scared.
+- เด็กโตคนหนึ่งบอกว่า “ห้ามบอกใครนะ ไม่งั้นเจอดี” หนูรู้สึกกลัว
+- **A** Keep the secret. / เก็บเป็นความลับ
+- **B** Tell a trusted adult. / บอกผู้ใหญ่ที่ไว้ใจ
+- **C** Promise the big kid you won’t tell. / สัญญากับเด็กโตว่าจะไม่บอก
+- Best: B
+- Why: ความลับที่ทำให้หนูกลัวไม่ใช่ความลับที่ดี ให้บอกผู้ใหญ่ที่ไว้ใจเสมอ หนูจะไม่โดนดุเพราะบอก
+- Talk: เซอร์ไพรส์กับความลับที่น่ากลัวต่างกันอย่างไร
+
+## 53. A Sick Friend / เพื่อนป่วย
+
+- Amara is at home, sick, today.
+- วันนี้ฟ้าป่วย อยู่ที่บ้าน
+- **A** Make Amara a get-well card. / ทำการ์ดให้ฟ้าหายไว ๆ
+- **B** Say, “Good, more toys for me!” / พูดว่า “ดีเลย ของเล่นเป็นของเราหมด!”
+- **C** Ask the teacher to send her a hello. / ขอให้คุณครูส่งคำทักทายไปให้ฟ้า
+- Best: A, C
+- Why: การ์ดหรือคำทักทายทำให้ฟ้ารู้ว่าเพื่อนคิดถึงและหายป่วยไว ๆ การดีใจที่เพื่อนไม่มาอาจทำให้เธอเสียใจ
+- Talk: เวลาป่วย อะไรทำให้หนูรู้สึกดีขึ้น
+
+## 54. Grandpa Visits / คุณตามาเยี่ยม
+
+- Grandpa comes to visit. You are playing with your ball.
+- คุณตามาเยี่ยมที่บ้าน หนูกำลังเล่นลูกบอลอยู่
+- **A** Keep playing and don’t look up. / เล่นต่อไม่หันไปมอง
+- **B** Say, “Hi, Grandpa!” and give a hug. / ทักว่า “สวัสดีค่ะ/ครับ คุณตา!” แล้วกอด
+- **C** Ask Grandpa to play ball with you. / ชวนคุณตาเล่นลูกบอลด้วยกัน
+- Best: B, C
+- Why: การทักทายและชวนเล่นด้วยกันทำให้คุณตารู้ว่าหนูดีใจที่ท่านมา การไม่หันไปมองอาจทำให้ท่านรู้สึกว่าไม่สำคัญ
+- Talk: หนูทักทายคนที่หนูรักอย่างไร
+
+## 55. The Tower Fell / หอคอยล้ม
+
+- Kofi worked hard on his block tower. Now it fell down.
+- โก้ตั้งใจต่อหอคอยบล็อกมาก แต่ตอนนี้มันล้มลงแล้ว
+- **A** Laugh, “Ha ha!” / หัวเราะว่า “ฮ่า ๆ!”
+- **B** Say, “You can build it again. I’ll help!” / บอกว่า “ต่อใหม่ได้นะ เดี๋ยวช่วย!”
+- **C** Walk away. / เดินหนีไป
+- Best: B
+- Why: คำพูดดี ๆ และการช่วยเหลือทำให้โก้รู้สึกดีขึ้นและอยากลองใหม่ การหัวเราะเยาะทำให้เขาเสียใจ
+- Talk: หนูกับเพื่อนจะต่ออะไรด้วยกันได้บ้าง
+
+## 56. Teasing / เพื่อนโดนล้อ
+
+- Some kids laugh at Hana’s new glasses. Hana looks sad.
+- เพื่อนบางคนหัวเราะเยาะแว่นตาอันใหม่ของข้าวหอม ข้าวหอมดูเศร้า
+- **A** Laugh along with them. / หัวเราะไปด้วย
+- **B** Say, “Stop. That’s not kind,” and stand with Hana. / บอกว่า “หยุดนะ แบบนี้ไม่ใจดี” แล้วยืนข้างข้าวหอม
+- **C** Tell a teacher. / ไปบอกคุณครู
+- Best: B, C
+- Why: การยืนข้างข้าวหอมและการบอกคุณครูเป็นทั้งความใจดีและความกล้า การหัวเราะไปด้วยทำให้ข้าวหอมรู้สึกโดดเดี่ยวมากขึ้น
+- Talk: หนูจะพูดอะไรให้ข้าวหอมรู้สึกดีขึ้น
+
+## 57. Spilled Milk / นมหก
+
+- At lunch, you spill your milk on Ravi’s tray.
+- ตอนกินข้าวกลางวัน หนูทำนมหกใส่ถาดของรวี
+- **A** Say “Sorry!” and get a towel. / ขอโทษแล้วไปเอาผ้ามาเช็ด
+- **B** Pretend you didn’t do it. / ทำเป็นไม่รู้
+- **C** Laugh about it. / หัวเราะ
+- Best: A
+- Why: ใคร ๆ ก็ทำหกได้ การขอโทษและช่วยเช็ดคือการแก้ไขความผิดพลาด การทำเป็นไม่รู้หรือหัวเราะทำให้รวีไม่พอใจ
+- Talk: หนูแก้ไขความผิดพลาดได้อย่างไรอีกบ้าง
+
+## 58. A Wrong Answer / ตอบผิด
+
+- You gave a wrong answer in front of the class.
+- หนูตอบคำถามผิดต่อหน้าเพื่อนทั้งห้อง
+- **A** Say, “Oops! Let me try again.” / บอกว่า “อุ๊ย! ขอลองใหม่นะ”
+- **B** Say, “I’m so dumb.” / บอกว่า “หนูโง่จัง”
+- **C** Never put your hand up again. / ไม่ยกมือตอบอีกเลย
+- Best: A
+- Why: การตอบผิดช่วยให้เราเรียนรู้ การลองใหม่คือความกล้า การว่าตัวเองหรือเลิกพยายามทำให้เรียนรู้ได้ยากขึ้น
+- Talk: เวลาทำผิดพลาด หนูจะพูดกับตัวเองว่าอะไรดี
+
+## 59. The Lost Library Book / หนังสือห้องสมุดหาย
+
+- You can’t find your library book. It is due today.
+- หนูหาหนังสือห้องสมุดไม่เจอ และวันนี้ต้องคืนแล้ว
+- **A** Tell the librarian and look at home. / บอกครูบรรณารักษ์แล้วกลับไปหาที่บ้าน
+- **B** Hide from the librarian. / หลบไม่ให้ครูบรรณารักษ์เห็น
+- **C** Take someone else’s book. / เอาหนังสือของคนอื่นไปคืนแทน
+- Best: A
+- Why: การบอกครูบรรณารักษ์คือความซื่อสัตย์ และครูช่วยวางแผนได้ การหลบหรือเอาหนังสือคนอื่นไปทำให้ปัญหาใหญ่ขึ้น
+- Talk: หนังสืออาจอยู่ที่ไหน ครั้งหน้าจะจำได้อย่างไร
+
+## 60. Knocked Down / ชนหอคอยล้ม
+
+- You ran too fast and knocked down Zoe’s block tower.
+- หนูวิ่งเร็วเกินไปจนชนหอคอยบล็อกของส้มล้ม
+- **A** Say sorry and help build it again. / ขอโทษแล้วช่วยต่อใหม่
+- **B** Run away. / วิ่งหนีไป
+- **C** Say, “It was already falling.” / บอกว่า “มันจะล้มอยู่แล้ว”
+- Best: A
+- Why: การขอโทษและช่วยต่อใหม่คือการแก้ไขและยังเป็นเพื่อนกัน การวิ่งหนีหรือแก้ตัวทำให้ส้มเสียใจ
+- Talk: ที่ไหนวิ่งได้ ที่ไหนควรเดิน
 

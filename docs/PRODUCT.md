@@ -227,3 +227,20 @@ book; the app's own interface text stays in the l10n files.
 |---|---|---|
 | PIC-1 | Sticker look | White border and soft shadow on every object picture; not on story scenes or animal friends |
 | PIC-2 | One moving part | 29 pictures: one part moves once when shown and when tapped; never loops; still in calm mode |
+
+## Milestone 13 additions (2026-11-22, owner's phone test and "never less than the printed products")
+
+| ID | Feature | Notes |
+|---|---|---|
+| ST-1 | Grown-up button | Word "Grown-ups", a filling circle during the 3-second hold, a wobbling finger allowed, written hint after a short tap |
+| HOME-1 | Main menu | Four doors with animal friends: My morning (owl), My day (puppy), Learning time (cat), Stories (bear). Locked: "Ask a grown-up" and the grown-up sum. "⭐ Full version" for grown-ups (sum first) |
+| VO-1 | Voice first | A page moves on only after the sentence is said, then a short pause |
+| SCH-6 | My lunch number | Number keys; typed in "About this child" |
+| SCH-7 | My computer login | User name and password with letter tiles; off by default; only a school login |
+| CAL-7 | Spell the month | Letter tiles (Level 3: write over the light word) |
+| CAL-8 | Months of the year | The 12 months in order |
+| WEA-3 | Most days were… | The month's weather graph with today, then the most common weather |
+| TMP-2 | Thermometer | °C (or °F); Level 3 slides it up to the number |
+| LV-3 | Writing words | Level 3: words written over the light word; numbers traced; tally marks for counting days |
+| LRN-5 | I Finished Early! | The task cards' five steps at the start of Learning time; progress by day like the IEP sheet |
+| STO-5 | 10 stories per theme | Stories 37 to 60, scenes built from the existing drawings |

@@ -32,9 +32,11 @@ class Story {
     this.ok = const {},
     required this.why,
     required this.talk,
+    this.pictures,
   });
 
-  /// The card number in the printed set (1 to 36).
+  /// The card number: 1 to 36 from the printed set, 37 to 60 written for the
+  /// app (Milestone 13, 10 stories in each theme).
   final int number;
   final StoryTheme theme;
   final Words title;
@@ -49,11 +51,15 @@ class Story {
   final Words why;
   final Words talk;
 
+  /// Stories 37 to 60 reuse choice pictures from the printed stories.
+  final List<String>? pictures;
+
   bool isGood(int choice) => best.contains(choice) || ok.contains(choice);
 
-  /// The story picture, and each choice's picture (assets/pics).
+  /// The story picture, and each choice's picture (assets/pics). The scenes of
+  /// stories 37 to 60 are built by tool/compose_scenes.py from the printed ones.
   String get picture => 'st-$number';
-  String choicePicture(int i) => 'st-$number-${'abc'[i]}';
+  String choicePicture(int i) => pictures?[i] ?? 'st-$number-${'abc'[i]}';
 }
 
 const _a = 0, _b = 1, _c = 2;
@@ -699,5 +705,443 @@ const stories = <Story>[
       'การบอกต้นคือความซื่อสัตย์ และผู้ใหญ่ช่วยซ่อมหน้าหนังสือได้ การซ่อนหนังสือทำให้ต้นไม่มีหนังสือ และก็ไม่ได้ซ่อม',
     ),
     talk: ('How do you take care of things you borrow?', 'หนูดูแลของที่ยืมมาอย่างไร'),
+  ),
+  // ------------------------------------------------ Milestone 13: 4 more in each theme (10 each)
+  Story(
+    37,
+    StoryTheme.sharing,
+    ('Snack Time', 'เวลาของว่าง'),
+    ('You have a big bag of crackers. Sam forgot his snack today.', 'หนูมีขนมปังกรอบถุงใหญ่ วันนี้ภูมิลืมเอาขนมมา'),
+    [
+      ('Eat them all, fast.', 'กินให้หมดเร็ว ๆ'),
+      ('Ask Sam, “Do you want some?”', 'ถามภูมิว่า “กินด้วยกันไหม”'),
+      ('Tell the teacher Sam has no snack.', 'บอกคุณครูว่าภูมิไม่มีขนม'),
+    ],
+    best: {_b},
+    ok: {_c},
+    why: (
+      'Sharing some crackers means you both have a snack. Telling the teacher helps too. Eating them all fast leaves Sam hungry and sad.',
+      'การแบ่งขนมทำให้ได้กินทั้งสองคน การบอกคุณครูก็ช่วยได้เหมือนกัน การรีบกินให้หมดทำให้ภูมิหิวและเสียใจ',
+    ),
+    talk: ('How do you feel when someone shares with you?', 'หนูรู้สึกอย่างไรเวลามีคนแบ่งของให้'),
+    pictures: ['st-8-c', 'st-22-a', 'st-4-a'],
+  ),
+  Story(
+    38,
+    StoryTheme.sharing,
+    ('The Swing Line', 'ต่อแถวเล่นชิงช้า'),
+    ('You are waiting in line for the swing. Ben runs to the front.', 'หนูกำลังต่อแถวรอเล่นชิงช้า เบนซ์วิ่งมาแซงไปข้างหน้า'),
+    [
+      ('Push Ben away.', 'ผลักเบนซ์ออกไป'),
+      ('Say, “The line starts back here.”', 'บอกว่า “ต่อแถวข้างหลังนะ”'),
+      ('Let Ben go first this time.', 'ให้เบนซ์ไปก่อนครั้งนี้'),
+    ],
+    best: {_b},
+    ok: {_c},
+    why: (
+      'Telling Ben kindly where the line starts is fair to everyone. Letting him go first once is kind too. Pushing can hurt someone.',
+      'การบอกเบนซ์อย่างสุภาพว่าแถวเริ่มตรงไหนยุติธรรมกับทุกคน การให้เขาไปก่อนสักครั้งก็ใจดี การผลักอาจทำให้คนอื่นเจ็บ',
+    ),
+    talk: ('Why do we wait in line?', 'ทำไมเราต้องต่อแถว'),
+    pictures: ['st-6-c', 'st-3-c', 'st-2-b'],
+  ),
+  Story(
+    39,
+    StoryTheme.sharing,
+    ('The Marker Box', 'กล่องปากกาสี'),
+    ('You have the marker box. Kai needs a green marker for his picture.', 'หนูถือกล่องปากกาสีอยู่ กายอยากได้สีเขียวไประบายรูป'),
+    [
+      ('Give Kai the green marker.', 'ให้สีเขียวกับกาย'),
+      ('Say, “Find your own.”', 'บอกว่า “ไปหาเอาเองสิ”'),
+      ('Put the box in the middle for both of you.', 'วางกล่องไว้ตรงกลางให้ใช้ด้วยกัน'),
+    ],
+    best: {_a, _c},
+    why: (
+      'Giving the marker or putting the box in the middle lets you both draw. Saying “find your own” leaves Kai out.',
+      'การให้สีหรือวางกล่องไว้ตรงกลางทำให้ได้วาดทั้งสองคน การบอกว่า “ไปหาเอาเอง” ทำให้กายไม่ได้วาด',
+    ),
+    talk: ('What else can friends share in class?', 'ในห้องเรียนเพื่อน ๆ แบ่งอะไรกันได้อีกบ้าง'),
+    pictures: ['st-1-a', 'st-8-c', 'st-1-b'],
+  ),
+  Story(
+    40,
+    StoryTheme.sharing,
+    ('The Funny Book', 'หนังสือตลก'),
+    ('There is one funny book. You and Lily both want to read it.', 'มีหนังสือตลกอยู่เล่มเดียว หนูกับน้ำผึ้งอยากอ่านทั้งคู่'),
+    [
+      ('Read it together.', 'อ่านด้วยกัน'),
+      ('Hide it so Lily can’t find it.', 'ซ่อนไว้ไม่ให้น้ำผึ้งหาเจอ'),
+      ('Read it first, then give it to Lily.', 'อ่านก่อน แล้วค่อยให้น้ำผึ้ง'),
+    ],
+    best: {_a},
+    ok: {_c},
+    why: (
+      'Reading together is fun, and you can laugh at the jokes together. Taking turns works too. Hiding the book is not fair.',
+      'อ่านด้วยกันสนุก และได้หัวเราะด้วยกัน การผลัดกันอ่านก็ได้ การซ่อนหนังสือไม่ยุติธรรม',
+    ),
+    talk: ('What is your favorite funny book?', 'หนังสือตลกเล่มไหนที่หนูชอบที่สุด'),
+    pictures: ['st-12-a', 'st-3-b', 'st-4-c'],
+  ),
+  Story(
+    41,
+    StoryTheme.friendship,
+    ('Can I Play?', 'ขอเล่นด้วยได้ไหม'),
+    ('Some kids are playing ball. You want to play too.', 'เด็ก ๆ กำลังเล่นบอลกัน หนูก็อยากเล่นด้วย'),
+    [
+      ('Ask, “Can I play too?”', 'ถามว่า “ขอเล่นด้วยได้ไหม”'),
+      ('Grab the ball and run.', 'แย่งลูกบอลแล้ววิ่งหนี'),
+      ('Watch first, then ask at a break.', 'ดูก่อน แล้วค่อยถามตอนหยุดพัก'),
+    ],
+    best: {_a},
+    ok: {_c},
+    why: (
+      'Asking is the friendly way to join. Watching first and asking at a break works too. Grabbing the ball stops the game for everyone.',
+      'การถามคือวิธีขอเล่นด้วยที่เป็นมิตร การดูก่อนแล้วถามตอนพักก็ได้ การแย่งลูกบอลทำให้ทุกคนเล่นต่อไม่ได้',
+    ),
+    talk: ('What can you do if they say “not now”?', 'ถ้าเพื่อนบอกว่า “ไม่ใช่ตอนนี้” หนูจะทำอย่างไร'),
+    pictures: ['st-2-c', 'st-1-c', 'st-18-b'],
+  ),
+  Story(
+    42,
+    StoryTheme.friendship,
+    ('Different Ideas', 'อยากเล่นคนละอย่าง'),
+    ('You want to play tag. Omar wants to play ball.', 'หนูอยากเล่นวิ่งไล่จับ แต่โอมอยากเล่นบอล'),
+    [
+      ('Take turns: tag first, then ball.', 'ผลัดกัน เล่นวิ่งไล่จับก่อน แล้วค่อยเล่นบอล'),
+      ('Stomp off and play alone.', 'กระทืบเท้าแล้วไปเล่นคนเดียว'),
+      ('Make up a new game together.', 'คิดเกมใหม่ด้วยกัน'),
+    ],
+    best: {_a, _c},
+    why: (
+      'Taking turns or making up a new game means you both get something you like. Stomping off ends the fun for both of you.',
+      'การผลัดกันหรือคิดเกมใหม่ทำให้ได้เล่นสิ่งที่ชอบทั้งคู่ การกระทืบเท้าหนีทำให้ไม่สนุกทั้งสองคน',
+    ),
+    talk: ('What new game could tag and ball make together?', 'ถ้าเอาวิ่งไล่จับกับบอลมารวมกัน จะเป็นเกมอะไรได้บ้าง'),
+    pictures: ['st-1-b', 'st-17-a', 'st-16-c'],
+  ),
+  Story(
+    43,
+    StoryTheme.friendship,
+    ('Moving Away', 'เพื่อนย้ายโรงเรียน'),
+    ('Rosa is moving to a new school. You feel sad.', 'โรสกำลังจะย้ายไปโรงเรียนใหม่ หนูรู้สึกเศร้า'),
+    [
+      ('Make Rosa a card.', 'ทำการ์ดให้โรส'),
+      ('Say, “I don’t care.”', 'พูดว่า “ไม่เห็นสนเลย”'),
+      ('Tell Rosa, “I will miss you.”', 'บอกโรสว่า “จะคิดถึงนะ”'),
+    ],
+    best: {_a, _c},
+    why: (
+      'A card and kind words show Rosa that she matters to you. Saying “I don’t care” hides your sad feeling and can hurt Rosa.',
+      'การ์ดและคำพูดดี ๆ ทำให้โรสรู้ว่าเธอสำคัญกับหนู การพูดว่า “ไม่สน” ซ่อนความเศร้าไว้และอาจทำให้โรสเสียใจ',
+    ),
+    talk: ('How can friends stay friends when they live far away?', 'เพื่อนที่อยู่ไกลกันยังเป็นเพื่อนกันได้อย่างไร'),
+    pictures: ['st-34-a', 'st-8-c', 'st-10-c'],
+  ),
+  Story(
+    44,
+    StoryTheme.friendship,
+    ('Left Out', 'ไม่มีใครชวน'),
+    ('Two friends are playing together. They did not ask you.', 'เพื่อนสองคนเล่นด้วยกัน ไม่ได้ชวนหนู'),
+    [
+      ('Ask, “Can I join you?”', 'ถามว่า “ขอเล่นด้วยได้ไหม”'),
+      ('Say something mean to them.', 'พูดไม่ดีใส่เพื่อน'),
+      ('Talk to a grown-up about how you feel.', 'เล่าให้ผู้ใหญ่ฟังว่ารู้สึกอย่างไร'),
+    ],
+    best: {_a},
+    ok: {_c},
+    why: (
+      'Asking to join is brave and often works. Talking to a grown-up helps with the left-out feeling. Mean words make things worse.',
+      'การขอเล่นด้วยเป็นความกล้าและมักได้ผล การเล่าให้ผู้ใหญ่ฟังช่วยเรื่องความรู้สึกที่ไม่มีใครชวน คำพูดไม่ดีทำให้แย่ลง',
+    ),
+    talk: ('How do you feel when you are left out?', 'หนูรู้สึกอย่างไรเวลาไม่มีใครชวน'),
+    pictures: ['st-7-a', 'st-17-a', 'st-13-b'],
+  ),
+  Story(
+    45,
+    StoryTheme.honesty,
+    ('The Broken Crayon', 'สีเทียนหัก'),
+    ('You broke Leo’s crayon by accident.', 'หนูทำสีเทียนของต้นหักโดยไม่ตั้งใจ'),
+    [
+      ('Hide it in your desk.', 'ซ่อนไว้ในโต๊ะ'),
+      ('Tell Leo, “Sorry, I broke it.”', 'บอกต้นว่า “ขอโทษนะ ทำหัก”'),
+      ('Say Sam did it.', 'บอกว่าภูมิเป็นคนทำ'),
+    ],
+    best: {_b},
+    why: (
+      'Telling the truth and saying sorry is honest, and a broken crayon still colors. Hiding it or blaming Sam is not fair.',
+      'การพูดความจริงและขอโทษคือความซื่อสัตย์ สีเทียนหักก็ยังระบายได้ การซ่อนหรือโทษภูมิไม่ยุติธรรม',
+    ),
+    talk: ('How do you feel after you tell the truth?', 'หลังจากพูดความจริงแล้ว หนูรู้สึกอย่างไร'),
+    pictures: ['st-12-c', 'st-31-c', 'st-6-c'],
+  ),
+  Story(
+    46,
+    StoryTheme.honesty,
+    ('Two Stickers', 'สติกเกอร์สองแผ่น'),
+    ('The teacher gave you two stickers by mistake. Everyone else got one.', 'คุณครูให้สติกเกอร์หนูสองแผ่นโดยไม่ตั้งใจ เพื่อนคนอื่นได้คนละแผ่น'),
+    [
+      ('Keep both and say nothing.', 'เก็บไว้ทั้งสองแผ่นแล้วเงียบไว้'),
+      ('Give one back to the teacher.', 'คืนให้คุณครูหนึ่งแผ่น'),
+      ('Tell the teacher, “I got two.”', 'บอกคุณครูว่า “หนูได้สองแผ่น”'),
+    ],
+    best: {_b, _c},
+    why: (
+      'Giving one back or telling the teacher is honest and fair to everyone. Keeping both quietly is not fair.',
+      'การคืนหนึ่งแผ่นหรือบอกคุณครูคือความซื่อสัตย์และยุติธรรมกับทุกคน การเก็บไว้เงียบ ๆ ไม่ยุติธรรม',
+    ),
+    talk: ('Why is being honest important, even about small things?', 'ทำไมความซื่อสัตย์จึงสำคัญ แม้แต่เรื่องเล็ก ๆ'),
+    pictures: ['st-21-a', 'st-25-a', 'st-19-a'],
+  ),
+  Story(
+    47,
+    StoryTheme.honesty,
+    ('Was It Out?', 'บอลออกหรือเปล่า'),
+    ('In a ball game, the ball went out. Only you saw it.', 'ตอนเล่นบอล ลูกบอลออกนอกเส้น มีหนูเห็นคนเดียว'),
+    [
+      ('Say, “It went out.”', 'บอกว่า “บอลออกแล้ว”'),
+      ('Say nothing, so your team wins.', 'เงียบไว้ ทีมเราจะได้ชนะ'),
+      ('Say, “It was in!”', 'บอกว่า “บอลยังไม่ออก!”'),
+    ],
+    best: {_a},
+    why: (
+      'Telling what really happened keeps the game fair and fun. Friends trust you more when you are honest, even if your team loses a point.',
+      'การบอกตามที่เกิดขึ้นจริงทำให้เกมยุติธรรมและสนุก เพื่อนจะเชื่อใจหนูมากขึ้นเมื่อหนูซื่อสัตย์ แม้ทีมจะเสียแต้ม',
+    ),
+    talk: ('Is it more fun to win fair or to win by cheating? Why?', 'ชนะแบบยุติธรรมหรือชนะแบบโกง แบบไหนสนุกกว่า เพราะอะไร'),
+    pictures: ['st-26-a', 'st-21-a', 'st-17-a'],
+  ),
+  Story(
+    48,
+    StoryTheme.honesty,
+    ('My Turn Is Over', 'หมดตาของหนูแล้ว'),
+    ('The tablet timer rang, but no one heard it. You could keep playing.', 'นาฬิกาจับเวลาของแท็บเล็ตดังแล้ว แต่ไม่มีใครได้ยิน หนูเล่นต่อได้'),
+    [
+      ('Keep playing quietly.', 'แอบเล่นต่อเงียบ ๆ'),
+      ('Say, “My turn is over,” and pass it on.', 'บอกว่า “หมดตาหนูแล้ว” แล้วส่งต่อ'),
+      ('Turn it off and tell the next kid.', 'ปิดเครื่องแล้วบอกเพื่อนคนต่อไป'),
+    ],
+    best: {_b, _c},
+    why: (
+      'Passing it on when your time is up is honest and fair. The next kid has been waiting. Playing on quietly is not fair.',
+      'การส่งต่อเมื่อหมดเวลาคือความซื่อสัตย์และยุติธรรม เพื่อนคนต่อไปรออยู่ การแอบเล่นต่อไม่ยุติธรรม',
+    ),
+    talk: ('How do you feel when it is hard to stop playing?', 'หนูรู้สึกอย่างไรเวลาที่หยุดเล่นได้ยาก'),
+    pictures: ['st-22-c', 'st-22-a', 'st-21-c'],
+  ),
+  Story(
+    49,
+    StoryTheme.safety,
+    ('Lost in the Store', 'หลงในห้าง'),
+    ('You are at the store. You can’t see your grown-up anymore.', 'หนูอยู่ในห้าง มองไม่เห็นผู้ใหญ่ที่มาด้วยแล้ว'),
+    [
+      ('Run outside to look.', 'วิ่งออกไปหาข้างนอก'),
+      ('Stay there. Ask a store worker or a trusted adult for help.', 'อยู่ตรงนั้น แล้วขอให้พนักงานร้านหรือผู้ใหญ่ที่ไว้ใจช่วย'),
+      ('Hide and cry.', 'ไปแอบร้องไห้'),
+    ],
+    best: {_b},
+    why: (
+      'Staying where you are makes it easier for your grown-up to find you. A store worker is a safe grown-up to ask. Running outside is not safe.',
+      'การอยู่ที่เดิมทำให้ผู้ใหญ่หาหนูเจอง่ายขึ้น พนักงานในร้านเป็นผู้ใหญ่ที่ขอความช่วยเหลือได้อย่างปลอดภัย การวิ่งออกไปข้างนอกไม่ปลอดภัย',
+    ),
+    talk: ('Who are safe grown-ups to ask for help when you are lost?', 'ถ้าหลงทาง ผู้ใหญ่คนไหนที่หนูขอความช่วยเหลือได้อย่างปลอดภัย'),
+    pictures: ['st-7-b', 'st-23-a', 'st-32-c'],
+  ),
+  Story(
+    50,
+    StoryTheme.safety,
+    ('Come With Me', 'มากับลุงสิ'),
+    ('A grown-up you don’t know says, “Your mom sent me. Come with me.”', 'ผู้ใหญ่ที่หนูไม่รู้จักพูดว่า “แม่ให้ลุงมารับ มากับลุงสิ”'),
+    [
+      ('Go with them.', 'ไปด้วย'),
+      ('Say “No!”, get away and tell a trusted adult.', 'พูดว่า “ไม่!” ออกมาให้ห่าง แล้วบอกผู้ใหญ่ที่ไว้ใจ'),
+      ('Stay and talk with them.', 'ยืนคุยกับเขาต่อ'),
+    ],
+    best: {_b},
+    why: (
+      'Never go with someone you don’t know. Say “No!”, get away and tell a trusted grown-up right away, even if the person seems nice.',
+      'อย่าไปกับคนที่ไม่รู้จัก พูดว่า “ไม่!” ออกมาให้ห่าง แล้วรีบบอกผู้ใหญ่ที่ไว้ใจทันที แม้คนนั้นจะดูใจดี',
+    ),
+    talk: ('Who are the grown-ups who may pick you up?', 'ใครบ้างที่มารับหนูได้'),
+    pictures: ['st-13-a', 'st-24-c', 'st-20-a'],
+  ),
+  Story(
+    51,
+    StoryTheme.safety,
+    ('A Hurt Arm', 'แขนเจ็บ'),
+    ('You fell on the playground. Your arm hurts a lot.', 'หนูหกล้มที่สนามเด็กเล่น แขนเจ็บมาก'),
+    [
+      ('Keep playing and say nothing.', 'เล่นต่อและไม่บอกใคร'),
+      ('Tell a trusted adult, like your teacher, right away.', 'บอกผู้ใหญ่ที่ไว้ใจ เช่น คุณครู ทันที'),
+      ('Hide behind the slide and cry.', 'ไปแอบร้องไห้หลังสไลเดอร์'),
+    ],
+    best: {_b},
+    why: (
+      'When you are hurt, tell a grown-up right away so they can help you. Hiding or saying nothing can make it worse.',
+      'เวลาเจ็บ ให้รีบบอกผู้ใหญ่ทันทีเพื่อให้เขาช่วยได้ การแอบหรือไม่บอกใครอาจทำให้แย่ลง',
+    ),
+    talk: ('Which grown-ups can help you at school when you are hurt?', 'ที่โรงเรียน ถ้าหนูเจ็บ ผู้ใหญ่คนไหนช่วยได้บ้าง'),
+    pictures: ['st-8-c', 'st-14-b', 'st-32-c'],
+  ),
+  Story(
+    52,
+    StoryTheme.safety,
+    ('A Scary Secret', 'ความลับที่น่ากลัว'),
+    ('A big kid says, “Don’t tell anyone, or else.” You feel scared.', 'เด็กโตคนหนึ่งบอกว่า “ห้ามบอกใครนะ ไม่งั้นเจอดี” หนูรู้สึกกลัว'),
+    [
+      ('Keep the secret.', 'เก็บเป็นความลับ'),
+      ('Tell a trusted adult.', 'บอกผู้ใหญ่ที่ไว้ใจ'),
+      ('Promise the big kid you won’t tell.', 'สัญญากับเด็กโตว่าจะไม่บอก'),
+    ],
+    best: {_b},
+    why: (
+      'A secret that makes you scared is not a good secret. Always tell a grown-up you trust. You will not be in trouble for telling.',
+      'ความลับที่ทำให้หนูกลัวไม่ใช่ความลับที่ดี ให้บอกผู้ใหญ่ที่ไว้ใจเสมอ หนูจะไม่โดนดุเพราะบอก',
+    ),
+    talk: ('What is the difference between a surprise and a scary secret?', 'เซอร์ไพรส์กับความลับที่น่ากลัวต่างกันอย่างไร'),
+    pictures: ['st-21-a', 'st-18-c', 'st-9-c'],
+  ),
+  Story(
+    53,
+    StoryTheme.kindness,
+    ('A Sick Friend', 'เพื่อนป่วย'),
+    ('Amara is at home, sick, today.', 'วันนี้ฟ้าป่วย อยู่ที่บ้าน'),
+    [
+      ('Make Amara a get-well card.', 'ทำการ์ดให้ฟ้าหายไว ๆ'),
+      ('Say, “Good, more toys for me!”', 'พูดว่า “ดีเลย ของเล่นเป็นของเราหมด!”'),
+      ('Ask the teacher to send her a hello.', 'ขอให้คุณครูส่งคำทักทายไปให้ฟ้า'),
+    ],
+    best: {_a, _c},
+    why: (
+      'A card or a hello helps Amara feel she is missed and gets better soon. Being glad that she is away can hurt her feelings.',
+      'การ์ดหรือคำทักทายทำให้ฟ้ารู้ว่าเพื่อนคิดถึงและหายป่วยไว ๆ การดีใจที่เพื่อนไม่มาอาจทำให้เธอเสียใจ',
+    ),
+    talk: ('What makes you feel better when you are sick?', 'เวลาป่วย อะไรทำให้หนูรู้สึกดีขึ้น'),
+    pictures: ['st-34-a', 'st-6-c', 'st-10-b'],
+  ),
+  Story(
+    54,
+    StoryTheme.kindness,
+    ('Grandpa Visits', 'คุณตามาเยี่ยม'),
+    ('Grandpa comes to visit. You are playing with your ball.', 'คุณตามาเยี่ยมที่บ้าน หนูกำลังเล่นลูกบอลอยู่'),
+    [
+      ('Keep playing and don’t look up.', 'เล่นต่อไม่หันไปมอง'),
+      ('Say, “Hi, Grandpa!” and give a hug.', 'ทักว่า “สวัสดีค่ะ/ครับ คุณตา!” แล้วกอด'),
+      ('Ask Grandpa to play ball with you.', 'ชวนคุณตาเล่นลูกบอลด้วยกัน'),
+    ],
+    best: {_b, _c},
+    why: (
+      'Saying hello and playing together shows Grandpa you are happy he came. Not looking up can make him feel he doesn’t matter.',
+      'การทักทายและชวนเล่นด้วยกันทำให้คุณตารู้ว่าหนูดีใจที่ท่านมา การไม่หันไปมองอาจทำให้ท่านรู้สึกว่าไม่สำคัญ',
+    ),
+    talk: ('How do you greet people you love?', 'หนูทักทายคนที่หนูรักอย่างไร'),
+    pictures: ['st-8-c', 'st-25-b', 'st-26-b'],
+  ),
+  Story(
+    55,
+    StoryTheme.kindness,
+    ('The Tower Fell', 'หอคอยล้ม'),
+    ('Kofi worked hard on his block tower. Now it fell down.', 'โก้ตั้งใจต่อหอคอยบล็อกมาก แต่ตอนนี้มันล้มลงแล้ว'),
+    [
+      ('Laugh, “Ha ha!”', 'หัวเราะว่า “ฮ่า ๆ!”'),
+      ('Say, “You can build it again. I’ll help!”', 'บอกว่า “ต่อใหม่ได้นะ เดี๋ยวช่วย!”'),
+      ('Walk away.', 'เดินหนีไป'),
+    ],
+    best: {_b},
+    why: (
+      'Kind words and help make Kofi feel better and want to try again. Laughing at him can hurt his feelings.',
+      'คำพูดดี ๆ และการช่วยเหลือทำให้โก้รู้สึกดีขึ้นและอยากลองใหม่ การหัวเราะเยาะทำให้เขาเสียใจ',
+    ),
+    talk: ('What could you build together?', 'หนูกับเพื่อนจะต่ออะไรด้วยกันได้บ้าง'),
+    pictures: ['st-15-b', 'st-10-c', 'st-13-a'],
+  ),
+  Story(
+    56,
+    StoryTheme.kindness,
+    ('Teasing', 'เพื่อนโดนล้อ'),
+    ('Some kids laugh at Hana’s new glasses. Hana looks sad.', 'เพื่อนบางคนหัวเราะเยาะแว่นตาอันใหม่ของข้าวหอม ข้าวหอมดูเศร้า'),
+    [
+      ('Laugh along with them.', 'หัวเราะไปด้วย'),
+      ('Say, “Stop. That’s not kind,” and stand with Hana.', 'บอกว่า “หยุดนะ แบบนี้ไม่ใจดี” แล้วยืนข้างข้าวหอม'),
+      ('Tell a teacher.', 'ไปบอกคุณครู'),
+    ],
+    best: {_b, _c},
+    why: (
+      'Standing with Hana and telling a teacher are both kind and brave. Laughing along makes Hana feel more alone.',
+      'การยืนข้างข้าวหอมและการบอกคุณครูเป็นทั้งความใจดีและความกล้า การหัวเราะไปด้วยทำให้ข้าวหอมรู้สึกโดดเดี่ยวมากขึ้น',
+    ),
+    talk: ('What could you say to Hana to help her feel better?', 'หนูจะพูดอะไรให้ข้าวหอมรู้สึกดีขึ้น'),
+    pictures: ['st-28-c', 'st-17-b', 'st-11-a'],
+  ),
+  Story(
+    57,
+    StoryTheme.mistakes,
+    ('Spilled Milk', 'นมหก'),
+    ('At lunch, you spill your milk on Ravi’s tray.', 'ตอนกินข้าวกลางวัน หนูทำนมหกใส่ถาดของรวี'),
+    [
+      ('Say “Sorry!” and get a towel.', 'ขอโทษแล้วไปเอาผ้ามาเช็ด'),
+      ('Pretend you didn’t do it.', 'ทำเป็นไม่รู้'),
+      ('Laugh about it.', 'หัวเราะ'),
+    ],
+    best: {_a},
+    why: (
+      'Everyone spills sometimes. Saying sorry and helping clean up fixes the mistake. Pretending or laughing makes Ravi upset.',
+      'ใคร ๆ ก็ทำหกได้ การขอโทษและช่วยเช็ดคือการแก้ไขความผิดพลาด การทำเป็นไม่รู้หรือหัวเราะทำให้รวีไม่พอใจ',
+    ),
+    talk: ('What else can you do to fix a mistake?', 'หนูแก้ไขความผิดพลาดได้อย่างไรอีกบ้าง'),
+    pictures: ['st-34-c', 'st-21-a', 'st-31-a'],
+  ),
+  Story(
+    58,
+    StoryTheme.mistakes,
+    ('A Wrong Answer', 'ตอบผิด'),
+    ('You gave a wrong answer in front of the class.', 'หนูตอบคำถามผิดต่อหน้าเพื่อนทั้งห้อง'),
+    [
+      ('Say, “Oops! Let me try again.”', 'บอกว่า “อุ๊ย! ขอลองใหม่นะ”'),
+      ('Say, “I’m so dumb.”', 'บอกว่า “หนูโง่จัง”'),
+      ('Never put your hand up again.', 'ไม่ยกมือตอบอีกเลย'),
+    ],
+    best: {_a},
+    why: (
+      'Wrong answers help us learn. Trying again is brave. Calling yourself names or giving up makes learning harder.',
+      'การตอบผิดช่วยให้เราเรียนรู้ การลองใหม่คือความกล้า การว่าตัวเองหรือเลิกพยายามทำให้เรียนรู้ได้ยากขึ้น',
+    ),
+    talk: ('What can you say to yourself when you make a mistake?', 'เวลาทำผิดพลาด หนูจะพูดกับตัวเองว่าอะไรดี'),
+    pictures: ['st-32-b', 'st-32-c', 'st-22-c'],
+  ),
+  Story(
+    59,
+    StoryTheme.mistakes,
+    ('The Lost Library Book', 'หนังสือห้องสมุดหาย'),
+    ('You can’t find your library book. It is due today.', 'หนูหาหนังสือห้องสมุดไม่เจอ และวันนี้ต้องคืนแล้ว'),
+    [
+      ('Tell the librarian and look at home.', 'บอกครูบรรณารักษ์แล้วกลับไปหาที่บ้าน'),
+      ('Hide from the librarian.', 'หลบไม่ให้ครูบรรณารักษ์เห็น'),
+      ('Take someone else’s book.', 'เอาหนังสือของคนอื่นไปคืนแทน'),
+    ],
+    best: {_a},
+    why: (
+      'Telling the librarian is honest, and she can help you make a plan. Hiding or taking another book makes the problem bigger.',
+      'การบอกครูบรรณารักษ์คือความซื่อสัตย์ และครูช่วยวางแผนได้ การหลบหรือเอาหนังสือคนอื่นไปทำให้ปัญหาใหญ่ขึ้น',
+    ),
+    talk: ('Where could the book be? How can you remember next time?', 'หนังสืออาจอยู่ที่ไหน ครั้งหน้าจะจำได้อย่างไร'),
+    pictures: ['st-23-a', 'st-7-b', 'st-1-c'],
+  ),
+  Story(
+    60,
+    StoryTheme.mistakes,
+    ('Knocked Down', 'ชนหอคอยล้ม'),
+    ('You ran too fast and knocked down Zoe’s block tower.', 'หนูวิ่งเร็วเกินไปจนชนหอคอยบล็อกของส้มล้ม'),
+    [
+      ('Say sorry and help build it again.', 'ขอโทษแล้วช่วยต่อใหม่'),
+      ('Run away.', 'วิ่งหนีไป'),
+      ('Say, “It was already falling.”', 'บอกว่า “มันจะล้มอยู่แล้ว”'),
+    ],
+    best: {_a},
+    why: (
+      'Saying sorry and helping fixes the mistake and keeps you friends. Running away or making excuses leaves Zoe sad.',
+      'การขอโทษและช่วยต่อใหม่คือการแก้ไขและยังเป็นเพื่อนกัน การวิ่งหนีหรือแก้ตัวทำให้ส้มเสียใจ',
+    ),
+    talk: ('Where is a good place to run? Where should we walk?', 'ที่ไหนวิ่งได้ ที่ไหนควรเดิน'),
+    pictures: ['st-34-c', 'st-23-c', 'st-26-a'],
   ),
 ];
