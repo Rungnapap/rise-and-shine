@@ -244,7 +244,7 @@ class SvgCover extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: width,
     height: width * 0.67,
-    child: FittedBox(child: Pic(name, size: width)),
+    child: FittedBox(child: Pic(name, size: width, sticker: false, moves: false)),
   );
 }
 

@@ -71,6 +71,7 @@ flutter:
   # The binder's own pictures (tool/export_binder_pics.js) and sound effects.
   assets:
     - assets/pics/
+    - assets/pics/parts/
     - assets/sounds/
 
   # The binder's font (SIL OFL 1.1, assets/fonts/OFL.txt), used by pictures with words.

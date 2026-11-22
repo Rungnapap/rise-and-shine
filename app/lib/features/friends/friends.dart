@@ -120,7 +120,7 @@ class _AnimalFriendState extends State<AnimalFriend> with TickerProviderStateMix
   Widget build(BuildContext context) {
     final picture = Stack(
       children: [
-        Pic('animal-${widget.friend.name}', size: widget.size),
+        Pic('animal-${widget.friend.name}', size: widget.size, sticker: false, moves: false),
         Positioned.fill(child: CustomPaint(painter: _BlinkPainter(_eyes[widget.friend]!, _blink))),
       ],
     );

@@ -33,7 +33,7 @@ void main() {
                   height: 100,
                   child: Column(
                     children: [
-                      Pic(n, size: 76),
+                      Pic(n, size: 76, sticker: false, moves: false),
                       Text(n, style: const TextStyle(fontSize: 9), maxLines: 1),
                     ],
                   ),
