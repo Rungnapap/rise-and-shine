@@ -246,6 +246,22 @@ Owner's go-ahead 2026-11-22, after trying the app on their Huawei P20 Pro. Scree
   rooms, playground, street, lockers and library from one scene, children and objects from others.
   Choice pictures are reused from the printed stories.
 
+**Checked** (`docs/screens/m13/`): on the owner's Huawei P20 Pro (Thai, free version): the menu with
+its doors and the lock in the corner of My day; a short tap on "ผู้ใหญ่" shows "กดค้างไว้ 3 วินาที";
+a 3.6-second hold with the finger moving still opens the sum; the morning; the phone's back button in
+the morning goes back to the doors (found on the phone and fixed); "I Finished Early!" in Thai. After a
+right answer the next page came about 2.5 to 3 seconds later (before: always 1.8 s), which fits
+"waits for the voice". On the emulator (full version, lying sideways, two children): "Whose turn is it?",
+the four doors, 10 stars per story theme, story 37 with its new scene and reused choice pictures.
+By tests only (180 tests, all passing): every binder part, the Thai and English text, 200% text on a small phone,
+calm mode on the menu, all 192 card answers, all 60 stories.
+
+**Not checked:** listening to the voice on the phone (whether Thai sentences now finish; the log shows
+the tablet voice playing, but no one listened); the new binder parts and the 23 other new stories on a
+device; the new scenes for every story on a real phone (looked at as pictures on the computer); real
+children; the Thai wording of the new stories and cards (please read `docs/THAI_STORIES.md`, stories 37
+to 60).
+
 ## After launch
 
 Yesterday/tomorrow (CAL-5), what to wear (WX-2), first/then (DAY-3), several children (RW-3),

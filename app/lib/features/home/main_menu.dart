@@ -270,12 +270,21 @@ class _DoorCard extends StatelessWidget {
                         opacity: locked ? 0.45 : 1,
                         child: AnimalFriend(friend: doorFriend(door), size: friendSize, still: still),
                       ),
+                      // A small lock in the corner, so the animal friend still shows.
                       if (locked)
-                        Container(
-                          key: ValueKey('lock-${door.name}'),
-                          padding: const EdgeInsets.all(8),
-                          decoration: const BoxDecoration(color: RiseColors.paper, shape: BoxShape.circle),
-                          child: const Icon(Icons.lock_rounded, size: 40, color: RiseColors.muted),
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Container(
+                            key: ValueKey('lock-${door.name}'),
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: RiseColors.paper,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: RiseColors.line, width: 2),
+                            ),
+                            child: const Icon(Icons.lock_rounded, size: 30, color: RiseColors.muted),
+                          ),
                         ),
                     ],
                   ),

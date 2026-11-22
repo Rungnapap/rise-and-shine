@@ -11,6 +11,14 @@ import 'm10_test.dart' show answer;
 void main() {
   setUpAll(initializeDateFormatting);
 
+  testWidgets('the phone back button in the morning goes back to the doors, not out of the app', (tester) async {
+    await startApp(tester);
+    expect(find.text('Today is'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('door-morning')), findsOneWidget);
+  });
+
   testWidgets('Learning time starts with "I Finished Early!" and its 5 steps', (tester) async {
     final app = await startApp(tester, menu: true);
     await tapVisible(tester, find.byKey(const ValueKey('door-learning')));

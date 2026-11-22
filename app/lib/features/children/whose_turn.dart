@@ -50,17 +50,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _inMorning = true;
         });
       case Door.myDay:
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
       case Door.learning:
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LearningScreen()));
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const LearningScreen()));
       case Door.stories:
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const StoriesScreen()));
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const StoriesScreen()));
     }
   }
 
   Future<void> _grownUps() async {
     if (!await askGrownUpSum(context, ref) || !mounted) return;
-    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GrownUpScreen()));
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const GrownUpScreen()));
     // Settings may have changed: the next morning starts fresh.
     if (mounted) _newMorning();
   }
@@ -81,50 +87,62 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         },
       );
     }
-    final VoidCallback? whoseTurn = several ? () => setState(() => _chosen = false) : null;
+    final VoidCallback? whoseTurn = several
+        ? () => setState(() => _chosen = false)
+        : null;
     final doors = <Door, bool>{
       Door.morning: false,
-      if (!full) Door.myDay: true
-      else if (settings.parts.contains(MorningPart.myDay) && settings.schedule.isNotEmpty) Door.myDay: false,
+      if (!full)
+        Door.myDay: true
+      else if (settings.parts.contains(MorningPart.myDay) &&
+          settings.schedule.isNotEmpty)
+        Door.myDay: false,
       if (settings.learnTopics.isNotEmpty) Door.learning: false,
       if (settings.storyThemes.isNotEmpty) Door.stories: false,
     };
-    return Stack(
-      children: [
-        if (!_inMorning)
-          MainMenuScreen(
-            doors: doors,
-            onOpen: _open,
-            onGrownUps: _grownUps,
-            onWhoseTurn: whoseTurn,
-            onFullVersion: _newMorning,
-          ),
-        if (_morningMade)
-          // Kept, but asleep and hidden, while the menu shows.
-          TickerMode(
-            enabled: _inMorning,
-            child: Offstage(
-              offstage: !_inMorning,
-              child: MorningScreen(
-                // A new morning for each child.
-                key: ValueKey('morning-$active-$_morningRun'),
-                onHome: (finished) {
-                  if (finished) {
-                    _newMorning();
-                  } else {
-                    setState(() => _inMorning = false);
-                  }
-                },
-                onNextChild: whoseTurn == null
-                    ? null
-                    : () {
-                        _newMorning();
-                        whoseTurn();
-                      },
+    // The phone's back button in the morning goes back to the doors (not out of the app).
+    return PopScope(
+      canPop: !_inMorning,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _inMorning) setState(() => _inMorning = false);
+      },
+      child: Stack(
+        children: [
+          if (!_inMorning)
+            MainMenuScreen(
+              doors: doors,
+              onOpen: _open,
+              onGrownUps: _grownUps,
+              onWhoseTurn: whoseTurn,
+              onFullVersion: _newMorning,
+            ),
+          if (_morningMade)
+            // Kept, but asleep and hidden, while the menu shows.
+            TickerMode(
+              enabled: _inMorning,
+              child: Offstage(
+                offstage: !_inMorning,
+                child: MorningScreen(
+                  // A new morning for each child.
+                  key: ValueKey('morning-$active-$_morningRun'),
+                  onHome: (finished) {
+                    if (finished) {
+                      _newMorning();
+                    } else {
+                      setState(() => _inMorning = false);
+                    }
+                  },
+                  onNextChild: whoseTurn == null
+                      ? null
+                      : () {
+                          _newMorning();
+                          whoseTurn();
+                        },
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -151,7 +169,13 @@ class _WhoseTurnScreenState extends ConsumerState<WhoseTurnScreen> {
   void _say(String text) {
     final s = ref.read(settingsProvider);
     if (!s.voiceOn || text.isEmpty) return;
-    ref.read(speechProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, null));
+    ref
+        .read(speechProvider)
+        .say(
+          text,
+          Localizations.localeOf(context).languageCode,
+          voice: voiceFor(s, null),
+        );
   }
 
   @override
@@ -194,7 +218,11 @@ class _WhoseTurnScreenState extends ConsumerState<WhoseTurnScreen> {
                     ),
                     Text(
                       t.whoseTurn,
-                      style: TextStyle(fontSize: short ? 30 : 38, fontWeight: FontWeight.w800, color: RiseColors.ink),
+                      style: TextStyle(
+                        fontSize: short ? 30 : 38,
+                        fontWeight: FontWeight.w800,
+                        color: RiseColors.ink,
+                      ),
                     ),
                   ],
                 ),
@@ -223,13 +251,19 @@ class _WhoseTurnScreenState extends ConsumerState<WhoseTurnScreen> {
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(24),
-                                border: Border.all(color: RiseColors.line, width: 3),
+                                border: Border.all(
+                                  color: RiseColors.line,
+                                  width: 3,
+                                ),
                               ),
                               child: ExcludeSemantics(
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    ChildAvatar(child: children[i], size: short ? 80 : 110),
+                                    ChildAvatar(
+                                      child: children[i],
+                                      size: short ? 80 : 110,
+                                    ),
                                     const SizedBox(height: 8),
                                     FittedBox(
                                       fit: BoxFit.scaleDown,
@@ -253,7 +287,9 @@ class _WhoseTurnScreenState extends ConsumerState<WhoseTurnScreen> {
                 ),
                 if (!calm) ...[
                   SizedBox(height: short ? 8 : 24),
-                  const ExcludeSemantics(child: AnimalFriend(friend: Friend.bunny, size: 90)),
+                  const ExcludeSemantics(
+                    child: AnimalFriend(friend: Friend.bunny, size: 90),
+                  ),
                 ],
               ],
             ),
