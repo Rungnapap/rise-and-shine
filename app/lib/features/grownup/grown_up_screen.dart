@@ -12,6 +12,7 @@ import '../myday/presentation/schedule_editor.dart';
 import '../today/domain/today.dart';
 import '../today/presentation/today_words.dart';
 import '../progress/progress_screen.dart';
+import '../progress/weather_chart.dart';
 import '../unlock/store.dart';
 import '../unlock/unlock_screen.dart';
 
@@ -213,6 +214,15 @@ class GrownUpScreen extends ConsumerWidget {
                 subtitle: full ? null : locked,
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => push(full ? const ProgressScreen() : const UnlockScreen()),
+              ),
+              ListTile(
+                key: const ValueKey('open-chart'),
+                minTileHeight: 56,
+                leading: const Icon(Icons.bar_chart_rounded),
+                title: Text(t.chartTitle),
+                subtitle: full ? null : locked,
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => push(full ? const WeatherChartScreen() : const UnlockScreen()),
               ),
 
               heading(t.language),

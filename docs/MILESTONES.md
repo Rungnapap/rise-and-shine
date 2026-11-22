@@ -1,6 +1,6 @@
 # Rise & Shine Morning: milestones
 
-**Status 2026-11-22:** Milestones 1 to 4 are built and tested. Milestone 5 is built as far as it can be
+**Status 2026-11-22:** Milestones 1 to 4, 6 and 7 are built and tested. Milestone 5 is built as far as it can be
 without the owner's store account (free/full, unlock page, icon, privacy and store drafts). What is left
 is in `docs/LAUNCH_CHECKLIST.md`.
 
@@ -63,7 +63,14 @@ Done when: the full morning routine works at all three levels.
 - Soft sound effects made from plain tones (`tool/make_sounds.js`): chime when right, a gentle "hmm?" when not,
   a pop for feelings, a little tune at the end. On/off in the grown-up area. Owner approved `audioplayers` 2026-11-22.
 
-## Milestone 7 — More calendar and weather (planned)
+## Milestone 7 — More calendar, weather and me today (owner's go-ahead 2026-11-22)
+
+**Done 2026-11-22** (screens in `docs/screens/m7/`). All new parts are in the full version, each with a switch
+for grown-ups. On for a new install (and switched on after an update): day train, yesterday/tomorrow, hot or cold,
+dress the duck, calm corner. Off until a grown-up switches them on: month grid, counting days, season, what I need.
+Thai: Thai day colours and the three Thai seasons; English: the binder's colours and four seasons.
+
+What was planned:
 
 Days-of-the-week train with day colours, yesterday/today/tomorrow (CAL-5), calendar grid, counting
 school days, season and temperature, dress the duck (WX-2), calm corner with the bear, what do I need

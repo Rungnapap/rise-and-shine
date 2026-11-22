@@ -163,3 +163,18 @@ Later: CAL-5, WX-2, DAY-3, RW-3, ST-5, Swedish, iPad.
 5. **The name.** Pearson sells an English course called "Rise and Shine". For an app, adding your brand
    (for example "LEM Rise & Shine Morning") lowers the risk. Not legal advice; worth a check.
 6. **Price.** Suggested: free part + one payment of about ฿149–199 (49 kr in Sweden).
+
+## Milestone 7 additions (2026-11-22, from the printable binder)
+
+| ID | Feature | Notes |
+|---|---|---|
+| CAL-5 | Days-of-the-week train | 7 carriages in the day colours (Thai day colours in Thai), the child taps today |
+| CAL-6 | Yesterday / today / tomorrow | Yesterday first, then tomorrow; today shown in its day colour |
+| CAL-3 | Month grid | Tap today; scrolls to today on short screens; child-sized squares |
+| CAL-4 | Counting school days | Monday to Friday from the 1st; dots drop into ten-frames and are counted aloud, then pick the number. Holidays are not known |
+| TMP-1 | Hot or cold? | Hot, warm, cool, cold (the child decides; no internet) |
+| SEA-1 | Season | Thai: hot, rainy, cool season. English: spring, summer, fall, winter |
+| SEA-2 / WX-2 | Dress the duck | 8 clothes (up to 4 that suit today), drag or tap 3 into the wardrobe; unsuitable ones get a gentle "maybe something else today?" |
+| ME-1 | Calm corner | Only after a hard feeling (sad, angry, worried, scared, tired, sick): breathe with the balloon, drink water, a break, a hug, the quiet corner; "I'm OK now" any time |
+| ME-2 | What do I need today? | The grown-up picks the things (default backpack, lunch box, water bottle); the child ticks each |
+| WEA-2 | Weather chart | Each morning's weather fills the month's chart; from the finish screen and the grown-up area |

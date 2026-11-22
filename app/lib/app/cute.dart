@@ -31,7 +31,11 @@ class _MorningSkyState extends State<MorningSky> with SingleTickerProviderStateM
     } else if (!_c.isAnimating) {
       _c.repeat();
     }
-    return CustomPaint(painter: _SkyPainter(_c), child: widget.child);
+    // Always the whole screen, however small the page inside is.
+    return CustomPaint(
+      painter: _SkyPainter(_c),
+      child: SizedBox.expand(child: widget.child),
+    );
   }
 }
 

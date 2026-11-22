@@ -249,9 +249,9 @@ class _CalmCornerState extends State<_CalmCorner> with SingleTickerProviderState
                     builder: (context, _) {
                       // Grows for the first half (in), shrinks for the second (out).
                       final v = _breath.value < 0.5 ? _breath.value * 2 : (1 - _breath.value) * 2;
-                      final s = (short ? 70.0 : 100.0) * (1 + 0.8 * Curves.easeInOut.transform(v));
+                      final s = (short ? 44.0 : 100.0) * (1 + 0.8 * Curves.easeInOut.transform(v));
                       return SizedBox(
-                        height: short ? 140 : 200,
+                        height: short ? 84 : 200,
                         child: Center(
                           child: Container(
                             key: const ValueKey('balloon'),
@@ -269,12 +269,12 @@ class _CalmCornerState extends State<_CalmCorner> with SingleTickerProviderState
                   ),
                 )
               else
-                ExcludeSemantics(child: calmPicture(choice, short ? 90 : 130)),
-              const SizedBox(height: 8),
+                ExcludeSemantics(child: calmPicture(choice, short ? 72 : 130)),
+              SizedBox(height: short ? 2 : 8),
               Text(
                 t.calmSentence(calmWord(t, choice)),
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: RiseColors.ink),
+                style: TextStyle(fontSize: short ? 22 : 26, fontWeight: FontWeight.w700, color: RiseColors.ink),
               ),
             ],
           );

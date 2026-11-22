@@ -172,11 +172,20 @@ class _WeekTrain extends StatelessWidget {
       ),
     );
 
-    final train = Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 6,
-      runSpacing: 10,
-      children: [engine, for (var i = 0; i < 7; i++) carriage(i)],
+    final cars = [engine, for (var i = 0; i < 7; i++) carriage(i)];
+    // One long train when it nearly fits (shrunk a little); on narrow phones
+    // it continues on a second row.
+    final train = LayoutBuilder(
+      builder: (context, box) => box.maxWidth >= 8 * 64 + 7 * 6
+          ? FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [for (final c in cars) Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: c)],
+              ),
+            )
+          : Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 10, children: cars),
     );
 
     return SingleChildScrollView(
@@ -486,38 +495,43 @@ class _CalendarGrid extends StatelessWidget {
                     if (d < 1 || d > days) return const SizedBox(width: cell + 4, height: cell + 4);
                     final isToday = d == today.day;
                     final glow = isToday && hint;
-                    return Semantics(
-                      button: true,
-                      label: '$d',
-                      child: GestureDetector(
-                        key: ValueKey('day-$d'),
-                        onTap: () {
-                          onSay('$d');
-                          onTap(d);
-                        },
-                        child: ExcludeSemantics(
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            width: cell,
-                            height: cell,
-                            margin: const EdgeInsets.all(2),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: placed && isToday
-                                  ? RiseColors.greenSoft
-                                  : (glow ? RiseColors.sunSoft : RiseColors.paper),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: placed && isToday ? RiseColors.green : (glow ? RiseColors.sun : RiseColors.line),
-                                width: glow ? 4 : 2,
+                    final Widget Function(Widget) wrap = isToday ? (w) => _ShowOnStart(child: w) : (w) => w;
+                    return wrap(
+                      Semantics(
+                        button: true,
+                        label: '$d',
+                        child: GestureDetector(
+                          key: ValueKey('day-$d'),
+                          onTap: () {
+                            onSay('$d');
+                            onTap(d);
+                          },
+                          child: ExcludeSemantics(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              width: cell,
+                              height: cell,
+                              margin: const EdgeInsets.all(2),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: placed && isToday
+                                    ? RiseColors.greenSoft
+                                    : (glow ? RiseColors.sunSoft : RiseColors.paper),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: placed && isToday
+                                      ? RiseColors.green
+                                      : (glow ? RiseColors.sun : RiseColors.line),
+                                  width: glow ? 4 : 2,
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              '$d',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: isToday && hint ? FontWeight.w800 : FontWeight.w600,
-                                color: RiseColors.ink,
+                              child: Text(
+                                '$d',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: isToday && hint ? FontWeight.w800 : FontWeight.w600,
+                                  color: RiseColors.ink,
+                                ),
                               ),
                             ),
                           ),
@@ -542,6 +556,36 @@ class _CalendarGrid extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Scrolls its child into view once, when it first appears (today on the
+/// month grid, so a short screen does not hide it).
+class _ShowOnStart extends StatefulWidget {
+  const _ShowOnStart({required this.child});
+  final Widget child;
+
+  @override
+  State<_ShowOnStart> createState() => _ShowOnStartState();
+}
+
+class _ShowOnStartState extends State<_ShowOnStart> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final calm = MediaQuery.disableAnimationsOf(context);
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.5,
+        duration: calm ? Duration.zero : const Duration(milliseconds: 600),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Counting school days (CAL-4): a dot drops into the ten-frames for each
@@ -674,23 +718,25 @@ class _CountDaysState extends State<_CountDays> {
           ),
           SizedBox(height: short ? 8 : 16),
           if (counted && !widget.placed)
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 20,
-              runSpacing: 16,
-              children: [
-                for (final c in choices)
-                  _Card(
-                    key: ValueKey('card-$c'),
-                    word: '$c',
-                    hint: t.cardHint,
-                    glow: hint && c == _n,
-                    onTap: () {
-                      widget.onSay('$c');
-                      widget.onPick(c);
-                    },
-                  ),
-              ],
+            _ShowOnStart(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 20,
+                runSpacing: 16,
+                children: [
+                  for (final c in choices)
+                    _Card(
+                      key: ValueKey('card-$c'),
+                      word: '$c',
+                      hint: t.cardHint,
+                      glow: hint && c == _n,
+                      onTap: () {
+                        widget.onSay('$c');
+                        widget.onPick(c);
+                      },
+                    ),
+                ],
+              ),
             )
           else if (widget.placed)
             Text(

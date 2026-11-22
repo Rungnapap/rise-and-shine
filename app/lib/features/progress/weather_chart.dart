@@ -83,83 +83,91 @@ class WeatherChartScreen extends ConsumerWidget {
                   style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: RiseColors.ink),
                 ),
                 const SizedBox(height: 16),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      for (final w in Weather.values)
-                        Semantics(
-                          button: true,
-                          label: '${weatherWord(t, w)}, ${t.chartDays(counts[w]!)}',
-                          child: GestureDetector(
-                            key: ValueKey('bar-${w.name}'),
-                            onTap: () => say('${weatherWord(t, w)}, ${t.chartDays(counts[w]!)}'),
-                            child: ExcludeSemantics(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 4),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      '${counts[w]}',
-                                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-                                    ),
-                                    // One square per day, growing up from the bottom.
-                                    TweenAnimationBuilder<double>(
-                                      tween: Tween(begin: calm ? 1 : 0, end: 1),
-                                      duration: const Duration(milliseconds: 900),
-                                      curve: Curves.easeOutBack,
-                                      builder: (context, v, _) => SizedBox(
-                                        width: 72,
-                                        height: rows * 22.0,
-                                        child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.end,
-                                          children: [
-                                            for (var i = 0; i < (counts[w]! * v).round(); i++)
-                                              Container(
-                                                width: 60,
-                                                height: 20,
-                                                margin: const EdgeInsets.only(top: 2),
-                                                decoration: BoxDecoration(
-                                                  color: const Color(0xFF8FBCDB),
-                                                  borderRadius: BorderRadius.circular(5),
-                                                  border: Border.all(color: RiseColors.ink, width: 1.5),
-                                                ),
-                                              ),
-                                          ],
+                LayoutBuilder(
+                  builder: (context, box) => SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    // Centred when it fits; scrolls sideways when it does not.
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: box.maxWidth),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          for (final w in Weather.values)
+                            Semantics(
+                              button: true,
+                              label: '${weatherWord(t, w)}, ${t.chartDays(counts[w]!)}',
+                              child: GestureDetector(
+                                key: ValueKey('bar-${w.name}'),
+                                onTap: () => say('${weatherWord(t, w)}, ${t.chartDays(counts[w]!)}'),
+                                child: ExcludeSemantics(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          '${counts[w]}',
+                                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                                         ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Container(
-                                      width: 72,
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: BoxDecoration(
-                                        color: RiseColors.paper,
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(color: RiseColors.line, width: 2),
-                                      ),
-                                      child: Column(
-                                        children: [
-                                          weatherPicture(w, 44),
-                                          FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            child: Text(
-                                              weatherWord(t, w),
-                                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                                        // One square per day, growing up from the bottom.
+                                        TweenAnimationBuilder<double>(
+                                          tween: Tween(begin: calm ? 1 : 0, end: 1),
+                                          duration: const Duration(milliseconds: 900),
+                                          curve: Curves.easeOutBack,
+                                          builder: (context, v, _) => SizedBox(
+                                            width: 72,
+                                            height: rows * 22.0,
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.end,
+                                              children: [
+                                                for (var i = 0; i < (counts[w]! * v).round(); i++)
+                                                  Container(
+                                                    width: 60,
+                                                    height: 20,
+                                                    margin: const EdgeInsets.only(top: 2),
+                                                    decoration: BoxDecoration(
+                                                      color: const Color(0xFF8FBCDB),
+                                                      borderRadius: BorderRadius.circular(5),
+                                                      border: Border.all(color: RiseColors.ink, width: 1.5),
+                                                    ),
+                                                  ),
+                                              ],
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Container(
+                                          width: 72,
+                                          height: 76,
+                                          padding: const EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            color: RiseColors.paper,
+                                            borderRadius: BorderRadius.circular(12),
+                                            border: Border.all(color: RiseColors.line, width: 2),
+                                          ),
+                                          child: Column(
+                                            children: [
+                                              weatherPicture(w, 44),
+                                              FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child: Text(
+                                                  weatherWord(t, w),
+                                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                    ],
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ],
