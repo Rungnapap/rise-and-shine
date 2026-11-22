@@ -13,6 +13,8 @@ import '../children/children.dart';
 import '../friends/friends.dart';
 import '../learning/domain/learn_cards.dart';
 import '../learning/presentation/learning_screen.dart';
+import '../stories/domain/stories.dart';
+import '../stories/presentation/stories_screen.dart';
 import '../myday/presentation/schedule_editor.dart';
 import '../today/domain/today.dart';
 import '../today/presentation/today_words.dart';
@@ -290,6 +292,20 @@ class GrownUpScreen extends ConsumerWidget {
                       ),
                     ],
                   ],
+                ),
+
+              heading(t.storiesSettings),
+              for (final th in StoryTheme.values)
+                SwitchListTile(
+                  key: ValueKey('story-on-${th.name}'),
+                  value: s.storyThemes.contains(th),
+                  onChanged: (v) => c.setStoryTheme(th, v),
+                  title: Text(themeName(t, th)),
+                  subtitle: !full && th != StoryTheme.sharing
+                      ? locked
+                      : (th == StoryTheme.safety
+                            ? Text(t.storiesSafetyNote, style: const TextStyle(color: RiseColors.muted))
+                            : null),
                 ),
 
               heading(t.voiceTitle),

@@ -7,6 +7,7 @@ import '../core/storage.dart';
 import '../features/children/children.dart';
 import '../features/calendar/domain/calendar_steps.dart';
 import '../features/learning/domain/learn_cards.dart';
+import '../features/stories/domain/stories.dart';
 import '../features/myday/domain/activities.dart';
 import '../features/today/domain/today.dart';
 import 'voices.dart';
@@ -104,6 +105,7 @@ class AppSettings {
     this.aboutAll = false,
     this.learnTopics = const {...Topic.values},
     this.learnLevels = const {},
+    this.storyThemes = defaultStoryThemes,
   });
 
   /// null = the tablet's own language.
@@ -151,6 +153,9 @@ class AppSettings {
 
   Level learnLevel(Topic topic) => learnLevels[topic] ?? Level.match;
 
+  /// Picture stories (Milestone 11): the themes that are on.
+  final Set<StoryTheme> storyThemes;
+
   Level levelFor(CalendarPart part) => levels[part] ?? Level.match;
 
   /// The level shown as "all parts", or null when the parts differ.
@@ -175,6 +180,7 @@ class AppSettings {
     bool? aboutAll,
     Set<Topic>? learnTopics,
     Map<Topic, Level>? learnLevels,
+    Set<StoryTheme>? storyThemes,
   }) => AppSettings(
     locale: locale == null ? this.locale : locale(),
     buddhistYear: buddhistYear ?? this.buddhistYear,
@@ -191,6 +197,7 @@ class AppSettings {
     aboutAll: aboutAll ?? this.aboutAll,
     learnTopics: learnTopics ?? this.learnTopics,
     learnLevels: learnLevels ?? this.learnLevels,
+    storyThemes: storyThemes ?? this.storyThemes,
   );
 
   Map<String, Object?> toJson() => {
@@ -211,6 +218,7 @@ class AppSettings {
     'aboutAll': aboutAll,
     'learnTopics': [for (final t in learnTopics) t.name],
     'learnLevels': {for (final e in learnLevels.entries) e.key.name: e.value.name},
+    'storyThemes': [for (final t in storyThemes) t.name],
   };
 
   /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
@@ -262,6 +270,9 @@ class AppSettings {
           ? {for (final n in j['learnTopics'] as List) ?byName(Topic.values, n)}
           : {...Topic.values},
       learnLevels: learnLevels,
+      storyThemes: j.containsKey('storyThemes')
+          ? {for (final n in j['storyThemes'] as List) ?byName(StoryTheme.values, n)}
+          : defaultStoryThemes,
     );
   }
 }
@@ -301,6 +312,10 @@ class SettingsController extends Notifier<AppSettings> {
 
   void setLearnTopic(Topic topic, bool on) => _set(
     state.copyWith(learnTopics: on ? {...state.learnTopics, topic} : ({...state.learnTopics}..remove(topic))),
+  );
+
+  void setStoryTheme(StoryTheme theme, bool on) => _set(
+    state.copyWith(storyThemes: on ? {...state.storyThemes, theme} : ({...state.storyThemes}..remove(theme))),
   );
 
   void setSchedule(List<Activity> value) => _set(state.copyWith(schedule: List.unmodifiable(value)));

@@ -1275,4 +1275,93 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get askGroupName => 'กลุ่มนี้ชื่ออะไร';
+
+  @override
+  String get storiesTitle => 'นิทานภาพ';
+
+  @override
+  String get storiesPick => 'วันนี้อ่านเรื่องไหนดี';
+
+  @override
+  String get storiesThemeDone => 'เก่งมาก! อ่านครบทุกเรื่องแล้ว!';
+
+  @override
+  String get storiesOther => 'เรื่องอื่น';
+
+  @override
+  String get themeSharing => 'แบ่งปันและผลัดกัน';
+
+  @override
+  String get themeFriendship => 'เพื่อนและความรู้สึก';
+
+  @override
+  String get themeHonesty => 'ความซื่อสัตย์และกติกา';
+
+  @override
+  String get themeSafety => 'ความปลอดภัย';
+
+  @override
+  String get themeKindness => 'ใจดีและชวนเพื่อน';
+
+  @override
+  String get themeMistakes => 'ทำผิดแล้วแก้ไข';
+
+  @override
+  String get stopTitle => 'หยุด';
+
+  @override
+  String get stopText => 'หายใจลึก ๆ';
+
+  @override
+  String get thinkTitle => 'คิด';
+
+  @override
+  String get thinkText => 'ปลอดภัยไหม ใจดีไหม ยุติธรรมไหม ซื่อสัตย์ไหม';
+
+  @override
+  String get chooseTitle => 'เลือก';
+
+  @override
+  String get chooseText => 'เลือกทางหนึ่ง คนอื่นจะรู้สึกอย่างไร';
+
+  @override
+  String get notSure => 'ไม่แน่ใจ ถามผู้ใหญ่ที่ไว้ใจ';
+
+  @override
+  String get storyStart => 'อ่านกันเลย';
+
+  @override
+  String get storyWhat => 'ถ้าเป็นหนู หนูจะทำอย่างไร';
+
+  @override
+  String get storyBest => 'เลือกได้ดีมาก!';
+
+  @override
+  String get storyOk => 'แบบนี้ก็ได้เหมือนกัน!';
+
+  @override
+  String get storyTryKind => 'อืม คนอื่นจะรู้สึกอย่างไรนะ ลองเลือกใหม่อีกที';
+
+  @override
+  String get storyTrySafe => 'อืม แบบนี้ปลอดภัยไหมนะ ลองเลือกใหม่อีกที';
+
+  @override
+  String get storyTalk => 'มาคุยกัน';
+
+  @override
+  String get storyNext => 'เรื่องต่อไป';
+
+  @override
+  String get storyFinish => 'จบแล้ว';
+
+  @override
+  String get storiesSettings => 'นิทานภาพ';
+
+  @override
+  String get storiesSafetyNote => 'ครั้งแรกควรอ่านพร้อมผู้ใหญ่';
+
+  @override
+  String storiesProgressLine(int done, int total, int kind) {
+    return 'อ่านแล้ว $done จาก $total เรื่อง · เลือกทางที่ใจดีหรือปลอดภัยได้ตั้งแต่ครั้งแรก $kind เรื่อง';
+  }
 }

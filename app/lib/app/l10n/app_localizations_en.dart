@@ -1288,4 +1288,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askGroupName => 'What is the group called?';
+
+  @override
+  String get storiesTitle => 'Stories';
+
+  @override
+  String get storiesPick => 'Which stories shall we read?';
+
+  @override
+  String get storiesThemeDone => 'Well done! You finished these stories!';
+
+  @override
+  String get storiesOther => 'Other stories';
+
+  @override
+  String get themeSharing => 'Sharing & taking turns';
+
+  @override
+  String get themeFriendship => 'Friendship & feelings';
+
+  @override
+  String get themeHonesty => 'Honesty & class rules';
+
+  @override
+  String get themeSafety => 'Staying safe';
+
+  @override
+  String get themeKindness => 'Kindness & including others';
+
+  @override
+  String get themeMistakes => 'Mistakes & responsibility';
+
+  @override
+  String get stopTitle => 'Stop';
+
+  @override
+  String get stopText => 'Take a deep breath';
+
+  @override
+  String get thinkTitle => 'Think';
+
+  @override
+  String get thinkText => 'Is it safe? Is it kind? Is it fair? Is it honest?';
+
+  @override
+  String get chooseTitle => 'Choose';
+
+  @override
+  String get chooseText => 'Pick a choice. How will it make others feel?';
+
+  @override
+  String get notSure => 'Not sure? Ask a trusted adult.';
+
+  @override
+  String get storyStart => 'Let\'s read';
+
+  @override
+  String get storyWhat => 'What would you do?';
+
+  @override
+  String get storyBest => 'Great choice!';
+
+  @override
+  String get storyOk => 'That can work too!';
+
+  @override
+  String get storyTryKind =>
+      'Hmm. How would the others feel? Let\'s try another one.';
+
+  @override
+  String get storyTrySafe => 'Hmm. Is that safe? Let\'s try another one.';
+
+  @override
+  String get storyTalk => 'Talk about it';
+
+  @override
+  String get storyNext => 'Next story';
+
+  @override
+  String get storyFinish => 'Finish';
+
+  @override
+  String get storiesSettings => 'Stories';
+
+  @override
+  String get storiesSafetyNote =>
+      'Best done together with a grown-up the first time';
+
+  @override
+  String storiesProgressLine(int done, int total, int kind) {
+    return '$done of $total stories · first choice kind or safe in $kind';
+  }
 }

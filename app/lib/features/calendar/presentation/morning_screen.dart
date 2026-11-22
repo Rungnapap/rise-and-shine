@@ -22,6 +22,7 @@ import '../../friends/friends.dart';
 import '../../grownup/grown_up_screen.dart';
 import '../../grownup/lock.dart';
 import '../../learning/presentation/learning_screen.dart';
+import '../../stories/presentation/stories_screen.dart';
 import '../../myday/domain/activities.dart';
 import '../../myday/presentation/activity_words.dart';
 import '../../myday/presentation/my_day_screen.dart';
@@ -597,6 +598,9 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
 
   void _openMyDay() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
 
+  void _openStories() =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const StoriesScreen()));
+
   void _openLearning() =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LearningScreen()));
 
@@ -610,6 +614,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     final stage = stages[_stage.clamp(0, stages.length - 1)];
     final hasMyDay = stages.any((s) => s.kind == StageKind.myDay);
     final hasLearning = settings.learnTopics.isNotEmpty;
+    final hasStories = settings.storyThemes.isNotEmpty;
     final today = ref.read(clockProvider)();
 
     final me = ref.watch(currentAboutProvider);
@@ -928,6 +933,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onRestart: _restart,
                   onMyDay: hasMyDay ? _openMyDay : null,
                   onLearn: hasLearning ? _openLearning : null,
+                  onStories: hasStories ? _openStories : null,
                   onChart: _weather != null ? _openChart : null,
                   onNextChild: widget.onNextChild,
                   bunny: stages.any((st) => friendFor(st.kind) == Friend.bunny),
@@ -943,6 +949,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                     leading: wide ? null : (tall ? const SizedBox.shrink() : (friend == null ? sunny : buddy(52))),
                     onMyDay: hasMyDay ? _openMyDay : null,
                     onLearn: hasLearning ? _openLearning : null,
+                    onStories: hasStories ? _openStories : null,
                     onOpenSettings: _openGrownUps,
                   ),
                   Expanded(
@@ -1008,6 +1015,7 @@ class _TopBar extends StatelessWidget {
     required this.leading,
     required this.onMyDay,
     this.onLearn,
+    this.onStories,
     required this.onOpenSettings,
   });
 
@@ -1021,6 +1029,9 @@ class _TopBar extends StatelessWidget {
 
   /// Opens Learning time; null when every topic is off.
   final VoidCallback? onLearn;
+
+  /// Opens the picture stories; null when every theme is off.
+  final VoidCallback? onStories;
   final VoidCallback onOpenSettings;
 
   @override
@@ -1120,6 +1131,19 @@ class _TopBar extends StatelessWidget {
                 iconSize: 30,
                 onPressed: onLearn,
                 icon: const Icon(Icons.extension_rounded),
+              ),
+            ),
+          ],
+          if (onStories != null) ...[
+            const SizedBox(width: 10),
+            SizedBox.square(
+              dimension: RiseSizes.childTouch,
+              child: IconButton.filledTonal(
+                key: const ValueKey('open-stories'),
+                tooltip: t.storiesTitle,
+                iconSize: 30,
+                onPressed: onStories,
+                icon: const Icon(Icons.menu_book_rounded),
               ),
             ),
           ],
@@ -1546,6 +1570,7 @@ class _FinishView extends StatelessWidget {
     required this.onRestart,
     required this.onMyDay,
     this.onLearn,
+    this.onStories,
     this.onChart,
     this.onNextChild,
     this.bunny = false,
@@ -1575,6 +1600,9 @@ class _FinishView extends StatelessWidget {
 
   /// Opens Learning time; null when it is off.
   final VoidCallback? onLearn;
+
+  /// Opens the picture stories; null when they are off.
+  final VoidCallback? onStories;
 
   /// Opens the month's weather chart; null when there was no weather today.
   final VoidCallback? onChart;
@@ -1701,6 +1729,18 @@ class _FinishView extends StatelessWidget {
                   onPressed: onMyDay,
                   icon: const Icon(Icons.view_agenda_rounded),
                   label: Text(t.myDayTitle),
+                ),
+              if (onStories != null)
+                SizedBox.square(
+                  dimension: RiseSizes.childTouch,
+                  child: IconButton.filled(
+                    key: const ValueKey('finish-stories'),
+                    tooltip: t.storiesTitle,
+                    style: IconButton.styleFrom(backgroundColor: RiseColors.green),
+                    iconSize: 30,
+                    onPressed: onStories,
+                    icon: const Icon(Icons.menu_book_rounded),
+                  ),
                 ),
               if (onLearn != null && short)
                 SizedBox.square(

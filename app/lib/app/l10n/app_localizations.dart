@@ -2437,6 +2437,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is the group called?'**
   String get askGroupName;
+
+  /// No description provided for @storiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get storiesTitle;
+
+  /// No description provided for @storiesPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Which stories shall we read?'**
+  String get storiesPick;
+
+  /// No description provided for @storiesThemeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! You finished these stories!'**
+  String get storiesThemeDone;
+
+  /// No description provided for @storiesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other stories'**
+  String get storiesOther;
+
+  /// No description provided for @themeSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing & taking turns'**
+  String get themeSharing;
+
+  /// No description provided for @themeFriendship.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendship & feelings'**
+  String get themeFriendship;
+
+  /// No description provided for @themeHonesty.
+  ///
+  /// In en, this message translates to:
+  /// **'Honesty & class rules'**
+  String get themeHonesty;
+
+  /// No description provided for @themeSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Staying safe'**
+  String get themeSafety;
+
+  /// No description provided for @themeKindness.
+  ///
+  /// In en, this message translates to:
+  /// **'Kindness & including others'**
+  String get themeKindness;
+
+  /// No description provided for @themeMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes & responsibility'**
+  String get themeMistakes;
+
+  /// No description provided for @stopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopTitle;
+
+  /// No description provided for @stopText.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a deep breath'**
+  String get stopText;
+
+  /// No description provided for @thinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Think'**
+  String get thinkTitle;
+
+  /// No description provided for @thinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it safe? Is it kind? Is it fair? Is it honest?'**
+  String get thinkText;
+
+  /// No description provided for @chooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get chooseTitle;
+
+  /// No description provided for @chooseText.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a choice. How will it make others feel?'**
+  String get chooseText;
+
+  /// No description provided for @notSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure? Ask a trusted adult.'**
+  String get notSure;
+
+  /// No description provided for @storyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s read'**
+  String get storyStart;
+
+  /// No description provided for @storyWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you do?'**
+  String get storyWhat;
+
+  /// No description provided for @storyBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Great choice!'**
+  String get storyBest;
+
+  /// No description provided for @storyOk.
+  ///
+  /// In en, this message translates to:
+  /// **'That can work too!'**
+  String get storyOk;
+
+  /// No description provided for @storyTryKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm. How would the others feel? Let\'s try another one.'**
+  String get storyTryKind;
+
+  /// No description provided for @storyTrySafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm. Is that safe? Let\'s try another one.'**
+  String get storyTrySafe;
+
+  /// No description provided for @storyTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about it'**
+  String get storyTalk;
+
+  /// No description provided for @storyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next story'**
+  String get storyNext;
+
+  /// No description provided for @storyFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get storyFinish;
+
+  /// No description provided for @storiesSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get storiesSettings;
+
+  /// No description provided for @storiesSafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Best done together with a grown-up the first time'**
+  String get storiesSafetyNote;
+
+  /// No description provided for @storiesProgressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} stories · first choice kind or safe in {kind}'**
+  String storiesProgressLine(int done, int total, int kind);
 }
 
 class _AppLocalizationsDelegate

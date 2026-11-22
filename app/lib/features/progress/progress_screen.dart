@@ -10,6 +10,9 @@ import '../learning/data/learn_progress.dart';
 import '../learning/domain/learn_cards.dart';
 import '../learning/presentation/learning_screen.dart';
 import '../myday/data/my_day_state.dart';
+import '../stories/data/story_progress.dart';
+import '../stories/domain/stories.dart';
+import '../stories/presentation/stories_screen.dart';
 
 import 'package:intl/intl.dart';
 
@@ -27,6 +30,7 @@ class ProgressScreen extends ConsumerWidget {
     final schedule = ref.watch(settingsProvider).schedule;
     final done = ref.watch(myDayProvider);
     final learn = ref.watch(learnProgressProvider);
+    final story = ref.watch(storyProgressProvider);
     String levelText(MorningRecord r) {
       final set = r.levels.values.toSet();
       if (set.length != 1) return t.progressMixed;
@@ -73,6 +77,40 @@ class ProgressScreen extends ConsumerWidget {
                                     : '${t.learnProgressLine((learn[tp]!.level?.index ?? 0) + 1, learn[tp]!.cards, learn[tp]!.percent)}'
                                           '${learn[tp]!.sets > 0 ? ' · ${t.learnProgressSets(learn[tp]!.sets)}' : ''}',
                                 style: TextStyle(color: learn[tp] == null ? RiseColors.muted : RiseColors.ink),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            if (story.done.isNotEmpty)
+              Card(
+                key: const ValueKey('story-progress'),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.storiesTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                      for (final th in StoryTheme.values)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Wrap(
+                            spacing: 12,
+                            runSpacing: 2,
+                            children: [
+                              SizedBox(
+                                width: 220,
+                                child: Text(themeName(t, th), style: const TextStyle(fontWeight: FontWeight.w600)),
+                              ),
+                              Text(
+                                t.storiesProgressLine(
+                                  storiesOf(th).where((x) => story.done.contains(x.number)).length,
+                                  storiesOf(th).length,
+                                  storiesOf(th).where((x) => story.kindFirst.contains(x.number)).length,
+                                ),
                               ),
                             ],
                           ),
