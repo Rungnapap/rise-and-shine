@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Rise & Shine';
+  String get appTitle => 'LEM Rise & Shine Morning';
 
   @override
   String get dayPrompt => 'Today is';
@@ -1133,4 +1133,159 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutNeedsDetails => 'Add it in \"About this child\" first';
+
+  @override
+  String get learnTitle => 'Learning time';
+
+  @override
+  String get learnPick => 'What shall we learn?';
+
+  @override
+  String learnSetDone(int n) {
+    return 'Well done! You did $n cards!';
+  }
+
+  @override
+  String learnFirstTry(int n, int total) {
+    return '$n of $total right the first time';
+  }
+
+  @override
+  String learnCardOf(int n, int total) {
+    return 'Card $n of $total';
+  }
+
+  @override
+  String get learnAgain => 'Again';
+
+  @override
+  String get learnOtherTopics => 'Other topics';
+
+  @override
+  String get learnSettings => 'Learning time';
+
+  @override
+  String get learnLevels => 'Level for each topic';
+
+  @override
+  String get learnSettingsHint =>
+      'Topics the child can choose, and the level of each';
+
+  @override
+  String get learnProgressTitle => 'Learning time';
+
+  @override
+  String learnProgressLine(int level, int cards, int percent) {
+    return 'Level $level · $cards cards · $percent% right the first time';
+  }
+
+  @override
+  String learnProgressSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sets of 8 done',
+      one: '1 set of 8 done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnProgressNone => 'Not tried yet';
+
+  @override
+  String get topicLetters => 'Letters';
+
+  @override
+  String get topicShapes => 'Shapes';
+
+  @override
+  String get topicCounting => 'Counting 1–10';
+
+  @override
+  String get topicSounds => 'First sounds';
+
+  @override
+  String get topicSightWords => 'Sight words';
+
+  @override
+  String get topicWords => 'Simple words';
+
+  @override
+  String get topicPatterns => 'Patterns';
+
+  @override
+  String get topicSorting => 'Sorting';
+
+  @override
+  String get askSameLetter => 'Find the same letter.';
+
+  @override
+  String get askSmallLetter => 'Find the small letter.';
+
+  @override
+  String get askWriteSmallLetter => 'Write the small letter.';
+
+  @override
+  String get askLetterName => 'Find the letter.';
+
+  @override
+  String get askListenLetter => 'Listen. Which letter is it?';
+
+  @override
+  String get askSameShape => 'Find the same shape.';
+
+  @override
+  String get askShapeYouSee => 'Which shape do you see?';
+
+  @override
+  String get askShapeName => 'What is this shape called?';
+
+  @override
+  String get askSameNumber => 'Find the same number of dots.';
+
+  @override
+  String get askCountPick => 'Count. Pick the number.';
+
+  @override
+  String get askCountWrite => 'Count. Tap the number.';
+
+  @override
+  String get askStartsSame => 'Find the one that starts the same.';
+
+  @override
+  String get askFirstSound => 'Which letter does it start with?';
+
+  @override
+  String get askWriteFirstLetter => 'Write the first letter.';
+
+  @override
+  String get askSameWord => 'Find the same word.';
+
+  @override
+  String get askMissingWord => 'Pick the missing word.';
+
+  @override
+  String get askWriteMissingWord => 'Write the missing word.';
+
+  @override
+  String get askFindPicture => 'Read. Find the picture.';
+
+  @override
+  String get askPickWord => 'Pick the word.';
+
+  @override
+  String get askWriteWord => 'Write the word.';
+
+  @override
+  String get askWhatNext => 'What comes next?';
+
+  @override
+  String get askGoesWith => 'Find the one that goes with it.';
+
+  @override
+  String get askBelongs => 'Find the one that belongs.';
+
+  @override
+  String get askGroupName => 'What is the group called?';
 }

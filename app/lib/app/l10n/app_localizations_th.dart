@@ -10,7 +10,7 @@ class AppLocalizationsTh extends AppLocalizations {
   AppLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
-  String get appTitle => 'Rise & Shine';
+  String get appTitle => 'LEM Rise & Shine Morning';
 
   @override
   String get dayPrompt => 'วันนี้คือ';
@@ -1121,4 +1121,158 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get aboutNeedsDetails => 'ใส่ข้อมูลใน \"เกี่ยวกับเด็กคนนี้\" ก่อน';
+
+  @override
+  String get learnTitle => 'เวลาเรียนรู้';
+
+  @override
+  String get learnPick => 'วันนี้เราจะเรียนอะไรดี';
+
+  @override
+  String learnSetDone(int n) {
+    return 'เก่งมาก! ทำได้ $n ใบแล้ว!';
+  }
+
+  @override
+  String learnFirstTry(int n, int total) {
+    return 'ถูกตั้งแต่ครั้งแรก $n จาก $total ใบ';
+  }
+
+  @override
+  String learnCardOf(int n, int total) {
+    return 'ใบที่ $n จาก $total';
+  }
+
+  @override
+  String get learnAgain => 'อีกครั้ง';
+
+  @override
+  String get learnOtherTopics => 'เรื่องอื่น';
+
+  @override
+  String get learnSettings => 'เวลาเรียนรู้';
+
+  @override
+  String get learnLevels => 'ระดับของแต่ละเรื่อง';
+
+  @override
+  String get learnSettingsHint =>
+      'เรื่องที่เด็กเลือกได้ และระดับของแต่ละเรื่อง';
+
+  @override
+  String get learnProgressTitle => 'เวลาเรียนรู้';
+
+  @override
+  String learnProgressLine(int level, int cards, int percent) {
+    return 'ระดับ $level · $cards ใบ · ถูกตั้งแต่ครั้งแรก $percent%';
+  }
+
+  @override
+  String learnProgressSets(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'ทำครบชุดละ 8 ใบ $n ชุด',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnProgressNone => 'ยังไม่ได้ลอง';
+
+  @override
+  String get topicLetters => 'ตัวอักษร';
+
+  @override
+  String get topicShapes => 'รูปทรง';
+
+  @override
+  String get topicCounting => 'นับเลข 1–10';
+
+  @override
+  String get topicSounds => 'เสียงขึ้นต้น';
+
+  @override
+  String get topicSightWords => 'คำพื้นฐาน';
+
+  @override
+  String get topicWords => 'คำง่าย ๆ';
+
+  @override
+  String get topicPatterns => 'แบบรูป';
+
+  @override
+  String get topicSorting => 'จัดกลุ่ม';
+
+  @override
+  String get askSameLetter => 'หาตัวอักษรที่เหมือนกัน';
+
+  @override
+  String get askSmallLetter => 'หาตัวพิมพ์เล็ก';
+
+  @override
+  String get askWriteSmallLetter => 'เขียนตัวพิมพ์เล็ก';
+
+  @override
+  String get askLetterName => 'หาตัวอักษรนี้';
+
+  @override
+  String get askListenLetter => 'ฟังแล้วหาตัวอักษร';
+
+  @override
+  String get askSameShape => 'หารูปทรงที่เหมือนกัน';
+
+  @override
+  String get askShapeYouSee => 'เห็นรูปทรงอะไร';
+
+  @override
+  String get askShapeName => 'รูปทรงนี้ชื่ออะไร';
+
+  @override
+  String get askSameNumber => 'หาจุดที่มีจำนวนเท่ากัน';
+
+  @override
+  String get askCountPick => 'นับแล้วเลือกตัวเลข';
+
+  @override
+  String get askCountWrite => 'นับแล้วกดตัวเลข';
+
+  @override
+  String get askStartsSame => 'หาภาพที่ขึ้นต้นด้วยเสียงเดียวกัน';
+
+  @override
+  String get askFirstSound => 'ขึ้นต้นด้วยตัวอักษรอะไร';
+
+  @override
+  String get askWriteFirstLetter => 'เขียนพยัญชนะตัวแรก';
+
+  @override
+  String get askSameWord => 'หาคำที่เหมือนกัน';
+
+  @override
+  String get askMissingWord => 'เลือกคำที่หายไป';
+
+  @override
+  String get askWriteMissingWord => 'เขียนคำที่หายไป';
+
+  @override
+  String get askFindPicture => 'อ่านแล้วหาภาพ';
+
+  @override
+  String get askPickWord => 'เลือกคำที่ถูก';
+
+  @override
+  String get askWriteWord => 'เขียนคำ';
+
+  @override
+  String get askWhatNext => 'ต่อไปคืออะไร';
+
+  @override
+  String get askGoesWith => 'หาสิ่งที่เข้าพวกกัน';
+
+  @override
+  String get askBelongs => 'หาสิ่งที่อยู่ในกลุ่มนี้';
+
+  @override
+  String get askGroupName => 'กลุ่มนี้ชื่ออะไร';
 }

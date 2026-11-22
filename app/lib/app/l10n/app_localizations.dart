@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Rise & Shine'**
+  /// **'LEM Rise & Shine Morning'**
   String get appTitle;
 
   /// No description provided for @dayPrompt.
@@ -2161,6 +2161,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add it in \"About this child\" first'**
   String get aboutNeedsDetails;
+
+  /// No description provided for @learnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning time'**
+  String get learnTitle;
+
+  /// No description provided for @learnPick.
+  ///
+  /// In en, this message translates to:
+  /// **'What shall we learn?'**
+  String get learnPick;
+
+  /// No description provided for @learnSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! You did {n} cards!'**
+  String learnSetDone(int n);
+
+  /// No description provided for @learnFirstTry.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} right the first time'**
+  String learnFirstTry(int n, int total);
+
+  /// No description provided for @learnCardOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Card {n} of {total}'**
+  String learnCardOf(int n, int total);
+
+  /// No description provided for @learnAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Again'**
+  String get learnAgain;
+
+  /// No description provided for @learnOtherTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Other topics'**
+  String get learnOtherTopics;
+
+  /// No description provided for @learnSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning time'**
+  String get learnSettings;
+
+  /// No description provided for @learnLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Level for each topic'**
+  String get learnLevels;
+
+  /// No description provided for @learnSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics the child can choose, and the level of each'**
+  String get learnSettingsHint;
+
+  /// No description provided for @learnProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning time'**
+  String get learnProgressTitle;
+
+  /// No description provided for @learnProgressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} · {cards} cards · {percent}% right the first time'**
+  String learnProgressLine(int level, int cards, int percent);
+
+  /// No description provided for @learnProgressSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 set of 8 done} other{{n} sets of 8 done}}'**
+  String learnProgressSets(int n);
+
+  /// No description provided for @learnProgressNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tried yet'**
+  String get learnProgressNone;
+
+  /// No description provided for @topicLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters'**
+  String get topicLetters;
+
+  /// No description provided for @topicShapes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes'**
+  String get topicShapes;
+
+  /// No description provided for @topicCounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting 1–10'**
+  String get topicCounting;
+
+  /// No description provided for @topicSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'First sounds'**
+  String get topicSounds;
+
+  /// No description provided for @topicSightWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Sight words'**
+  String get topicSightWords;
+
+  /// No description provided for @topicWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple words'**
+  String get topicWords;
+
+  /// No description provided for @topicPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get topicPatterns;
+
+  /// No description provided for @topicSorting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorting'**
+  String get topicSorting;
+
+  /// No description provided for @askSameLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the same letter.'**
+  String get askSameLetter;
+
+  /// No description provided for @askSmallLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the small letter.'**
+  String get askSmallLetter;
+
+  /// No description provided for @askWriteSmallLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the small letter.'**
+  String get askWriteSmallLetter;
+
+  /// No description provided for @askLetterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the letter.'**
+  String get askLetterName;
+
+  /// No description provided for @askListenLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen. Which letter is it?'**
+  String get askListenLetter;
+
+  /// No description provided for @askSameShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the same shape.'**
+  String get askSameShape;
+
+  /// No description provided for @askShapeYouSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Which shape do you see?'**
+  String get askShapeYouSee;
+
+  /// No description provided for @askShapeName.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this shape called?'**
+  String get askShapeName;
+
+  /// No description provided for @askSameNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the same number of dots.'**
+  String get askSameNumber;
+
+  /// No description provided for @askCountPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Count. Pick the number.'**
+  String get askCountPick;
+
+  /// No description provided for @askCountWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Count. Tap the number.'**
+  String get askCountWrite;
+
+  /// No description provided for @askStartsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the one that starts the same.'**
+  String get askStartsSame;
+
+  /// No description provided for @askFirstSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Which letter does it start with?'**
+  String get askFirstSound;
+
+  /// No description provided for @askWriteFirstLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the first letter.'**
+  String get askWriteFirstLetter;
+
+  /// No description provided for @askSameWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the same word.'**
+  String get askSameWord;
+
+  /// No description provided for @askMissingWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the missing word.'**
+  String get askMissingWord;
+
+  /// No description provided for @askWriteMissingWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the missing word.'**
+  String get askWriteMissingWord;
+
+  /// No description provided for @askFindPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Read. Find the picture.'**
+  String get askFindPicture;
+
+  /// No description provided for @askPickWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the word.'**
+  String get askPickWord;
+
+  /// No description provided for @askWriteWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the word.'**
+  String get askWriteWord;
+
+  /// No description provided for @askWhatNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get askWhatNext;
+
+  /// No description provided for @askGoesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the one that goes with it.'**
+  String get askGoesWith;
+
+  /// No description provided for @askBelongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the one that belongs.'**
+  String get askBelongs;
+
+  /// No description provided for @askGroupName.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the group called?'**
+  String get askGroupName;
 }
 
 class _AppLocalizationsDelegate

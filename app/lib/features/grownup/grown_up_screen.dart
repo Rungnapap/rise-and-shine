@@ -11,6 +11,8 @@ import '../calendar/domain/calendar_steps.dart';
 import '../children/about_child_screen.dart';
 import '../children/children.dart';
 import '../friends/friends.dart';
+import '../learning/domain/learn_cards.dart';
+import '../learning/presentation/learning_screen.dart';
 import '../myday/presentation/schedule_editor.dart';
 import '../today/domain/today.dart';
 import '../today/presentation/today_words.dart';
@@ -251,6 +253,44 @@ class GrownUpScreen extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => push(full ? const ScheduleEditor() : const UnlockScreen()),
               ),
+
+              heading(t.learnSettings),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                child: Text(t.learnSettingsHint, style: const TextStyle(color: RiseColors.muted)),
+              ),
+              for (final tp in Topic.values)
+                SwitchListTile(
+                  key: ValueKey('learn-on-${tp.name}'),
+                  value: s.learnTopics.contains(tp),
+                  onChanged: (v) => c.setLearnTopic(tp, v),
+                  title: Text(topicName(t, tp)),
+                  subtitle: !full && tp != freeTopic ? locked : null,
+                ),
+              if (full)
+                ExpansionTile(
+                  key: const ValueKey('learn-levels'),
+                  title: Text(t.learnLevels),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final tp in Topic.values) ...[
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(topicName(t, tp), style: const TextStyle(fontWeight: FontWeight.w600)),
+                      ),
+                      DropdownButton<Level>(
+                        key: ValueKey('learn-level-${tp.name}'),
+                        isExpanded: true,
+                        value: s.learnLevel(tp),
+                        onChanged: (v) {
+                          if (v != null) c.setLearnLevel(tp, v);
+                        },
+                        items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                      ),
+                    ],
+                  ],
+                ),
 
               heading(t.voiceTitle),
               SwitchListTile(value: s.voiceOn, onChanged: c.setVoiceOn, title: Text(t.voiceOn)),

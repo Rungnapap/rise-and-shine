@@ -6,6 +6,9 @@ import '../../app/settings.dart';
 import '../../app/tokens.dart';
 import '../calendar/domain/calendar_steps.dart';
 import '../calendar/presentation/words.dart';
+import '../learning/data/learn_progress.dart';
+import '../learning/domain/learn_cards.dart';
+import '../learning/presentation/learning_screen.dart';
 import '../myday/data/my_day_state.dart';
 
 import 'package:intl/intl.dart';
@@ -23,6 +26,7 @@ class ProgressScreen extends ConsumerWidget {
     final records = ref.watch(progressProvider);
     final schedule = ref.watch(settingsProvider).schedule;
     final done = ref.watch(myDayProvider);
+    final learn = ref.watch(learnProgressProvider);
     String levelText(MorningRecord r) {
       final set = r.levels.values.toSet();
       if (set.length != 1) return t.progressMixed;
@@ -41,6 +45,40 @@ class ProgressScreen extends ConsumerWidget {
                   minTileHeight: 64,
                   leading: const Icon(Icons.checklist_rounded, color: RiseColors.green),
                   title: Text(t.progressMyDayToday(done.length, schedule.length)),
+                ),
+              ),
+            if (learn.isNotEmpty)
+              Card(
+                key: const ValueKey('learn-progress'),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.learnProgressTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                      for (final tp in Topic.values)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Wrap(
+                            spacing: 12,
+                            runSpacing: 2,
+                            children: [
+                              SizedBox(
+                                width: 140,
+                                child: Text(topicName(t, tp), style: const TextStyle(fontWeight: FontWeight.w600)),
+                              ),
+                              Text(
+                                learn[tp] == null
+                                    ? t.learnProgressNone
+                                    : '${t.learnProgressLine((learn[tp]!.level?.index ?? 0) + 1, learn[tp]!.cards, learn[tp]!.percent)}'
+                                          '${learn[tp]!.sets > 0 ? ' · ${t.learnProgressSets(learn[tp]!.sets)}' : ''}',
+                                style: TextStyle(color: learn[tp] == null ? RiseColors.muted : RiseColors.ink),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             if (records.isEmpty)

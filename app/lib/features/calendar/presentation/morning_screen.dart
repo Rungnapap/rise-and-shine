@@ -21,6 +21,7 @@ import '../../children/children.dart';
 import '../../friends/friends.dart';
 import '../../grownup/grown_up_screen.dart';
 import '../../grownup/lock.dart';
+import '../../learning/presentation/learning_screen.dart';
 import '../../myday/domain/activities.dart';
 import '../../myday/presentation/activity_words.dart';
 import '../../myday/presentation/my_day_screen.dart';
@@ -596,6 +597,9 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
 
   void _openMyDay() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
 
+  void _openLearning() =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LearningScreen()));
+
   @override
   Widget build(BuildContext context) {
     final t = _t;
@@ -605,6 +609,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     final stages = _stages();
     final stage = stages[_stage.clamp(0, stages.length - 1)];
     final hasMyDay = stages.any((s) => s.kind == StageKind.myDay);
+    final hasLearning = settings.learnTopics.isNotEmpty;
     final today = ref.read(clockProvider)();
 
     final me = ref.watch(currentAboutProvider);
@@ -922,6 +927,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onSay: _say,
                   onRestart: _restart,
                   onMyDay: hasMyDay ? _openMyDay : null,
+                  onLearn: hasLearning ? _openLearning : null,
                   onChart: _weather != null ? _openChart : null,
                   onNextChild: widget.onNextChild,
                   bunny: stages.any((st) => friendFor(st.kind) == Friend.bunny),
@@ -936,6 +942,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                     // Phones: no room for the name next to the dots.
                     leading: wide ? null : (tall ? const SizedBox.shrink() : (friend == null ? sunny : buddy(52))),
                     onMyDay: hasMyDay ? _openMyDay : null,
+                    onLearn: hasLearning ? _openLearning : null,
                     onOpenSettings: _openGrownUps,
                   ),
                   Expanded(
@@ -1000,6 +1007,7 @@ class _TopBar extends StatelessWidget {
     required this.icons,
     required this.leading,
     required this.onMyDay,
+    this.onLearn,
     required this.onOpenSettings,
   });
 
@@ -1010,6 +1018,9 @@ class _TopBar extends StatelessWidget {
   /// A small Sunny on narrow screens; the logo on wide ones.
   final Widget? leading;
   final VoidCallback? onMyDay;
+
+  /// Opens Learning time; null when every topic is off.
+  final VoidCallback? onLearn;
   final VoidCallback onOpenSettings;
 
   @override
@@ -1096,6 +1107,19 @@ class _TopBar extends StatelessWidget {
                 iconSize: 30,
                 onPressed: onMyDay,
                 icon: const Icon(Icons.view_agenda_rounded),
+              ),
+            ),
+          ],
+          if (onLearn != null) ...[
+            const SizedBox(width: 10),
+            SizedBox.square(
+              dimension: RiseSizes.childTouch,
+              child: IconButton.filledTonal(
+                key: const ValueKey('open-learning'),
+                tooltip: t.learnTitle,
+                iconSize: 30,
+                onPressed: onLearn,
+                icon: const Icon(Icons.extension_rounded),
               ),
             ),
           ],
@@ -1521,6 +1545,7 @@ class _FinishView extends StatelessWidget {
     required this.onSay,
     required this.onRestart,
     required this.onMyDay,
+    this.onLearn,
     this.onChart,
     this.onNextChild,
     this.bunny = false,
@@ -1547,6 +1572,9 @@ class _FinishView extends StatelessWidget {
 
   /// Opens My day; null when My day is off.
   final VoidCallback? onMyDay;
+
+  /// Opens Learning time; null when it is off.
+  final VoidCallback? onLearn;
 
   /// Opens the month's weather chart; null when there was no weather today.
   final VoidCallback? onChart;
@@ -1659,27 +1687,51 @@ class _FinishView extends StatelessWidget {
           SizedBox(height: short ? 8 : 24),
           Wrap(
             alignment: WrapAlignment.center,
-            spacing: 16,
+            spacing: short ? 10 : 16,
             runSpacing: 12,
             children: [
               if (onMyDay != null)
                 FilledButton.icon(
                   key: const ValueKey('finish-myday'),
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size(200, RiseSizes.childTouch),
+                    minimumSize: Size(short ? 0 : 200, RiseSizes.childTouch),
                     backgroundColor: RiseColors.blue,
-                    textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 22, fontWeight: FontWeight.w700),
+                    textStyle: TextStyle(fontFamily: 'Playpen Sans', fontSize: short ? 19 : 22, fontWeight: FontWeight.w700),
                   ),
                   onPressed: onMyDay,
                   icon: const Icon(Icons.view_agenda_rounded),
                   label: Text(t.myDayTitle),
                 ),
+              if (onLearn != null && short)
+                SizedBox.square(
+                  dimension: RiseSizes.childTouch,
+                  child: IconButton.filled(
+                    key: const ValueKey('finish-learning'),
+                    tooltip: t.learnTitle,
+                    style: IconButton.styleFrom(backgroundColor: RiseColors.orange),
+                    iconSize: 30,
+                    onPressed: onLearn,
+                    icon: const Icon(Icons.extension_rounded),
+                  ),
+                )
+              else if (onLearn != null)
+                FilledButton.icon(
+                  key: const ValueKey('finish-learning'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: Size(short ? 0 : 200, RiseSizes.childTouch),
+                    backgroundColor: RiseColors.orange,
+                    textStyle: TextStyle(fontFamily: 'Playpen Sans', fontSize: short ? 19 : 22, fontWeight: FontWeight.w700),
+                  ),
+                  onPressed: onLearn,
+                  icon: const Icon(Icons.extension_rounded),
+                  label: Text(t.learnTitle),
+                ),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size(200, RiseSizes.childTouch),
+                  minimumSize: Size(short ? 0 : 200, RiseSizes.childTouch),
                   backgroundColor: RiseColors.sun,
                   foregroundColor: RiseColors.ink,
-                  textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 22, fontWeight: FontWeight.w700),
+                  textStyle: TextStyle(fontFamily: 'Playpen Sans', fontSize: short ? 19 : 22, fontWeight: FontWeight.w700),
                 ),
                 onPressed: onRestart,
                 icon: const Icon(Icons.replay_rounded),

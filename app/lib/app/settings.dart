@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/storage.dart';
 import '../features/children/children.dart';
 import '../features/calendar/domain/calendar_steps.dart';
+import '../features/learning/domain/learn_cards.dart';
 import '../features/myday/domain/activities.dart';
 import '../features/today/domain/today.dart';
 import 'voices.dart';
@@ -101,6 +102,8 @@ class AppSettings {
     this.needs = defaultNeeds,
     this.aboutLevel = Level.match,
     this.aboutAll = false,
+    this.learnTopics = const {...Topic.values},
+    this.learnLevels = const {},
   });
 
   /// null = the tablet's own language.
@@ -142,6 +145,12 @@ class AppSettings {
   /// true = every "about me" part every day; false = one a day, taking turns.
   final bool aboutAll;
 
+  /// Learning time (Milestone 10): the topics that are on, and the level of each.
+  final Set<Topic> learnTopics;
+  final Map<Topic, Level> learnLevels;
+
+  Level learnLevel(Topic topic) => learnLevels[topic] ?? Level.match;
+
   Level levelFor(CalendarPart part) => levels[part] ?? Level.match;
 
   /// The level shown as "all parts", or null when the parts differ.
@@ -164,6 +173,8 @@ class AppSettings {
     List<Need>? needs,
     Level? aboutLevel,
     bool? aboutAll,
+    Set<Topic>? learnTopics,
+    Map<Topic, Level>? learnLevels,
   }) => AppSettings(
     locale: locale == null ? this.locale : locale(),
     buddhistYear: buddhistYear ?? this.buddhistYear,
@@ -178,6 +189,8 @@ class AppSettings {
     needs: needs ?? this.needs,
     aboutLevel: aboutLevel ?? this.aboutLevel,
     aboutAll: aboutAll ?? this.aboutAll,
+    learnTopics: learnTopics ?? this.learnTopics,
+    learnLevels: learnLevels ?? this.learnLevels,
   );
 
   Map<String, Object?> toJson() => {
@@ -196,6 +209,8 @@ class AppSettings {
     'needs': [for (final n in needs) n.name],
     'aboutLevel': aboutLevel.name,
     'aboutAll': aboutAll,
+    'learnTopics': [for (final t in learnTopics) t.name],
+    'learnLevels': {for (final e in learnLevels.entries) e.key.name: e.value.name},
   };
 
   /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
@@ -219,6 +234,12 @@ class AppSettings {
         if (!known.contains(p)) p,
     };
     final schedule = [for (final n in (j['schedule'] as List? ?? const [])) ?byName(Activity.values, n)];
+    final learnLevels = <Topic, Level>{};
+    for (final e in (j['learnLevels'] as Map? ?? const {}).entries) {
+      final topic = byName(Topic.values, e.key);
+      final level = byName(Level.values, e.value);
+      if (topic != null && level != null) learnLevels[topic] = level;
+    }
     final lang = j['locale'] as String?;
     return AppSettings(
       locale: lang == null ? null : Locale(lang),
@@ -237,6 +258,10 @@ class AppSettings {
       needs: j.containsKey('needs') ? [for (final n in j['needs'] as List) ?byName(Need.values, n)] : defaultNeeds,
       aboutLevel: byName(Level.values, j['aboutLevel']) ?? Level.match,
       aboutAll: j['aboutAll'] as bool? ?? false,
+      learnTopics: j.containsKey('learnTopics')
+          ? {for (final n in j['learnTopics'] as List) ?byName(Topic.values, n)}
+          : {...Topic.values},
+      learnLevels: learnLevels,
     );
   }
 }
@@ -271,6 +296,13 @@ class SettingsController extends Notifier<AppSettings> {
   void setVoiceOn(bool value) => _set(state.copyWith(voiceOn: value));
   void setAboutLevel(Level value) => _set(state.copyWith(aboutLevel: value));
   void setAboutAll(bool value) => _set(state.copyWith(aboutAll: value));
+  void setLearnLevel(Topic topic, Level level) =>
+      _set(state.copyWith(learnLevels: {...state.learnLevels, topic: level}));
+
+  void setLearnTopic(Topic topic, bool on) => _set(
+    state.copyWith(learnTopics: on ? {...state.learnTopics, topic} : ({...state.learnTopics}..remove(topic))),
+  );
+
   void setSchedule(List<Activity> value) => _set(state.copyWith(schedule: List.unmodifiable(value)));
 
   /// Adds or removes one thing from "What do I need today?".

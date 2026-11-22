@@ -37,7 +37,10 @@ const childColors = [
 /// before several children existed simply becomes child 1.
 const firstChild = 'c1';
 
-/// Where a child's [base] data ('settings', 'progress', 'myday', 'about') is saved.
+/// Everything saved for one child (Learning time progress since Milestone 10).
+const childBases = ['settings', 'progress', 'myday', 'about', 'learning'];
+
+/// Where a child's [base] data (one of [childBases]) is saved.
 String childKey(String id, String base) => id == firstChild ? base : '$base@$id';
 
 const maxChildren = 10;
@@ -106,7 +109,7 @@ class ChildrenController extends Notifier<List<ChildInfo>> {
   void remove(String id) {
     if (state.length <= 1) return;
     final prefs = ref.read(prefsProvider);
-    for (final base in ['settings', 'progress', 'myday', 'about']) {
+    for (final base in childBases) {
       prefs.remove(childKey(id, base));
     }
     _save([
@@ -121,7 +124,7 @@ class ChildrenController extends Notifier<List<ChildInfo>> {
   /// Child 1 was removed: the next child moves into child 1's storage names.
   void _moveToFirst(String id) {
     final prefs = ref.read(prefsProvider);
-    for (final base in ['settings', 'progress', 'myday', 'about']) {
+    for (final base in childBases) {
       final v = prefs.getString(childKey(id, base));
       if (v != null) {
         prefs.setString(base, v);
