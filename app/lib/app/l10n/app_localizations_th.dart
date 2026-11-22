@@ -1364,4 +1364,28 @@ class AppLocalizationsTh extends AppLocalizations {
   String storiesProgressLine(int done, int total, int kind) {
     return 'อ่านแล้ว $done จาก $total เรื่อง · เลือกทางที่ใจดีหรือปลอดภัยได้ตั้งแต่ครั้งแรก $kind เรื่อง';
   }
+
+  @override
+  String get grownUpsShort => 'ผู้ใหญ่';
+
+  @override
+  String get holdHint => 'กดค้างไว้ 3 วินาที';
+
+  @override
+  String get menuPrompt => 'เราจะทำอะไรกันดี';
+
+  @override
+  String get menuMorning => 'ยามเช้าของฉัน';
+
+  @override
+  String get menuHome => 'กลับไปหน้าประตู';
+
+  @override
+  String get askGrownUp => 'ไปขอให้ผู้ใหญ่ช่วยนะ';
+
+  @override
+  String get fullButton => 'เวอร์ชันเต็ม';
+
+  @override
+  String get lockedDoor => 'ล็อกอยู่ ไปขอให้ผู้ใหญ่ช่วยนะ';
 }

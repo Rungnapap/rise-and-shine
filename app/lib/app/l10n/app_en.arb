@@ -487,5 +487,15 @@
   "storiesSettings": "Stories",
   "storiesSafetyNote": "Best done together with a grown-up the first time",
   "storiesProgressLine": "{done} of {total} stories · first choice kind or safe in {kind}",
-  "@storiesProgressLine": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}, "kind": {"type": "int"}}}
+  "@storiesProgressLine": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}, "kind": {"type": "int"}}},
+
+  "grownUpsShort": "Grown-ups",
+  "holdHint": "Hold for 3 seconds",
+
+  "menuPrompt": "What shall we do?",
+  "menuMorning": "My morning",
+  "menuHome": "Back to the doors",
+  "askGrownUp": "Ask a grown-up",
+  "fullButton": "Full version",
+  "lockedDoor": "Locked. Ask a grown-up"
 }

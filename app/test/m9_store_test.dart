@@ -145,7 +145,9 @@ void main() {
       final app = await startApp(tester, full: false, store: PlayStore(billing));
       await tester.pumpAndSettle();
       expect(app.prefs.getBool('full'), isTrue);
-      expect(find.byKey(const ValueKey('open-myday')), findsOneWidget, reason: 'my day is unlocked');
+      await backToMenu(tester);
+      expect(lockOn('myDay'), findsNothing, reason: 'my day is unlocked');
+      expect(find.byKey(const ValueKey('door-myDay')), findsOneWidget);
     });
 
     testWidgets('a waiting payment shows a calm note in the grown-up area', (tester) async {

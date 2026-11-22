@@ -87,7 +87,7 @@ void main() {
   group('Stories', () {
     testWidgets('Stop, think, choose; a gentle "try another"; a cheer, why and a talk question', (tester) async {
       final app = await startStories(tester);
-      await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+      await openDoor(tester, 'stories');
       expect(find.text('Stories'), findsOneWidget);
       expect(find.byKey(const ValueKey('theme-safety')), findsNothing, reason: 'off until a grown-up switches it on');
       await tapVisible(tester, find.byKey(const ValueKey('theme-sharing')));
@@ -124,7 +124,7 @@ void main() {
 
     testWidgets('an "also OK" choice says it can work too', (tester) async {
       await startStories(tester);
-      await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+      await openDoor(tester, 'stories');
       await tapVisible(tester, find.byKey(const ValueKey('theme-sharing')));
       await tapVisible(tester, find.byKey(const ValueKey('story-start')));
       await tapVisible(tester, find.byKey(ValueKey('choice-${stories.first.ok.first}')));
@@ -133,9 +133,12 @@ void main() {
 
     testWidgets('free version: two Sharing stories; the other themes are locked', (tester) async {
       await startStories(tester, full: false);
-      await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+      await openDoor(tester, 'stories');
       await tapVisible(tester, find.byKey(const ValueKey('theme-kindness')));
       expect(find.byKey(const ValueKey('stop-think')), findsNothing);
+      // Locked: the grown-up check comes up; a child closes it with a wrong sum.
+      expect(find.text('What is 3 + 4?'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('sum-8')));
       await tapVisible(tester, find.byKey(const ValueKey('theme-sharing')));
       await tapVisible(tester, find.byKey(const ValueKey('story-start')));
       for (final n in freeStories) {
@@ -152,7 +155,7 @@ void main() {
       expect(find.text('Best done together with a grown-up the first time'), findsOneWidget);
       await tapVisible(tester, find.byKey(const ValueKey('story-on-safety')));
       await closeGrownUps(tester);
-      await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+      await openDoor(tester, 'stories');
       await tapVisible(tester, find.byKey(const ValueKey('theme-safety')));
       await tapVisible(tester, find.byKey(const ValueKey('story-start')));
       expect(find.text('Pills on the Floor'), findsOneWidget);
@@ -162,7 +165,7 @@ void main() {
 
     testWidgets('Thai stories with Thai names', (tester) async {
       final app = await startStories(tester, lang: 'th');
-      await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+      await openDoor(tester, 'stories');
       await tapVisible(tester, find.byKey(const ValueKey('theme-sharing')));
       await tapVisible(tester, find.byKey(const ValueKey('story-start')));
       expect(find.text('สีเทียนแท่งสุดท้าย'), findsOneWidget);
@@ -172,7 +175,7 @@ void main() {
 
     testWidgets('progress shows the stories for grown-ups', (tester) async {
       await startStories(tester);
-      await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+      await openDoor(tester, 'stories');
       await tapVisible(tester, find.byKey(const ValueKey('theme-sharing')));
       await tapVisible(tester, find.byKey(const ValueKey('story-start')));
       await tapVisible(tester, find.byKey(ValueKey('choice-${bestOf(stories.first)}')));
@@ -189,7 +192,7 @@ void main() {
         testWidgets('each theme fits a small phone at 200% text ($lang, $size)', (tester) async {
           await startStories(tester, lang: lang, size: size, text: 2, themes: StoryTheme.values.toSet());
           expect(tester.takeException(), isNull);
-          await tapVisible(tester, find.byKey(const ValueKey('open-stories')));
+          await openDoor(tester, 'stories');
           for (final th in StoryTheme.values) {
             await tapVisible(tester, find.byKey(ValueKey('theme-${th.name}')));
             await tapVisible(tester, find.byKey(const ValueKey('story-start')));

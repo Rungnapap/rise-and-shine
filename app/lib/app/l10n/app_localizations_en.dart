@@ -1379,4 +1379,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String storiesProgressLine(int done, int total, int kind) {
     return '$done of $total stories · first choice kind or safe in $kind';
   }
+
+  @override
+  String get grownUpsShort => 'Grown-ups';
+
+  @override
+  String get holdHint => 'Hold for 3 seconds';
+
+  @override
+  String get menuPrompt => 'What shall we do?';
+
+  @override
+  String get menuMorning => 'My morning';
+
+  @override
+  String get menuHome => 'Back to the doors';
+
+  @override
+  String get askGrownUp => 'Ask a grown-up';
+
+  @override
+  String get fullButton => 'Full version';
+
+  @override
+  String get lockedDoor => 'Locked. Ask a grown-up';
 }

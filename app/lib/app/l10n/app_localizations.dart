@@ -2611,6 +2611,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} of {total} stories · first choice kind or safe in {kind}'**
   String storiesProgressLine(int done, int total, int kind);
+
+  /// No description provided for @grownUpsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown-ups'**
+  String get grownUpsShort;
+
+  /// No description provided for @holdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold for 3 seconds'**
+  String get holdHint;
+
+  /// No description provided for @menuPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What shall we do?'**
+  String get menuPrompt;
+
+  /// No description provided for @menuMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'My morning'**
+  String get menuMorning;
+
+  /// No description provided for @menuHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the doors'**
+  String get menuHome;
+
+  /// No description provided for @askGrownUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a grown-up'**
+  String get askGrownUp;
+
+  /// No description provided for @fullButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Full version'**
+  String get fullButton;
+
+  /// No description provided for @lockedDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked. Ask a grown-up'**
+  String get lockedDoor;
 }
 
 class _AppLocalizationsDelegate

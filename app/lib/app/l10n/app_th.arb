@@ -446,5 +446,15 @@
   "storyFinish": "จบแล้ว",
   "storiesSettings": "นิทานภาพ",
   "storiesSafetyNote": "ครั้งแรกควรอ่านพร้อมผู้ใหญ่",
-  "storiesProgressLine": "อ่านแล้ว {done} จาก {total} เรื่อง · เลือกทางที่ใจดีหรือปลอดภัยได้ตั้งแต่ครั้งแรก {kind} เรื่อง"
+  "storiesProgressLine": "อ่านแล้ว {done} จาก {total} เรื่อง · เลือกทางที่ใจดีหรือปลอดภัยได้ตั้งแต่ครั้งแรก {kind} เรื่อง",
+
+  "grownUpsShort": "ผู้ใหญ่",
+  "holdHint": "กดค้างไว้ 3 วินาที",
+
+  "menuPrompt": "เราจะทำอะไรกันดี",
+  "menuMorning": "ยามเช้าของฉัน",
+  "menuHome": "กลับไปหน้าประตู",
+  "askGrownUp": "ไปขอให้ผู้ใหญ่ช่วยนะ",
+  "fullButton": "เวอร์ชันเต็ม",
+  "lockedDoor": "ล็อกอยู่ ไปขอให้ผู้ใหญ่ช่วยนะ"
 }

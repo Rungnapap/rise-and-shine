@@ -326,6 +326,7 @@ void main() {
       expect(find.text('Whose turn is it?'), findsOneWidget);
       expect(find.text('Mia'), findsOneWidget);
       await tapVisible(tester, find.byKey(const ValueKey('child-c2')));
+      await tapVisible(tester, find.byKey(const ValueKey('door-morning')));
       // Leo's morning: only the weather.
       await tapAndNext(tester, pick('rainy'));
       expect(find.text('Well done!'), findsOneWidget);
@@ -334,6 +335,7 @@ void main() {
 
       await tapVisible(tester, find.byKey(const ValueKey('finish-next-child')));
       await tapVisible(tester, find.byKey(const ValueKey('child-c1')));
+      await tapVisible(tester, find.byKey(const ValueKey('door-morning')));
       // Mia's morning: weather and feelings.
       await tapAndNext(tester, pick('sunny'));
       expect(find.text('How do I feel?'), findsOneWidget);

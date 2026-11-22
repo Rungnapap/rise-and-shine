@@ -305,7 +305,7 @@ void main() {
       }
       final listen = find.ancestor(of: find.byTooltip('Listen'), matching: find.byType(SizedBox)).first;
       expect(tester.getSize(listen).height, greaterThanOrEqualTo(64));
-      expect(tester.getSize(find.byKey(const ValueKey('open-myday'))).height, greaterThanOrEqualTo(64));
+      expect(tester.getSize(find.byKey(const ValueKey('open-menu'))).height, greaterThanOrEqualTo(64));
       await calendarLevel1(tester);
       expect(tester.getSize(pick('sunny')).height, greaterThanOrEqualTo(64));
     });

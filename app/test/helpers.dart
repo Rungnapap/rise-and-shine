@@ -76,6 +76,7 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
   PurchaseStore? store,
   Set<MorningPart> parts = classicParts,
   RecordingSpeaker? voice,
+  bool menu = false,
 }) async {
   final speaker = voice ?? RecordingSpeaker();
   final sounds = SilentSoundPlayer();
@@ -116,11 +117,26 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
       child: const RiseApp(),
     ),
   );
-  if (animations) {
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-  } else {
-    await tester.pumpAndSettle();
+  Future<void> settle() async {
+    if (animations) {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+    } else {
+      await tester.pumpAndSettle();
+    }
+  }
+
+  await settle();
+  // Most tests are about the morning: open its door, unless the test is about
+  // the menu (or "Whose turn is it?" comes first).
+  final door = find.byKey(const ValueKey('door-morning'));
+  if (!menu && door.evaluate().isNotEmpty) {
+    await tester.ensureVisible(door);
+    await settle();
+    await tester.tap(door);
+    speaker.said.clear();
+    speaker.voices.clear();
+    await settle();
   }
   return (speaker: speaker, prefs: prefs, sounds: sounds);
 }
@@ -153,6 +169,19 @@ Future<void> tapVisible(WidgetTester tester, Finder f) async {
   await tester.tap(f);
   await tester.pumpAndSettle();
 }
+
+/// From the morning back to the main menu, then through [door]
+/// (myDay, learning, stories).
+Future<void> openDoor(WidgetTester tester, String door) async {
+  final home = find.byKey(const ValueKey('open-menu'));
+  if (home.evaluate().isNotEmpty) await tapVisible(tester, home);
+  await tapVisible(tester, find.byKey(ValueKey('door-$door')));
+}
+
+/// From the morning back to the main menu's doors.
+Future<void> backToMenu(WidgetTester tester) => tapVisible(tester, find.byKey(const ValueKey('open-menu')));
+
+Finder lockOn(String door) => find.byKey(ValueKey('lock-$door'));
 
 /// Hold the grown-up button for 3 seconds and answer 3 + 4.
 Future<void> openGrownUps(WidgetTester tester, {int answer = 7}) async {

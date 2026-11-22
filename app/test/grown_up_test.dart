@@ -196,7 +196,9 @@ void main() {
   group('free and full', () {
     testWidgets('the free version: calendar and weather at Level 1 only', (tester) async {
       await startApp(tester, full: false);
-      expect(find.byKey(const ValueKey('open-myday')), findsNothing);
+      await backToMenu(tester);
+      expect(lockOn('myDay'), findsOneWidget, reason: 'My day is in the full version');
+      await tapVisible(tester, find.byKey(const ValueKey('door-morning')));
       await calendarLevel1(tester);
       await tapAndNext(tester, pick('sunny'));
       expect(find.text('Well done!'), findsOneWidget, reason: 'no feelings or my day in the free version');
@@ -229,7 +231,9 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       await closeGrownUps(tester);
-      expect(find.byKey(const ValueKey('open-myday')), findsOneWidget, reason: 'my day is unlocked');
+      await backToMenu(tester);
+      expect(find.byKey(const ValueKey('door-myDay')), findsOneWidget);
+      expect(lockOn('myDay'), findsNothing, reason: 'my day is unlocked');
     });
   });
 }

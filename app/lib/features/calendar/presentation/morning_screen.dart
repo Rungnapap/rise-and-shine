@@ -93,10 +93,13 @@ class _Stage {
 /// which level, is set by the grown-ups. Sunny reacts along the way.
 /// Design: docs/designs/morning-screens.html
 class MorningScreen extends ConsumerStatefulWidget {
-  const MorningScreen({super.key, this.onNextChild});
+  const MorningScreen({super.key, this.onNextChild, this.onHome});
 
   /// Back to "Whose turn is it?"; null when there is only one child.
   final VoidCallback? onNextChild;
+
+  /// Back to the main menu's doors (true when the morning was finished).
+  final ValueChanged<bool>? onHome;
 
   /// How long a right answer stays on screen at least before the next step.
   /// The next step also waits until the voice has finished its sentence.
@@ -957,9 +960,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                     icons: [for (final st in stages) icon(st)],
                     // Phones: no room for the name next to the dots.
                     leading: wide ? null : (tall ? const SizedBox.shrink() : (friend == null ? sunny : buddy(52))),
-                    onMyDay: hasMyDay ? _openMyDay : null,
-                    onLearn: hasLearning ? _openLearning : null,
-                    onStories: hasStories ? _openStories : null,
+                    onHome: widget.onHome == null ? null : () => widget.onHome!(stage.kind == StageKind.finish),
                     onOpenSettings: _openGrownUps,
                   ),
                   Expanded(
@@ -1023,9 +1024,7 @@ class _TopBar extends StatelessWidget {
     required this.names,
     required this.icons,
     required this.leading,
-    required this.onMyDay,
-    this.onLearn,
-    this.onStories,
+    required this.onHome,
     required this.onOpenSettings,
   });
 
@@ -1035,13 +1034,9 @@ class _TopBar extends StatelessWidget {
 
   /// A small Sunny on narrow screens; the logo on wide ones.
   final Widget? leading;
-  final VoidCallback? onMyDay;
 
-  /// Opens Learning time; null when every topic is off.
-  final VoidCallback? onLearn;
-
-  /// Opens the picture stories; null when every theme is off.
-  final VoidCallback? onStories;
+  /// Back to the main menu (My day, Learning time and Stories are there).
+  final VoidCallback? onHome;
   final VoidCallback onOpenSettings;
 
   @override
@@ -1118,82 +1113,22 @@ class _TopBar extends StatelessWidget {
               ),
             ),
           ),
-          if (onMyDay != null) ...[
+          if (onHome != null) ...[
             const SizedBox(width: 10),
             SizedBox.square(
               dimension: RiseSizes.childTouch,
               child: IconButton.filledTonal(
-                key: const ValueKey('open-myday'),
-                tooltip: t.myDayTitle,
-                iconSize: 30,
-                onPressed: onMyDay,
-                icon: const Icon(Icons.view_agenda_rounded),
-              ),
-            ),
-          ],
-          if (onLearn != null) ...[
-            const SizedBox(width: 10),
-            SizedBox.square(
-              dimension: RiseSizes.childTouch,
-              child: IconButton.filledTonal(
-                key: const ValueKey('open-learning'),
-                tooltip: t.learnTitle,
-                iconSize: 30,
-                onPressed: onLearn,
-                icon: const Icon(Icons.extension_rounded),
-              ),
-            ),
-          ],
-          if (onStories != null) ...[
-            const SizedBox(width: 10),
-            SizedBox.square(
-              dimension: RiseSizes.childTouch,
-              child: IconButton.filledTonal(
-                key: const ValueKey('open-stories'),
-                tooltip: t.storiesTitle,
-                iconSize: 30,
-                onPressed: onStories,
-                icon: const Icon(Icons.menu_book_rounded),
+                key: const ValueKey('open-menu'),
+                tooltip: t.menuHome,
+                iconSize: 32,
+                onPressed: onHome,
+                icon: const Icon(Icons.home_rounded),
               ),
             ),
           ],
           const SizedBox(width: 10),
-          _GrownUpButton(onOpen: onOpenSettings),
+          GrownUpButton(onOpen: onOpenSettings),
         ],
-      ),
-    );
-  }
-}
-
-/// Opens the grown-up area only after holding for 3 seconds and answering a
-/// sum (ST-1).
-class _GrownUpButton extends StatelessWidget {
-  const _GrownUpButton({required this.onOpen});
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
-    return Semantics(
-      button: true,
-      label: t.grownUps,
-      child: RawGestureDetector(
-        key: const ValueKey('grown-up'),
-        gestures: {
-          LongPressGestureRecognizer: GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
-            () => LongPressGestureRecognizer(duration: const Duration(seconds: 3)),
-            (r) => r.onLongPress = onOpen,
-          ),
-        },
-        child: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: RiseColors.line, width: 2),
-          ),
-          child: const Icon(Icons.settings_outlined, color: RiseColors.muted),
-        ),
       ),
     );
   }

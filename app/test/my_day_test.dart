@@ -15,7 +15,7 @@ void main() {
 
   testWidgets('the child ticks off the day step by step', (tester) async {
     final app = await startApp(tester);
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     expect(find.byType(MyDayScreen), findsOneWidget);
     expect(find.text('First:'), findsOneWidget);
     expect(find.text('arrive at school'), findsWidgets);
@@ -34,7 +34,7 @@ void main() {
 
   testWidgets('finishing every step says so', (tester) async {
     final app = await startApp(tester);
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     for (var i = 0; i < 10; i++) {
       await tapVisible(tester, find.byKey(const ValueKey('myday-done')));
     }
@@ -44,15 +44,15 @@ void main() {
 
   testWidgets('ticks are kept during the day and start fresh the next day', (tester) async {
     final first = await startApp(tester);
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     await tapVisible(tester, find.byKey(const ValueKey('myday-done')));
 
     await startApp(tester, prefs: first.prefs, today: monday.add(const Duration(hours: 4)));
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     expect(_done(tester, 0), isTrue, reason: 'same day');
 
     await startApp(tester, prefs: first.prefs, today: monday.add(const Duration(days: 1)));
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     expect(_done(tester, 0), isFalse, reason: 'a new day');
   });
 
@@ -84,7 +84,7 @@ void main() {
 
   testWidgets('changing the schedule starts the ticks over', (tester) async {
     await startApp(tester);
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     await tapVisible(tester, find.byKey(const ValueKey('myday-done')));
     await tester.pageBack();
     await tester.pumpAndSettle();
@@ -96,13 +96,13 @@ void main() {
     await tester.pumpAndSettle();
     await closeGrownUps(tester);
 
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     expect(_done(tester, 0), isFalse);
   });
 
   testWidgets('my day fits a small phone at 200% text, in Thai', (tester) async {
     await startApp(tester, lang: 'th', size: const Size(360, 740), text: 2);
-    await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
+    await openDoor(tester, 'myDay');
     expect(tester.takeException(), isNull);
     await tapVisible(tester, find.byKey(const ValueKey('myday-done')));
     expect(tester.takeException(), isNull);

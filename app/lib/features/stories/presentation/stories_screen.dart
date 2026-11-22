@@ -11,6 +11,7 @@ import '../../../core/sounds.dart';
 import '../../../core/speaker.dart';
 import '../../calendar/presentation/sunny.dart';
 import '../../friends/friends.dart';
+import '../../home/main_menu.dart';
 import '../../unlock/store.dart';
 import '../data/story_progress.dart';
 import '../domain/stories.dart';
@@ -127,10 +128,7 @@ class _StoriesScreenState extends ConsumerState<StoriesScreen> {
                             total: full ? 6 : (theme == StoryTheme.sharing ? freeStories.length : 6),
                             onTap: () {
                               if (!full && theme != StoryTheme.sharing) {
-                                storySay(ref, context, t.lockedHint);
-                                ScaffoldMessenger.of(context)
-                                  ..hideCurrentSnackBar()
-                                  ..showSnackBar(SnackBar(content: Text(t.lockedHint)));
+                                askGrownUpToUnlock(context, ref, storyFriend);
                                 return;
                               }
                               storySay(ref, context, themeName(t, theme));

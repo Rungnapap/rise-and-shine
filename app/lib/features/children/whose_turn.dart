@@ -8,12 +8,18 @@ import '../../app/tokens.dart';
 import '../../app/voices.dart';
 import '../../core/speaker.dart';
 import '../calendar/presentation/morning_screen.dart';
+import '../grownup/grown_up_screen.dart';
+import '../grownup/lock.dart';
+import '../home/main_menu.dart';
+import '../learning/presentation/learning_screen.dart';
+import '../myday/presentation/my_day_screen.dart';
+import '../stories/presentation/stories_screen.dart';
 import '../friends/friends.dart';
 import '../unlock/store.dart';
 import 'children.dart';
 
 /// The start of the app. With several children (full version) it first asks
-/// "Whose turn is it?"; with one child it goes straight to the morning.
+/// "Whose turn is it?"; then the main menu with its four doors.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -24,24 +30,101 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _chosen = false;
 
+  /// The morning is kept while the child visits the menu, so it goes on where
+  /// it was; [_morningRun] starts a new one.
+  bool _inMorning = false;
+  bool _morningMade = false;
+  int _morningRun = 0;
+
+  void _newMorning() => setState(() {
+    _morningMade = false;
+    _inMorning = false;
+    _morningRun++;
+  });
+
+  void _open(Door door) {
+    switch (door) {
+      case Door.morning:
+        setState(() {
+          _morningMade = true;
+          _inMorning = true;
+        });
+      case Door.myDay:
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
+      case Door.learning:
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LearningScreen()));
+      case Door.stories:
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const StoriesScreen()));
+    }
+  }
+
+  Future<void> _grownUps() async {
+    if (!await askGrownUpSum(context, ref) || !mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const GrownUpScreen()));
+    // Settings may have changed: the next morning starts fresh.
+    if (mounted) _newMorning();
+  }
+
   @override
   Widget build(BuildContext context) {
     final children = ref.watch(childrenProvider);
     final full = ref.watch(fullProvider);
     final active = ref.watch(activeChildProvider);
+    final settings = ref.watch(settingsProvider);
     final several = full && children.length > 1;
-    if (!several || _chosen) {
-      return MorningScreen(
-        // A new morning for each child.
-        key: ValueKey('morning-$active'),
-        onNextChild: several ? () => setState(() => _chosen = false) : null,
+    if (several && !_chosen) {
+      return WhoseTurnScreen(
+        onChoose: (id) {
+          ref.read(activeChildProvider.notifier).choose(id);
+          setState(() => _chosen = true);
+          _newMorning();
+        },
       );
     }
-    return WhoseTurnScreen(
-      onChoose: (id) {
-        ref.read(activeChildProvider.notifier).choose(id);
-        setState(() => _chosen = true);
-      },
+    final VoidCallback? whoseTurn = several ? () => setState(() => _chosen = false) : null;
+    final doors = <Door, bool>{
+      Door.morning: false,
+      if (!full) Door.myDay: true
+      else if (settings.parts.contains(MorningPart.myDay) && settings.schedule.isNotEmpty) Door.myDay: false,
+      if (settings.learnTopics.isNotEmpty) Door.learning: false,
+      if (settings.storyThemes.isNotEmpty) Door.stories: false,
+    };
+    return Stack(
+      children: [
+        if (!_inMorning)
+          MainMenuScreen(
+            doors: doors,
+            onOpen: _open,
+            onGrownUps: _grownUps,
+            onWhoseTurn: whoseTurn,
+            onFullVersion: _newMorning,
+          ),
+        if (_morningMade)
+          // Kept, but asleep and hidden, while the menu shows.
+          TickerMode(
+            enabled: _inMorning,
+            child: Offstage(
+              offstage: !_inMorning,
+              child: MorningScreen(
+                // A new morning for each child.
+                key: ValueKey('morning-$active-$_morningRun'),
+                onHome: (finished) {
+                  if (finished) {
+                    _newMorning();
+                  } else {
+                    setState(() => _inMorning = false);
+                  }
+                },
+                onNextChild: whoseTurn == null
+                    ? null
+                    : () {
+                        _newMorning();
+                        whoseTurn();
+                      },
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

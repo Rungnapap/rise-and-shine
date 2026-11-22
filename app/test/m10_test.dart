@@ -51,7 +51,7 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
 }
 
 Future<void> openLearning(WidgetTester tester) async {
-  await tapVisible(tester, find.byKey(const ValueKey('open-learning')));
+  await openDoor(tester, 'learning');
 }
 
 /// Answers a card the right way (tiles one by one when spelling).
@@ -245,10 +245,13 @@ void main() {
     });
 
     testWidgets('free version: only Counting opens, at Level 1', (tester) async {
-      await startLearning(tester, full: false, levels: {Topic.counting: Level.trace});
+      final app = await startLearning(tester, full: false, levels: {Topic.counting: Level.trace});
       await openLearning(tester);
       await tapVisible(tester, find.byKey(const ValueKey('topic-letters')));
-      expect(find.text('In the full version'), findsWidgets);
+      // A locked topic: "Ask a grown-up", then the grown-up sum (a wrong answer closes it).
+      expect(app.speaker.said.last.$1, 'Ask a grown-up');
+      expect(find.text('What is 3 + 4?'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('sum-6')));
       expect(find.byKey(const ValueKey('learn-listen')), findsNothing, reason: 'no cards opened');
       await tapVisible(tester, find.byKey(const ValueKey('topic-counting')));
       expect(find.text('Find the same number of dots.'), findsOneWidget, reason: 'Level 1 in the free version');
@@ -270,7 +273,8 @@ void main() {
 
     testWidgets('no topics on: no Learning time button', (tester) async {
       await startLearning(tester, topics: {});
-      expect(find.byKey(const ValueKey('open-learning')), findsNothing);
+      await backToMenu(tester);
+      expect(find.byKey(const ValueKey('door-learning')), findsNothing);
     });
 
     testWidgets('progress shows Learning time for grown-ups', (tester) async {

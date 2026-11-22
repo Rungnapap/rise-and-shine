@@ -12,6 +12,7 @@ import '../../../core/speaker.dart';
 import '../../calendar/domain/calendar_steps.dart';
 import '../../calendar/presentation/sunny.dart';
 import '../../friends/friends.dart';
+import '../../home/main_menu.dart';
 import '../../unlock/store.dart';
 import '../data/learn_progress.dart';
 import '../domain/learn_bank.dart';
@@ -166,10 +167,8 @@ class _LearningScreenState extends ConsumerState<LearningScreen> {
                           sets: stats[tp]?.sets ?? 0,
                           onTap: () {
                             if (!full && tp != freeTopic) {
-                              learnSay(ref, context, t.lockedHint);
-                              ScaffoldMessenger.of(context)
-                                ..hideCurrentSnackBar()
-                                ..showSnackBar(SnackBar(content: Text(t.lockedHint)));
+                              // "Ask a grown-up", then the grown-up check and the full version.
+                              askGrownUpToUnlock(context, ref, learnFriend);
                               return;
                             }
                             learnSay(ref, context, topicName(t, tp));
