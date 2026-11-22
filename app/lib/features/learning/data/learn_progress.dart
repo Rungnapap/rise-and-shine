@@ -50,6 +50,64 @@ class TopicStats {
   }
 }
 
+/// One line of the IEP-style data sheet: a day, a topic and a level.
+class LearnDay {
+  const LearnDay(this.day, this.topic, this.level, this.cards, this.firstTry);
+
+  /// "2026-11-23"
+  final String day;
+  final Topic topic;
+  final Level level;
+  final int cards;
+  final int firstTry;
+
+  Map<String, Object?> toJson() => {
+    'day': day,
+    'topic': topic.name,
+    'level': level.name,
+    'cards': cards,
+    'firstTry': firstTry,
+  };
+
+  static LearnDay? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final topic = Topic.values.where((t) => t.name == raw['topic']).firstOrNull;
+    final level = Level.values.where((l) => l.name == raw['level']).firstOrNull;
+    final day = raw['day'];
+    if (topic == null || level == null || day is! String) return null;
+    return LearnDay(day, topic, level, raw['cards'] as int? ?? 0, raw['firstTry'] as int? ?? 0);
+  }
+}
+
+/// Learning time day by day, newest first (at most [keep] lines), per child.
+class LearnDaysController extends Notifier<List<LearnDay>> {
+  late String _key;
+  static const keep = 120;
+
+  @override
+  List<LearnDay> build() {
+    _key = watchChildKey(ref, 'learningDays');
+    final saved = ref.read(prefsProvider).getString(_key);
+    if (saved == null) return const [];
+    try {
+      return [for (final r in jsonDecode(saved) as List) ?LearnDay.fromJson(r)];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  void card(String day, Topic topic, Level level, {required bool firstTry}) {
+    final i = state.indexWhere((x) => x.day == day && x.topic == topic && x.level == level);
+    final old = i < 0 ? LearnDay(day, topic, level, 0, 0) : state[i];
+    final now = LearnDay(day, topic, level, old.cards + 1, old.firstTry + (firstTry ? 1 : 0));
+    final list = [now, for (var k = 0; k < state.length; k++) if (k != i) state[k]].take(keep).toList();
+    state = list;
+    ref.read(prefsProvider).setString(_key, jsonEncode([for (final x in list) x.toJson()]));
+  }
+}
+
+final learnDaysProvider = NotifierProvider<LearnDaysController, List<LearnDay>>(LearnDaysController.new);
+
 /// Each child's Learning time progress, saved on the tablet only.
 class LearnProgressController extends Notifier<Map<Topic, TopicStats>> {
   late String _key;
@@ -84,6 +142,7 @@ class LearnProgressController extends Notifier<Map<Topic, TopicStats>> {
 
   /// One card finished; [firstTry] = no wrong answer on it.
   void card(Topic topic, Level level, {required bool firstTry}) {
+    ref.read(learnDaysProvider.notifier).card(_today(), topic, level, firstTry: firstTry);
     final old = state[topic] ?? const TopicStats();
     _save({
       ...state,

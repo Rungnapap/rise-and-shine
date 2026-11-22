@@ -106,16 +106,27 @@ class LearningScreen extends ConsumerStatefulWidget {
 }
 
 class _LearningScreenState extends ConsumerState<LearningScreen> {
+  /// First the printed set's "I Finished Early!" steps, then the topics.
+  bool _go = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) learnSay(ref, context, AppLocalizations.of(context)!.learnPick);
+      if (!mounted) return;
+      final t = AppLocalizations.of(context)!;
+      learnSay(ref, context, '${t.feTitle} ${t.feSub}');
     });
+  }
+
+  void _start() {
+    setState(() => _go = true);
+    learnSay(ref, context, AppLocalizations.of(context)!.learnPick);
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!_go) return FinishedEarlyScreen(onGo: _start);
     final t = AppLocalizations.of(context)!;
     final lang = Localizations.localeOf(context).languageCode;
     final s = ref.watch(settingsProvider);
@@ -806,6 +817,142 @@ class _Wiggle extends StatelessWidget {
         child: c,
       ),
       child: child,
+    );
+  }
+}
+
+/// "I Finished Early! What do I do now?" (page 5 of the printed task cards):
+/// five big steps, each read aloud when tapped, then "Let's start!".
+class FinishedEarlyScreen extends ConsumerWidget {
+  const FinishedEarlyScreen({super.key, required this.onGo});
+
+  final VoidCallback onGo;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context)!;
+    final s = ref.watch(settingsProvider);
+    final short = MediaQuery.sizeOf(context).height < 560;
+    final steps = [
+      (Icons.check_circle_rounded, RiseColors.green, t.fe1, t.fe1b),
+      (Icons.inventory_2_rounded, RiseColors.blue, t.fe2, t.fe2b),
+      (Icons.touch_app_rounded, RiseColors.orange, t.fe3, t.fe3b),
+      (Icons.fact_check_rounded, RiseColors.green, t.fe4, t.fe4b),
+      (Icons.move_to_inbox_rounded, RiseColors.blue, t.fe5, t.fe5b),
+    ];
+    return Scaffold(
+      body: MorningSky(
+        still: s.calm,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    _BigBack(onPressed: () => Navigator.of(context).pop()),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => learnSay(ref, context, '${t.feTitle} ${t.feSub}'),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t.feTitle,
+                              style: TextStyle(
+                                fontSize: short ? 26 : 34,
+                                fontWeight: FontWeight.w800,
+                                color: RiseColors.red,
+                              ),
+                            ),
+                            Text(t.feSub, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!short) ExcludeSemantics(child: AnimalFriend(friend: learnFriend, size: 72, still: s.calm)),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: Column(
+                    children: [
+                      for (final (i, (icon, color, title, sub)) in steps.indexed)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Semantics(
+                            button: true,
+                            label: '${i + 1}. $title $sub',
+                            child: Material(
+                              color: RiseColors.paper,
+                              borderRadius: BorderRadius.circular(18),
+                              child: InkWell(
+                                key: ValueKey('fe-step-${i + 1}'),
+                                borderRadius: BorderRadius.circular(18),
+                                onTap: () => learnSay(ref, context, '$title $sub'),
+                                child: Container(
+                                  constraints: const BoxConstraints(minHeight: 72),
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18),
+                                    border: Border.all(color: color, width: 3),
+                                  ),
+                                  child: ExcludeSemantics(
+                                    child: Row(
+                                      children: [
+                                        CircleAvatar(
+                                          radius: 18,
+                                          backgroundColor: const Color(0xFF233A7A),
+                                          child: Text(
+                                            '${i + 1}',
+                                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Icon(icon, size: 44, color: color),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                title,
+                                                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                                              ),
+                                              Text(sub, style: const TextStyle(fontSize: 16, color: RiseColors.muted)),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  key: const ValueKey('fe-go'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(220, RiseSizes.childTouch),
+                    backgroundColor: RiseColors.orange,
+                    textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 24, fontWeight: FontWeight.w800),
+                  ),
+                  onPressed: onGo,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(t.feGo),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -176,6 +176,9 @@ Future<void> openDoor(WidgetTester tester, String door) async {
   final home = find.byKey(const ValueKey('open-menu'));
   if (home.evaluate().isNotEmpty) await tapVisible(tester, home);
   await tapVisible(tester, find.byKey(ValueKey('door-$door')));
+  // Learning time starts with the printed set's "I Finished Early!" steps.
+  final go = find.byKey(const ValueKey('fe-go'));
+  if (go.evaluate().isNotEmpty) await tapVisible(tester, go);
 }
 
 /// From the morning back to the main menu's doors.

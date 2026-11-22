@@ -548,5 +548,22 @@
   "howToWeek": "Name, birthday, address, phone, lunch number and login: one a day, taking turns (or all every day: switch in the settings).",
   "howToDataTitle": "Progress like the IEP data sheet",
   "howToData": "The app writes down the level and the help needed each day (\"See the last mornings\" and Learning time progress), so you can see progress without paper.",
-  "howToLock": "Grown-ups: hold the Grown-ups button for 3 seconds (a circle fills), then answer the sum."
+  "howToLock": "Grown-ups: hold the Grown-ups button for 3 seconds (a circle fills), then answer the sum.",
+
+  "feTitle": "I Finished Early!",
+  "feSub": "What do I do now?",
+  "fe1": "Is my work done?",
+  "fe1b": "Put my name on it.",
+  "fe2": "Get my card bin.",
+  "fe2b": "My level: 1, 2 or 3.",
+  "fe3": "Do one card.",
+  "fe3b": "Tap it or write it.",
+  "fe4": "Check it.",
+  "fe4b": "Did I get it?",
+  "fe5": "Put it back.",
+  "fe5b": "Take the next card!",
+  "feGo": "Let's start!",
+  "learnByDayTitle": "Learning time by day (like the IEP data sheet)",
+  "learnByDayLine": "{topic} · Level {level} · {cards} cards · {first} right the first time",
+  "@learnByDayLine": {"placeholders": {"topic": {"type": "String"}, "level": {"type": "int"}, "cards": {"type": "int"}, "first": {"type": "int"}}}
 }

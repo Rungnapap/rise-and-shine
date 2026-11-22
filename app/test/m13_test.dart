@@ -104,6 +104,7 @@ void main() {
       expect(find.byKey(const ValueKey('menu-full')), findsNothing, reason: 'already the full version');
       await tapVisible(tester, find.byKey(const ValueKey('door-learning')));
       expect(app.speaker.said.first.$1, 'Learning time');
+      await tapVisible(tester, find.byKey(const ValueKey('fe-go')));
       expect(find.byKey(const ValueKey('topic-counting')), findsOneWidget);
     });
 

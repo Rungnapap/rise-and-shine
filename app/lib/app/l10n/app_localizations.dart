@@ -2947,6 +2947,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grown-ups: hold the Grown-ups button for 3 seconds (a circle fills), then answer the sum.'**
   String get howToLock;
+
+  /// No description provided for @feTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I Finished Early!'**
+  String get feTitle;
+
+  /// No description provided for @feSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I do now?'**
+  String get feSub;
+
+  /// No description provided for @fe1.
+  ///
+  /// In en, this message translates to:
+  /// **'Is my work done?'**
+  String get fe1;
+
+  /// No description provided for @fe1b.
+  ///
+  /// In en, this message translates to:
+  /// **'Put my name on it.'**
+  String get fe1b;
+
+  /// No description provided for @fe2.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my card bin.'**
+  String get fe2;
+
+  /// No description provided for @fe2b.
+  ///
+  /// In en, this message translates to:
+  /// **'My level: 1, 2 or 3.'**
+  String get fe2b;
+
+  /// No description provided for @fe3.
+  ///
+  /// In en, this message translates to:
+  /// **'Do one card.'**
+  String get fe3;
+
+  /// No description provided for @fe3b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap it or write it.'**
+  String get fe3b;
+
+  /// No description provided for @fe4.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it.'**
+  String get fe4;
+
+  /// No description provided for @fe4b.
+  ///
+  /// In en, this message translates to:
+  /// **'Did I get it?'**
+  String get fe4b;
+
+  /// No description provided for @fe5.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it back.'**
+  String get fe5;
+
+  /// No description provided for @fe5b.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the next card!'**
+  String get fe5b;
+
+  /// No description provided for @feGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start!'**
+  String get feGo;
+
+  /// No description provided for @learnByDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning time by day (like the IEP data sheet)'**
+  String get learnByDayTitle;
+
+  /// No description provided for @learnByDayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic} · Level {level} · {cards} cards · {first} right the first time'**
+  String learnByDayLine(String topic, int level, int cards, int first);
 }
 
 class _AppLocalizationsDelegate

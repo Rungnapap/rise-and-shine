@@ -36,6 +36,7 @@ const Map<String, (String en, String th)> learnWords = {
   'leaf': ('leaf', 'ใบไม้'),
   'log': ('log', 'ท่อนไม้'),
   'moon': ('moon', 'ดวงจันทร์'),
+  'net': ('net', 'สวิง'),
   'mop': ('mop', 'ไม้ถูพื้น'),
   'pear': ('pear', 'ลูกแพร์'),
   'pen': ('pen', 'ปากกา'),

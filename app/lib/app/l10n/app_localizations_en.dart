@@ -1560,4 +1560,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get howToLock =>
       'Grown-ups: hold the Grown-ups button for 3 seconds (a circle fills), then answer the sum.';
+
+  @override
+  String get feTitle => 'I Finished Early!';
+
+  @override
+  String get feSub => 'What do I do now?';
+
+  @override
+  String get fe1 => 'Is my work done?';
+
+  @override
+  String get fe1b => 'Put my name on it.';
+
+  @override
+  String get fe2 => 'Get my card bin.';
+
+  @override
+  String get fe2b => 'My level: 1, 2 or 3.';
+
+  @override
+  String get fe3 => 'Do one card.';
+
+  @override
+  String get fe3b => 'Tap it or write it.';
+
+  @override
+  String get fe4 => 'Check it.';
+
+  @override
+  String get fe4b => 'Did I get it?';
+
+  @override
+  String get fe5 => 'Put it back.';
+
+  @override
+  String get fe5b => 'Take the next card!';
+
+  @override
+  String get feGo => 'Let\'s start!';
+
+  @override
+  String get learnByDayTitle =>
+      'Learning time by day (like the IEP data sheet)';
+
+  @override
+  String learnByDayLine(String topic, int level, int cards, int first) {
+    return '$topic · Level $level · $cards cards · $first right the first time';
+  }
 }

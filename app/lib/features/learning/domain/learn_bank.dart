@@ -207,10 +207,10 @@ List<LearnCard> _thaiLetters(Level level) => switch (level) {
 List<LearnCard> _shapes(Level level, String lang) => switch (level) {
   Level.match => [
     for (final (i, (s, o)) in const [
-      ('circle', ['star', 'circle', 'square']),
-      ('square', ['square', 'heart', 'triangle']),
-      ('triangle', ['oval', 'circle', 'triangle']),
-      ('rectangle', ['rectangle', 'star', 'diamond']),
+      ('circle', ['square', 'triangle', 'circle']),
+      ('square', ['circle', 'square', 'star']),
+      ('triangle', ['heart', 'rectangle', 'triangle']),
+      ('rectangle', ['rectangle', 'oval', 'triangle']),
       ('oval', ['square', 'oval', 'star']),
       ('star', ['star', 'circle', 'diamond']),
       ('heart', ['triangle', 'oval', 'heart']),
@@ -221,13 +221,13 @@ List<LearnCard> _shapes(Level level, String lang) => switch (level) {
   Level.choose => [
     for (final (i, (thing, s, o)) in const [
       ('clock', 'circle', ['circle', 'square', 'triangle']),
-      ('pizza', 'triangle', ['star', 'triangle', 'circle']),
-      ('door', 'rectangle', ['oval', 'heart', 'rectangle']),
-      ('window', 'square', ['square', 'circle', 'diamond']),
-      ('egg', 'oval', ['triangle', 'oval', 'square']),
-      ('kite', 'diamond', ['heart', 'circle', 'diamond']),
-      ('wand', 'star', ['star', 'rectangle', 'oval']),
-      ('balloon', 'heart', ['square', 'heart', 'star']),
+      ('pizza', 'triangle', ['circle', 'rectangle', 'triangle']),
+      ('door', 'rectangle', ['rectangle', 'circle', 'star']),
+      ('window', 'square', ['triangle', 'square', 'oval']),
+      ('egg', 'oval', ['square', 'triangle', 'oval']),
+      ('kite', 'diamond', ['diamond', 'circle', 'rectangle']),
+      ('wand', 'star', ['square', 'star', 'oval']),
+      ('balloon', 'heart', ['triangle', 'heart', 'square']),
     ].indexed)
       _choose(Topic.shapes, level, i, Ask.shapeYouSee, PicLook(thing), learnWord(thing, lang), _pics(o), o.indexOf(s)),
   ],
@@ -262,13 +262,13 @@ List<LearnCard> _counting(Level level, String lang) => switch (level) {
   Level.match => [
     for (final (i, (n, o)) in const [
       (3, [3, 2, 5]),
-      (1, [4, 1, 3]),
-      (5, [6, 4, 5]),
-      (2, [2, 6, 3]),
-      (4, [1, 4, 6]),
-      (6, [5, 3, 6]),
-      (7, [7, 8, 5]),
-      (8, [6, 9, 8]),
+      (1, [4, 1, 2]),
+      (5, [5, 3, 7]),
+      (2, [6, 1, 2]),
+      (4, [4, 8, 3]),
+      (6, [4, 9, 6]),
+      (7, [5, 7, 9]),
+      (8, [6, 2, 8]),
     ].indexed)
       _choose(
         Topic.counting,
@@ -289,8 +289,8 @@ List<LearnCard> _counting(Level level, String lang) => switch (level) {
       ('heart-red', 9, [6, 9, 10]),
       ('ball', 10, [7, 10, 4]),
       ('flower', 3, [3, 8, 5]),
-      ('leaf', 8, [2, 6, 8]),
-      ('bee', 5, [5, 9, 4]),
+      ('bee', 8, [2, 6, 8]),
+      ('leaf', 5, [5, 9, 4]),
     ].indexed)
       _choose(
         Topic.counting,
@@ -306,14 +306,14 @@ List<LearnCard> _counting(Level level, String lang) => switch (level) {
   // Count, then tap the number keys.
   Level.trace => [
     for (final (i, (pic, n)) in const [
-      ('cup', 2),
-      ('car', 5),
-      ('apple', 8),
+      ('ball', 2),
+      ('sun', 5),
+      ('cup', 8),
       ('star', 10),
-      ('fish', 6),
-      ('flower', 9),
-      ('pig', 3),
-      ('balloon', 7),
+      ('apple', 6),
+      ('heart-red', 9),
+      ('car', 3),
+      ('fish', 7),
     ].indexed)
       LearnCard(
         id: _id(Topic.counting, Level.trace, i),
@@ -333,10 +333,10 @@ List<LearnCard> _counting(Level level, String lang) => switch (level) {
 List<LearnCard> _sounds(Level level) => switch (level) {
   Level.match => [
     for (final (i, (p, o, a)) in const [
-      ('sun', ['sock', 'cat', 'bed'], 'sock'),
-      ('bed', ['fish', 'bus', 'moon'], 'bus'),
-      ('cat', ['pig', 'sun', 'cup'], 'cup'),
-      ('dog', ['door', 'hat', 'fan'], 'door'),
+      ('sun', ['cat', 'moon', 'sock'], 'sock'),
+      ('ball', ['bus', 'fish', 'pig'], 'bus'),
+      ('cat', ['hat', 'sun', 'cup'], 'cup'),
+      ('dog', ['pen', 'door', 'leaf'], 'door'),
       ('fish', ['bus', 'moon', 'fan'], 'fan'),
       ('hat', ['house', 'dog', 'cup'], 'house'),
       ('moon', ['tree', 'mop', 'fan'], 'mop'),
@@ -346,13 +346,13 @@ List<LearnCard> _sounds(Level level) => switch (level) {
   ],
   Level.choose => [
     for (final (i, (p, o, a)) in const [
-      ('ball', ['m', 'b', 't'], 'b'),
+      ('bee', ['m', 'b', 't'], 'b'),
       ('key', ['s', 'k', 'f'], 'k'),
       ('leaf', ['l', 'p', 'd'], 'l'),
       ('tree', ['h', 'c', 't'], 't'),
       ('van', ['v', 'b', 's'], 'v'),
       ('web', ['m', 'w', 'f'], 'w'),
-      ('bug', ['h', 'b', 'n'], 'b'),
+      ('net', ['h', 'b', 'n'], 'n'),
       ('cake', ['c', 'l', 'p'], 'c'),
     ].indexed)
       _choose(Topic.sounds, level, i, Ask.firstSound, PicLook(p), p, _texts(o), o.indexOf(a)),
@@ -529,10 +529,10 @@ List<LearnCard> _words(Level level) => switch (level) {
       ('pig', ['pig', 'bus', 'cup']),
       ('sun', ['hat', 'bed', 'sun']),
       ('bed', ['bed', 'box', 'pig']),
-      ('box', ['cat', 'box', 'hat']),
-      ('hat', ['hat', 'sun', 'bug']),
-      ('bug', ['van', 'cup', 'bug']),
-      ('van', ['bed', 'van', 'dog']),
+      ('box', ['fan', 'cat', 'box']),
+      ('hat', ['pot', 'hat', 'bug']),
+      ('bug', ['mop', 'van', 'bug']),
+      ('van', ['van', 'log', 'pen']),
     ].indexed)
       _choose(Topic.words, level, i, Ask.findPicture, PicWordLook(w, w), w, _pics(o), o.indexOf(w)),
   ],
@@ -627,32 +627,32 @@ List<LearnCard> _patterns(Level level, String lang) {
       card(1, Ask.whatNext, [st, h, st, h], [h, c, st], st),
       card(2, Ask.whatNext, [t, c, t, c, t], [t, c, st], c),
       card(3, Ask.whatNext, [h, s, h, s], [s, t, h], h),
-      card(4, Ask.whatNext, [c, st, c, st, c], [st, h, s], st),
-      card(5, Ask.whatNext, [s, c, s, c, s], [t, c, h], c),
-      card(6, Ask.whatNext, [h, c, h, c, h], [c, st, s], c),
-      card(7, Ask.whatNext, [t, h, t, h, t], [s, h, c], h),
+      card(4, Ask.whatNext, [s, st, s, st, s], [st, s, h], st),
+      card(5, Ask.whatNext, [c, t, c, t], [t, c, s], c),
+      card(6, Ask.whatNext, [st, c, st, c, st], [c, st, h], c),
+      card(7, Ask.whatNext, [h, t, h, t], [t, st, h], h),
     ],
     // A A B and A B C patterns.
     Level.choose => [
       card(0, Ask.whatNext, [c, c, s, c, c], [c, s, h], s),
       card(1, Ask.whatNext, [st, h, h, st, h], [h, st, t], h),
-      card(2, Ask.whatNext, [t, s, c, t, s], [st, s, c], c),
-      card(3, Ask.whatNext, [h, st, c, h, st], [c, h, st], c),
-      card(4, Ask.whatNext, [s, s, t, s, s], [t, s, c], t),
-      card(5, Ask.whatNext, [st, c, c, st, c], [h, c, st], c),
-      card(6, Ask.whatNext, [c, h, s, c, h], [s, st, h], s),
-      card(7, Ask.whatNext, [t, t, h, t, t], [t, c, h], h),
+      card(2, Ask.whatNext, [t, s, c, t, s], [t, s, c], c),
+      card(3, Ask.whatNext, [h, st, c, h], [st, h, c], st),
+      card(4, Ask.whatNext, [s, s, t, s], [t, s, h], s),
+      card(5, Ask.whatNext, [c, st, st, c], [c, h, st], st),
+      card(6, Ask.whatNext, [t, h, s, t, h], [s, t, h], s),
+      card(7, Ask.whatNext, [st, st, c, st, st], [st, c, h], c),
     ],
     // Longer patterns, 4 to choose from, no hints spoken.
     Level.trace => [
-      card(0, Ask.whatNextAlone, [c, s, c, s, c, s, c], [t, c, s, h], s),
+      card(0, Ask.whatNextAlone, [c, s, c, s, c], [t, c, s, h], s),
       card(1, Ask.whatNextAlone, [st, st, h, st, st], [h, st, c, s], h),
-      card(2, Ask.whatNextAlone, [t, c, s, t, c], [c, t, s, st], s),
-      card(3, Ask.whatNextAlone, [h, h, c, c, h, h, c], [h, c, s, st], c),
-      card(4, Ask.whatNextAlone, [s, t, t, s, t], [s, h, t, c], t),
-      card(5, Ask.whatNextAlone, [c, st, h, c, st], [st, c, s, h], h),
-      card(6, Ask.whatNextAlone, [st, s, st, s, st], [st, t, h, s], s),
-      card(7, Ask.whatNextAlone, [h, t, t, h, t, t], [t, h, c, st], h),
+      card(2, Ask.whatNextAlone, [s, t, s, t], [c, t, s, st], s),
+      card(3, Ask.whatNextAlone, [c, h, h, c], [h, c, s, st], h),
+      card(4, Ask.whatNextAlone, [t, c, s, t, c], [s, h, t, c], s),
+      card(5, Ask.whatNextAlone, [h, h, c, c, h], [st, c, s, h], h),
+      card(6, Ask.whatNextAlone, [st, s, t, st], [st, t, h, s], s),
+      card(7, Ask.whatNextAlone, [t, t, st, t], [t, h, c, st], t),
     ],
   };
 }
@@ -666,10 +666,10 @@ List<LearnCard> _sorting(Level level, String lang) => switch (level) {
       ('cat', ['dog', 'sun', 'sock'], 'dog'),
       ('car', ['pear', 'bus', 'moon'], 'bus'),
       ('hat', ['sock', 'fish', 'boat'], 'sock'),
-      ('sun', ['pig', 'moon', 'shirt'], 'moon'),
-      ('grapes', ['bike', 'sock', 'cherry'], 'cherry'),
-      ('fish', ['pig', 'cloud', 'hat'], 'pig'),
-      ('bike', ['apple', 'dog', 'van'], 'van'),
+      ('sun', ['shirt', 'pig', 'moon'], 'moon'),
+      ('grapes', ['cherry', 'bike', 'cloud'], 'cherry'),
+      ('fish', ['shoe', 'star', 'pig'], 'pig'),
+      ('boat', ['apple', 'van', 'hat'], 'van'),
     ].indexed)
       _choose(Topic.sorting, level, i, Ask.goesWith, PicLook(p), learnWord(p, lang), _pics(o), o.indexOf(a)),
   ],
@@ -679,10 +679,10 @@ List<LearnCard> _sorting(Level level, String lang) => switch (level) {
       (['cat', 'pig'], 'animals', ['hat', 'bee', 'cloud'], 'bee'),
       (['car', 'bus'], 'things that go', ['grapes', 'sock', 'bike'], 'bike'),
       (['hat', 'sock'], 'clothes', ['shirt', 'fish', 'moon'], 'shirt'),
-      (['sun', 'moon'], 'sky', ['pig', 'cloud', 'sock'], 'cloud'),
-      (['pear', 'grapes'], 'fruit', ['bike', 'shoe', 'cherry'], 'cherry'),
-      (['dog', 'bee'], 'animals', ['cat', 'car', 'shirt'], 'cat'),
-      (['shirt', 'shoe'], 'clothes', ['apple', 'hat', 'star'], 'hat'),
+      (['sun', 'moon'], 'sky', ['cherry', 'cloud', 'van'], 'cloud'),
+      (['grapes', 'pear'], 'fruit', ['boat', 'cherry', 'shoe'], 'cherry'),
+      (['dog', 'fish'], 'animals', ['cat', 'star', 'apple'], 'cat'),
+      (['shirt', 'shoe'], 'clothes', ['bee', 'car', 'hat'], 'hat'),
     ].indexed)
       _choose(
         Topic.sorting,
@@ -703,9 +703,9 @@ List<LearnCard> _sorting(Level level, String lang) => switch (level) {
       (['hat', 'sock', 'shoe'], 'clothes', ['sky', 'fruit', 'clothes']),
       (['sun', 'cloud', 'star'], 'sky', ['animals', 'sky', 'fruit']),
       (['banana', 'cherry', 'apple'], 'fruit', ['fruit', 'animals', 'sky']),
-      (['pig', 'fish', 'dog'], 'animals', ['sky', 'clothes', 'animals']),
-      (['shirt', 'shoe', 'hat'], 'clothes', ['clothes', 'fruit', 'animals']),
-      (['moon', 'star', 'cloud'], 'sky', ['fruit', 'sky', 'clothes']),
+      (['pig', 'fish', 'cat'], 'animals', ['sky', 'clothes', 'animals']),
+      (['shirt', 'hat', 'sock'], 'clothes', ['clothes', 'fruit', 'animals']),
+      (['moon', 'star', 'sun'], 'sky', ['fruit', 'sky', 'clothes']),
     ].indexed)
       _choose(
         Topic.sorting,

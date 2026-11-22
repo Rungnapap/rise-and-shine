@@ -1545,4 +1545,51 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get howToLock =>
       'ผู้ใหญ่: กดปุ่ม \"ผู้ใหญ่\" ค้างไว้ 3 วินาที (วงกลมจะเต็ม) แล้วตอบโจทย์บวก';
+
+  @override
+  String get feTitle => 'หนูทำงานเสร็จก่อน!';
+
+  @override
+  String get feSub => 'ตอนนี้ทำอะไรดีนะ';
+
+  @override
+  String get fe1 => 'งานเสร็จแล้วใช่ไหม';
+
+  @override
+  String get fe1b => 'เขียนชื่อบนงาน';
+
+  @override
+  String get fe2 => 'หยิบกล่องการ์ดของหนู';
+
+  @override
+  String get fe2b => 'ระดับของหนู: 1, 2 หรือ 3';
+
+  @override
+  String get fe3 => 'ทำการ์ดหนึ่งใบ';
+
+  @override
+  String get fe3b => 'แตะหรือเขียนคำตอบ';
+
+  @override
+  String get fe4 => 'ตรวจดู';
+
+  @override
+  String get fe4b => 'หนูทำถูกไหมนะ';
+
+  @override
+  String get fe5 => 'เก็บเข้าที่';
+
+  @override
+  String get fe5b => 'หยิบการ์ดใบต่อไป!';
+
+  @override
+  String get feGo => 'เริ่มกันเลย!';
+
+  @override
+  String get learnByDayTitle => 'เวลาเรียนรู้รายวัน (แบบแบบบันทึก IEP)';
+
+  @override
+  String learnByDayLine(String topic, int level, int cards, int first) {
+    return '$topic · ระดับ $level · $cards ใบ · ถูกตั้งแต่ครั้งแรก $first ใบ';
+  }
 }

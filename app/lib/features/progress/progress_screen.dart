@@ -30,6 +30,7 @@ class ProgressScreen extends ConsumerWidget {
     final schedule = ref.watch(settingsProvider).schedule;
     final done = ref.watch(myDayProvider);
     final learn = ref.watch(learnProgressProvider);
+    final learnDays = ref.watch(learnDaysProvider);
     final story = ref.watch(storyProgressProvider);
     String levelText(MorningRecord r) {
       final set = r.levels.values.toSet();
@@ -81,6 +82,33 @@ class ProgressScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
+                    ],
+                  ),
+                ),
+              ),
+            if (learnDays.isNotEmpty)
+              Card(
+                key: const ValueKey('learn-days'),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.learnByDayTitle, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                      for (final (i, x) in learnDays.take(30).indexed) ...[
+                        if (i == 0 || learnDays[i - 1].day != x.day)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: Text(
+                              DateFormat.yMMMMEEEEd(lang).format(DateTime.parse(x.day)),
+                              style: const TextStyle(fontWeight: FontWeight.w700, color: RiseColors.blue),
+                            ),
+                          ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(t.learnByDayLine(topicName(t, x.topic), x.level.index + 1, x.cards, x.firstTry)),
+                        ),
+                      ],
                     ],
                   ),
                 ),
