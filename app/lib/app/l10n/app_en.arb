@@ -132,6 +132,8 @@
   "myDayPrompt": "Today I will…",
   "myDayReady": "I'm ready!",
   "myDayNow": "Now:",
+  "myDayFirst": "First:",
+  "myDayThen": "Then",
   "myDayDone": "Done!",
   "myDayDoneSay": "{activity}, done!",
   "@myDayDoneSay": {"placeholders": {"activity": {"type": "String"}}},

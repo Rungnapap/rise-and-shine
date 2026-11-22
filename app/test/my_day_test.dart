@@ -17,8 +17,11 @@ void main() {
     final app = await startApp(tester);
     await tapVisible(tester, find.byKey(const ValueKey('open-myday')));
     expect(find.byType(MyDayScreen), findsOneWidget);
-    expect(find.text('Now:'), findsOneWidget);
+    expect(find.text('First:'), findsOneWidget);
     expect(find.text('arrive at school'), findsWidgets);
+    // First / Then: what comes after.
+    await tapVisible(tester, find.byKey(const ValueKey('myday-then')));
+    expect(app.speaker.said.last.$1, 'Then circle time');
 
     await tapVisible(tester, find.byKey(const ValueKey('myday-done')));
     expect(app.speaker.said.last.$1, 'arrive at school, done!');

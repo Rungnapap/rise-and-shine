@@ -119,6 +119,8 @@
   "myDayPrompt": "วันนี้หนูจะ…",
   "myDayReady": "หนูพร้อมแล้ว!",
   "myDayNow": "ตอนนี้:",
+  "myDayFirst": "ก่อนอื่น:",
+  "myDayThen": "แล้วก็",
   "myDayDone": "เสร็จแล้ว!",
   "myDayDoneSay": "{activity} เสร็จแล้ว!",
   "myDayAllDone": "วันนี้หนูทำครบทุกอย่างแล้ว!",

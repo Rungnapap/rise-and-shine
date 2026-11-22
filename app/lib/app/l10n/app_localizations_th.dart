@@ -357,6 +357,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get myDayNow => 'ตอนนี้:';
 
   @override
+  String get myDayFirst => 'ก่อนอื่น:';
+
+  @override
+  String get myDayThen => 'แล้วก็';
+
+  @override
   String get myDayDone => 'เสร็จแล้ว!';
 
   @override

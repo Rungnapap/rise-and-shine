@@ -722,6 +722,18 @@ abstract class AppLocalizations {
   /// **'Now:'**
   String get myDayNow;
 
+  /// No description provided for @myDayFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First:'**
+  String get myDayFirst;
+
+  /// No description provided for @myDayThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get myDayThen;
+
   /// No description provided for @myDayDone.
   ///
   /// In en, this message translates to:

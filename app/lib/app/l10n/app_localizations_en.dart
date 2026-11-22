@@ -358,6 +358,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myDayNow => 'Now:';
 
   @override
+  String get myDayFirst => 'First:';
+
+  @override
+  String get myDayThen => 'Then';
+
+  @override
   String get myDayDone => 'Done!';
 
   @override

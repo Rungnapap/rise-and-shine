@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/cute.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
@@ -50,7 +51,9 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
     final settings = ref.watch(settingsProvider);
     final schedule = settings.schedule;
     final done = ref.watch(myDayProvider);
-    final next = [for (var i = 0; i < schedule.length; i++) i].where((i) => !done.contains(i)).firstOrNull;
+    final open = [for (var i = 0; i < schedule.length; i++) i].where((i) => !done.contains(i)).toList();
+    final next = open.firstOrNull;
+    final then = open.length > 1 ? open[1] : null;
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final short = MediaQuery.sizeOf(context).height < 560;
 
@@ -78,7 +81,7 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
               spacing: 18,
               runSpacing: 10,
               children: [
-                Text(t.myDayNow, style: const TextStyle(fontSize: 22, color: RiseColors.muted)),
+                Text(t.myDayFirst, style: const TextStyle(fontSize: 22, color: RiseColors.muted)),
                 Semantics(
                   button: true,
                   label: activityWord(t, schedule[next]),
@@ -105,6 +108,43 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
                     ),
                   ),
                 ),
+                // First / Then (the binder's ME-3 strip): what comes after this.
+                if (then != null)
+                  Semantics(
+                    button: true,
+                    label: '${t.myDayThen} ${activityWord(t, schedule[then])}',
+                    child: GestureDetector(
+                      key: const ValueKey('myday-then'),
+                      onTap: () => _say('${t.myDayThen} ${activityWord(t, schedule[then])}'),
+                      child: ExcludeSemantics(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: RiseColors.blueSoft,
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 8,
+                            runSpacing: 4,
+                            children: [
+                              const Icon(Icons.arrow_forward_rounded, color: RiseColors.muted, size: 28),
+                              Text(t.myDayThen, style: const TextStyle(fontSize: 20, color: RiseColors.muted)),
+                              activityPicture(schedule[then], short ? 40 : 52),
+                              Text(
+                                activityWord(t, schedule[then]),
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w700,
+                                  color: RiseColors.ink,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 FilledButton.icon(
                   key: const ValueKey('myday-done'),
                   style: FilledButton.styleFrom(
@@ -138,7 +178,7 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: RiseColors.sky,
+        backgroundColor: const Color(0xFFDDEFFA),
         toolbarHeight: 64,
         leading: SizedBox(
           width: 64,
@@ -160,40 +200,64 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
           const SizedBox(width: 8),
         ],
       ),
-      body: SafeArea(
-        child: Row(
-          children: [
-            if (wide)
-              SizedBox(
-                width: 170,
-                child: Align(
-                  alignment: const Alignment(0, 0.5),
-                  child: Sunny(
-                    key: const ValueKey('sunny'),
-                    size: 140,
-                    move: _move,
-                    moveId: _moveId,
-                    still: settings.calm,
-                  ),
+      body: MorningSky(
+        still: settings.calm,
+        child: SafeArea(
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Row(
+                  children: [
+                    if (wide)
+                      SizedBox(
+                        width: 170,
+                        child: Align(
+                          alignment: const Alignment(0, 0.5),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Sunny(
+                                key: const ValueKey('sunny'),
+                                size: 104,
+                                move: _move,
+                                moveId: _moveId,
+                                still: settings.calm,
+                              ),
+                              AnimalFriend(
+                                friend: Friend.puppy,
+                                size: 130,
+                                move: _move,
+                                moveId: _moveId,
+                                still: settings.calm,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    Expanded(
+                      child: schedule.isEmpty
+                          ? Center(
+                              child: Text(t.editorEmpty, style: const TextStyle(fontSize: 20, color: RiseColors.muted)),
+                            )
+                          : SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                              child: Column(
+                                children: [
+                                  now,
+                                  SizedBox(height: short ? 10 : 20),
+                                  list,
+                                ],
+                              ),
+                            ),
+                    ),
+                  ],
                 ),
               ),
-            Expanded(
-              child: schedule.isEmpty
-                  ? Center(
-                      child: Text(t.editorEmpty, style: const TextStyle(fontSize: 20, color: RiseColors.muted)),
-                    )
-                  : SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                      child: Column(
-                        children: [
-                          now,
-                          SizedBox(height: short ? 10 : 20),
-                          list,
-                        ],
-                      ),
-                    ),
-            ),
-          ],
+              Positioned.fill(
+                child: Sparkles(trigger: _moveId, still: settings.calm),
+              ),
+            ],
+          ),
         ),
       ),
     );
