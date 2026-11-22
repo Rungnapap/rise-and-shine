@@ -153,9 +153,21 @@ finish screen. 8 topics x 3 levels x 8 cards = 192 cards per language, the cat a
 - Checked on the emulator: topics, a Level 1 card with a wrong and a right answer, patterns, letter
   tiles at Level 3, Thai topics and a Thai card. Not checked: the voices on a device.
 
-## Milestone 11 — Picture stories (planned)
+## Milestone 11 — Picture stories (done)
 
-From LEM's "What Would You Do?": 36 stories in 6 themes, read aloud, choose A, B or C, gentle "why".
+**Done 2026-11-22** (screens in `docs/screens/m11/`), from LEM's "What Would You Do?", with the owner's
+four choices: its own "Stories" button (book) with the bear; the three choices read aloud and a tap
+chooses; "Staying safe" off until a grown-up switches it on; Thai names in the Thai version.
+
+- 36 stories in 6 themes, each theme opening with Stop – Think – Choose.
+- 144 pictures cut from the PDF as drawings (`assets/pics/st-*.svg`), words in them kept.
+- Best choice: cheer and the guide's "why"; "also OK" / "next step": "That can work too!"; any other
+  choice fades and the bear asks "How would the others feel?" (or "Is that safe?"). Then a talk question.
+- Grown-ups: themes on/off; progress per child (stories done, first choice kind or safe).
+- Free: Sharing stories 1 and 2.
+- Thai: all stories written for the app, list in `docs/THAI_STORIES.md` for the owner to check.
+- Checked on the emulator in Thai: themes, Stop – Think – Choose, a story, a choice to rethink, a good
+  choice with why and talk. Not checked: voices on a device. Not built: role-play and talk cards.
 
 ## After launch
 

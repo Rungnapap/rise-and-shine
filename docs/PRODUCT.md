@@ -209,5 +209,14 @@ grown-up switches on "all every day". Level set separately ("About me and my sch
 | LRN-3 | Thai cards | Thai consonants, Thai first sounds, Thai sight words and simple words; other topics with Thai words |
 | LRN-4 | Grown-ups | Topics on/off, level per topic, progress per child (cards, right the first time, sets) |
 
+## Milestone 11 additions (2026-11-22, from LEM's What Would You Do?)
+
+| ID | Feature | Notes |
+|---|---|---|
+| STO-1 | Picture stories | 36 stories in 6 themes, read aloud, the bear as friend, Stop – Think – Choose first |
+| STO-2 | Gentle choices | Best / also OK get a cheer and the "why"; other choices fade with a kind question; then a talk question |
+| STO-3 | Thai stories | Thai text and Thai names |
+| STO-4 | Grown-ups | Themes on/off ("Staying safe" off at first), progress per child. Free: 2 stories |
+
 Card words (cat, แมว…) live in `learning/domain/learn_words.dart` as card content, like the words of a
 book; the app's own interface text stays in the l10n files.

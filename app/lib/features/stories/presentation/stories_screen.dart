@@ -419,7 +419,7 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
                       ),
                       Expanded(
                         child: _index < 0
-                            ? _stopThink(t, short)
+                            ? _stopThink(t, box, short)
                             : (_done ? _finish(t, short) : _storyView(t, box, short)),
                       ),
                     ],
@@ -436,10 +436,13 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
     );
   }
 
-  Widget _stopThink(AppLocalizations t, bool short) {
+  Widget _stopThink(AppLocalizations t, BoxConstraints box, bool short) {
+    // Three in a row whenever there is room, so the start button stays on screen.
+    final w = ((box.maxWidth - 32 - 28) / 3).clamp(150.0, 300.0);
+    final oneRow = box.maxWidth >= 600;
     Widget step(Color color, IconData icon, String title, String text) => Container(
-      width: 300,
-      padding: const EdgeInsets.all(14),
+      width: oneRow ? w : 300,
+      padding: EdgeInsets.all(short ? 8 : 14),
       decoration: BoxDecoration(
         color: RiseColors.paper,
         borderRadius: BorderRadius.circular(22),
@@ -448,9 +451,9 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
       child: Column(
         children: [
           Icon(icon, size: short ? 40 : 56, color: color),
-          Text(title, style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: color)),
+          Text(title, style: TextStyle(fontSize: short ? 22 : 28, fontWeight: FontWeight.w800, color: color)),
           const SizedBox(height: 4),
-          Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, color: RiseColors.ink)),
+          Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: short ? 17 : 20, color: RiseColors.ink)),
         ],
       ),
     );
@@ -487,7 +490,12 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
   Widget _storyView(AppLocalizations t, BoxConstraints box, bool short) {
     final s = _story;
     final wide = box.maxWidth >= 700;
-    final picW = wide ? (box.maxWidth * 0.36).clamp(240.0, 420.0) : (box.maxWidth - 32).clamp(200.0, 420.0);
+    // The picture is never taller than about 40% of the screen, so the choices stay in sight.
+    final maxPic = (box.maxHeight * (short ? 0.4 : 0.45)) / 0.67;
+    final picW = [
+      wide ? (box.maxWidth * 0.36).clamp(200.0, 420.0) : (box.maxWidth - 32).clamp(200.0, 420.0),
+      maxPic,
+    ].reduce((a, b) => a < b ? a : b);
     final text = Column(
       crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
       children: [
