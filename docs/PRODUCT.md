@@ -220,3 +220,10 @@ grown-up switches on "all every day". Level set separately ("About me and my sch
 
 Card words (cat, แมว…) live in `learning/domain/learn_words.dart` as card content, like the words of a
 book; the app's own interface text stays in the l10n files.
+
+## Milestone 12 additions (2026-11-22, owner's request: cuter pictures)
+
+| ID | Feature | Notes |
+|---|---|---|
+| PIC-1 | Sticker look | White border and soft shadow on every object picture; not on story scenes or animal friends |
+| PIC-2 | One moving part | 29 pictures: one part moves once when shown and when tapped; never loops; still in calm mode |

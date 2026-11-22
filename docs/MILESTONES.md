@@ -169,6 +169,32 @@ chooses; "Staying safe" off until a grown-up switches it on; Thai names in the T
 - Checked on the emulator in Thai: themes, Stop – Think – Choose, a story, a choice to rethink, a good
   choice with why and talk. Not checked: voices on a device. Not built: role-play and talk cards.
 
+## Milestone 12 — Cuter pictures before launch (done)
+
+**Done 2026-11-22** (screens in `docs/screens/m12/`, before and after). Owner's go-ahead the same day:
+the sticker look and "one part of a picture moves".
+
+- Sticker look (PIC-1): every object picture (cards, weather, feelings, My day, Learning time, story
+  choices) has a thick white border and a soft shadow, like a die-cut sticker. The owner's drawing is
+  not changed. The border is drawn once into an image and reused, so screens with many pictures stay
+  quick. Not on the story scenes (`st-<n>`) or the animal friends.
+- One moving part (PIC-2) on 29 pictures, cut into parts by `tool/split_moving_pics.js`
+  (`assets/pics/parts/`): bus, car, van and bike (body bounces, rolls a little; the wheels are plain
+  circles, so turning them would not show), bee (wings flap), fish (tail swishes), fan (blades spin),
+  top (wobbles), clock (hands turn), kite and balloon (sway on the string), flower, tree, leaf (sway),
+  cat, dog, pig, owl (blink), the card sun (winks, rays turn), 10 feelings (happy, worried, scared
+  blink; sad: the tear runs down; tired: slow yawn; angry: little shake; excited: hop; calm: one slow
+  breath; sick: thermometer wiggles; silly: tongue wiggles).
+- Moves once when the picture appears and again when tapped; never loops; no sounds. Still in calm
+  mode and when the tablet's "remove animations" is on.
+- Preview sheets: `flutter test tool/moving_pics_preview_test.dart --update-goldens`.
+- The app reads all pictures in quietly after the first screen, so a new card shows its pictures at
+  once (before, they could appear about a second late the first time).
+- Checked on the emulator (Thai): birthday cake and Learning time topics as stickers, a card where the
+  car rolls and bounces when tapped. Calm mode and "remove animations" checked by tests only; the
+  feelings screen checked on the preview sheet, not on the emulator. Not checked: a real tablet or
+  phone (smoothness on a slow device).
+
 ## After launch
 
 Yesterday/tomorrow (CAL-5), what to wear (WX-2), first/then (DAY-3), several children (RW-3),
