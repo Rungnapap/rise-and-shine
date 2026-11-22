@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,7 +75,7 @@ Look topicLook(Topic topic, String lang) => switch (topic) {
 void learnSay(WidgetRef ref, BuildContext context, String text) {
   final s = ref.read(settingsProvider);
   if (!s.voiceOn || text.trim().isEmpty) return;
-  ref.read(speakerProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, learnFriend));
+  ref.read(speechProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, learnFriend));
 }
 
 class _BigBack extends StatelessWidget {
@@ -315,8 +314,14 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
   int _sparkle = 0;
   SunnyMove _move = SunnyMove.none;
   int _moveId = 0;
-  Timer? _next;
   bool _started = false;
+  final _waits = Waits();
+
+  @override
+  void dispose() {
+    _waits.cancel();
+    super.dispose();
+  }
 
   LearnCard get _card => _cards[_index];
   bool get _done => _index >= _cards.length;
@@ -330,12 +335,6 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
     _level = levelAllowed(s.learnLevel(widget.topic), full: ref.read(fullProvider));
     _cards = learnCards(widget.topic, _level, Localizations.localeOf(context).languageCode);
     WidgetsBinding.instance.addPostFrameCallback((_) => _ask());
-  }
-
-  @override
-  void dispose() {
-    _next?.cancel();
-    super.dispose();
   }
 
   String get _lang => Localizations.localeOf(context).languageCode;
@@ -371,7 +370,8 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
       _move = SunnyMove.cheer;
       _moveId++;
     });
-    _next = Timer(const Duration(milliseconds: 1400), _goNext);
+    // The next card once the word has been said in full.
+    afterVoice(context, _waits, _goNext, atLeast: const Duration(milliseconds: 1400));
   }
 
   void _goNext() {

@@ -68,7 +68,7 @@ class _WhoseTurnScreenState extends ConsumerState<WhoseTurnScreen> {
   void _say(String text) {
     final s = ref.read(settingsProvider);
     if (!s.voiceOn || text.isEmpty) return;
-    ref.read(speakerProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, null));
+    ref.read(speechProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, null));
   }
 
   @override

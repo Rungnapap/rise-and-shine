@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -23,6 +24,28 @@ class RecordingSpeaker implements Speaker {
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) async {
     said.add((text, languageCode));
     voices.add(voice);
+  }
+}
+
+/// A voice that takes its time, like Thai at the slow child voice: each
+/// sentence ends only when the test calls [finish].
+class SlowSpeaker extends RecordingSpeaker {
+  final _open = <Completer<void>>[];
+
+  @override
+  Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
+    super.say(text, languageCode, voice: voice);
+    final c = Completer<void>();
+    _open.add(c);
+    return c.future;
+  }
+
+  /// The voice finishes everything it was saying.
+  void finish() {
+    for (final c in _open) {
+      if (!c.isCompleted) c.complete();
+    }
+    _open.clear();
   }
 }
 
@@ -52,8 +75,9 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
   SharedPreferences? prefs,
   PurchaseStore? store,
   Set<MorningPart> parts = classicParts,
+  RecordingSpeaker? voice,
 }) async {
-  final speaker = RecordingSpeaker();
+  final speaker = voice ?? RecordingSpeaker();
   final sounds = SilentSoundPlayer();
   if (prefs == null) {
     SharedPreferences.setMockInitialValues({

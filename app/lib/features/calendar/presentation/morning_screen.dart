@@ -98,7 +98,8 @@ class MorningScreen extends ConsumerStatefulWidget {
   /// Back to "Whose turn is it?"; null when there is only one child.
   final VoidCallback? onNextChild;
 
-  /// How long a right answer stays on screen before the next step.
+  /// How long a right answer stays on screen at least before the next step.
+  /// The next step also waits until the voice has finished its sentence.
   static const nextStepDelay = Duration(milliseconds: 1800);
 
   @override
@@ -115,7 +116,11 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   Temperature? _temperature;
   Season? _season;
   List<Clothing> _clothes = const [];
-  Timer? _next;
+
+  /// Goes up when the morning starts again or the screen closes, so a waiting
+  /// "next step" is dropped.
+  int _gen = 0;
+  final _waits = Waits();
 
   SunnyMood _mood = SunnyMood.happy;
   SunnyMove _move = SunnyMove.none;
@@ -129,7 +134,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
 
   @override
   void dispose() {
-    _next?.cancel();
+    _gen++;
+    _waits.cancel();
     super.dispose();
   }
 
@@ -141,7 +147,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     if (!s.voiceOn || text.isEmpty) return;
     final stages = _stages();
     final speaking = friendFor(stages[_stage.clamp(0, stages.length - 1)].kind);
-    ref.read(speakerProvider).say(text, _lang, voice: voiceFor(s, speaking));
+    ref.read(speechProvider).say(text, _lang, voice: voiceFor(s, speaking));
   }
 
   /// A soft sound effect, when the grown-ups have sounds on.
@@ -421,10 +427,13 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         );
   }
 
-  /// Moves to the next stage after a short pause, so the child sees the result.
-  void _advanceSoon() {
-    _next = Timer(MorningScreen.nextStepDelay, () {
-      if (!mounted) return;
+  /// Moves to the next stage once the voice has finished and after a short
+  /// pause, so the child hears the whole sentence and sees the result.
+  Future<void> _advanceSoon() async {
+    final gen = _gen;
+    await ref.read(speechProvider).thenNext(_waits, atLeast: MorningScreen.nextStepDelay);
+    if (!mounted || gen != _gen) return;
+    {
       final stages = _stages();
       setState(() {
         _stage = (_stage + 1).clamp(0, stages.length - 1);
@@ -437,7 +446,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         _say('${_t.wellDone} ${_calendarSentence(stages)} ${_dayReport()}'.trim());
         _sunny(SunnyMove.dance);
       }
-    });
+    }
   }
 
   void _tryCard(String card, CalendarStep step) {
@@ -571,7 +580,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   }
 
   void _restart() {
-    _next?.cancel();
+    _gen++;
+    _waits.cancel();
     setState(() {
       _stage = 0;
       _placed = false;

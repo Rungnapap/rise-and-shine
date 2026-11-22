@@ -317,7 +317,7 @@ class GrownUpScreen extends ConsumerWidget {
                   c.setVoiceStyle(v);
                   // Let the adult hear the difference straight away.
                   ref
-                      .read(speakerProvider)
+                      .read(speechProvider)
                       .say(t.goodMorning, Localizations.localeOf(context).languageCode, voice: voiceOf(v));
                 },
                 child: Column(
@@ -344,7 +344,7 @@ class GrownUpScreen extends ConsumerWidget {
                         c.setAnimalVoices(v);
                         if (v) {
                           ref
-                              .read(speakerProvider)
+                              .read(speechProvider)
                               .say(
                                 t.goodMorning,
                                 Localizations.localeOf(context).languageCode,

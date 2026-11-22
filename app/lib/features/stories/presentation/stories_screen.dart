@@ -33,7 +33,7 @@ String themePicture(StoryTheme theme) => storiesOf(theme).first.picture;
 void storySay(WidgetRef ref, BuildContext context, String text) {
   final s = ref.read(settingsProvider);
   if (!s.voiceOn || text.trim().isEmpty) return;
-  ref.read(speakerProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, storyFriend));
+  ref.read(speechProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, storyFriend));
 }
 
 class _BigBack extends StatelessWidget {

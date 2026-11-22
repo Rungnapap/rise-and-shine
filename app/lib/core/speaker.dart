@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -20,6 +23,7 @@ class Voice {
 
 /// Says words aloud. Every word a child sees can be heard.
 abstract class Speaker {
+  /// Completes when the sentence has been said (or was cut off by the next one).
   Future<void> say(String text, String languageCode, {Voice voice});
 }
 
@@ -30,6 +34,13 @@ class TtsSpeaker implements Speaker {
   final _tts = FlutterTts();
   String? _language;
   Voice? _voice;
+  bool _awaitSet = false;
+
+  /// The longest a sentence may take before the app goes on anyway (in case the
+  /// tablet's voice never says it has finished): slow child voice, about 7
+  /// letters a second, plus 2 seconds.
+  static Duration longest(String text) =>
+      Duration(milliseconds: (2000 + text.length * 150).clamp(2000, 30000));
 
   @override
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) async {
@@ -44,7 +55,12 @@ class TtsSpeaker implements Speaker {
         await _tts.setSpeechRate(voice.rate);
         _voice = voice;
       }
-      await _tts.speak(text);
+      if (!_awaitSet) {
+        // speak() now waits until the sentence has been said.
+        await _tts.awaitSpeakCompletion(true);
+        _awaitSet = true;
+      }
+      await Future.any([_tts.speak(text), Future<void>.delayed(longest(text))]);
     } catch (_) {
       // No voice installed: the app still works without sound.
     }
@@ -59,5 +75,77 @@ class SilentSpeaker implements Speaker {
 
 final speakerProvider = Provider<Speaker>((ref) => SilentSpeaker());
 
+/// The app's voice, remembering the latest sentence, so a screen can wait
+/// until the voice has finished before it moves on (owner's phone test
+/// 2026-11-22: Thai at the slow child voice was cut off by the next page).
+class Speech {
+  Speech(this._speaker);
+  final Speaker _speaker;
+  Future<void> _last = Future<void>.value();
+
+  /// Pause after the voice has finished, before the next page.
+  static const pauseAfter = Duration(milliseconds: 500);
+
+  Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
+    final f = _speaker.say(text, languageCode, voice: voice).catchError((Object _) {});
+    _last = f;
+    return f;
+  }
+
+  /// Completes when nothing is being said (also after sentences started while waiting).
+  Future<void> quiet() async {
+    Future<void> f;
+    do {
+      f = _last;
+      await f;
+    } while (!identical(f, _last));
+  }
+
+  /// Completes when the voice has finished plus [pause], and at least
+  /// [atLeast] from now. With the voice off this is just [atLeast].
+  /// The pauses are [waits]' timers, so a screen that closes can drop them.
+  Future<void> thenNext(Waits waits, {required Duration atLeast, Duration pause = pauseAfter}) => Future.wait([
+    quiet().then((_) => waits.wait(pause)),
+    waits.wait(atLeast),
+  ]);
+}
+
+/// A screen's pauses. [cancel] when the screen closes: what was waiting is dropped.
+class Waits {
+  final _timers = <Timer>{};
+
+  Future<void> wait(Duration d) {
+    final done = Completer<void>();
+    late final Timer timer;
+    timer = Timer(d, () {
+      _timers.remove(timer);
+      done.complete();
+    });
+    _timers.add(timer);
+    return done.future;
+  }
+
+  void cancel() {
+    for (final t in _timers) {
+      t.cancel();
+    }
+    _timers.clear();
+  }
+}
+
+final speechProvider = Provider<Speech>((ref) => Speech(ref.watch(speakerProvider)));
+
 /// Today's date. Tests set a fixed day.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Runs [then] once the voice has finished its sentence and at least
+/// [atLeast] has passed, if the widget of [context] is still on screen.
+Future<void> afterVoice(
+  BuildContext context,
+  Waits waits,
+  VoidCallback then, {
+  Duration atLeast = const Duration(milliseconds: 1100),
+}) async {
+  await ProviderScope.containerOf(context, listen: false).read(speechProvider).thenNext(waits, atLeast: atLeast);
+  if (context.mounted) then();
+}

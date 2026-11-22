@@ -618,30 +618,36 @@ class _CountDays extends StatefulWidget {
 class _CountDaysState extends State<_CountDays> {
   late final int _n = schoolDaysSoFar(widget.today);
   int _shown = 0;
-  Timer? _timer;
+  bool _counting = false;
+  final _waits = Waits();
+
+  @override
+  void dispose() {
+    _waits.cancel();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_timer != null || _shown > 0) return;
+    if (_counting || _shown > 0) return;
     if (widget.still || MediaQuery.disableAnimationsOf(context)) {
       _shown = _n;
     } else {
-      _timer = Timer.periodic(const Duration(milliseconds: 650), (timer) {
-        if (!mounted || _shown >= _n) {
-          timer.cancel();
-          return;
-        }
-        setState(() => _shown++);
-        widget.onSay('$_shown');
-      });
+      _counting = true;
+      _count();
     }
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+  /// One dot at a time, each number said in full before the next one.
+  Future<void> _count() async {
+    final speech = ProviderScope.containerOf(context, listen: false).read(speechProvider);
+    while (mounted && _shown < _n) {
+      await speech.thenNext(_waits, atLeast: const Duration(milliseconds: 650), pause: Duration.zero);
+      if (!mounted) return;
+      setState(() => _shown++);
+      widget.onSay('$_shown');
+    }
   }
 
   @override

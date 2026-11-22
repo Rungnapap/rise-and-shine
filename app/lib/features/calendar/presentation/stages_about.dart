@@ -417,11 +417,11 @@ class _QuizStage extends StatefulWidget {
 class _QuizStageState extends State<_QuizStage> {
   int _i = 0;
   bool _placed = false;
-  Timer? _next;
+  final _waits = Waits();
 
   @override
   void dispose() {
-    _next?.cancel();
+    _waits.cancel();
     super.dispose();
   }
 
@@ -436,14 +436,12 @@ class _QuizStageState extends State<_QuizStage> {
     final last = _i == widget.questions.length - 1;
     widget.onRight(last ? widget.finalSay : q.say, last: last);
     if (!last) {
-      // A moment to see the right card in its box, then the next question.
-      _next = Timer(const Duration(milliseconds: 1100), () {
-        if (mounted) {
-          setState(() {
-            _i++;
-            _placed = false;
-          });
-        }
+      // A moment to see the right card in its box and hear it, then the next question.
+      afterVoice(context, _waits, () {
+        setState(() {
+          _i++;
+          _placed = false;
+        });
       });
     }
   }
@@ -499,15 +497,15 @@ class _WayHomeStage extends StatefulWidget {
 class _WayHomeStageState extends State<_WayHomeStage> {
   bool _wayDone = false;
   bool _busNow = false;
-  Timer? _next;
-
-  bool get _withBus => widget.way == WayHome.bus && widget.bus.isNotEmpty;
+  final _waits = Waits();
 
   @override
   void dispose() {
-    _next?.cancel();
+    _waits.cancel();
     super.dispose();
   }
+
+  bool get _withBus => widget.way == WayHome.bus && widget.bus.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
@@ -544,9 +542,7 @@ class _WayHomeStageState extends State<_WayHomeStage> {
           setState(() => _wayDone = true);
           widget.onRight(homeSentence(t, w), last: !_withBus);
           if (_withBus) {
-            _next = Timer(const Duration(milliseconds: 1100), () {
-              if (mounted) setState(() => _busNow = true);
-            });
+            afterVoice(context, _waits, () => setState(() => _busNow = true));
           }
         },
       ),

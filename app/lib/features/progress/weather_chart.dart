@@ -46,7 +46,7 @@ class WeatherChartScreen extends ConsumerWidget {
 
     void say(String text) {
       if (!settings.voiceOn) return;
-      ref.read(speakerProvider).say(text, lang, voice: voiceFor(settings, Friend.duck));
+      ref.read(speechProvider).say(text, lang, voice: voiceFor(settings, Friend.duck));
     }
 
     final summary = top.isEmpty ? t.chartEmpty : t.chartMost(weatherWord(t, top.first));

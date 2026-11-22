@@ -31,7 +31,7 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
     final s = ref.read(settingsProvider);
     if (!s.voiceOn) return;
     // My day belongs to the puppy (the school day).
-    ref.read(speakerProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, Friend.puppy));
+    ref.read(speechProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, Friend.puppy));
   }
 
   void _done(int index, Activity a) {
