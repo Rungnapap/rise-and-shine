@@ -11,10 +11,6 @@ class Pic extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    'assets/pics/$name.svg',
-    width: size,
-    height: size,
-    excludeFromSemantics: true,
-  );
+  Widget build(BuildContext context) =>
+      SvgPicture.asset('assets/pics/$name.svg', width: size, height: size, excludeFromSemantics: true);
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/pics.dart';
 import '../domain/weather_feelings.dart';
+import 'moving_weather.dart';
 import 'sunny.dart';
 
 String weatherWord(AppLocalizations t, Weather w) => switch (w) {
@@ -46,8 +47,11 @@ String weatherPic(Weather w) => switch (w) {
   _ => w.name,
 };
 
-/// The binder's weather picture.
+/// The binder's weather picture, still.
 Widget weatherPicture(Weather w, double size) => Pic(weatherPic(w), size: size);
+
+/// The binder's weather picture, gently moving (still in calm mode).
+Widget movingWeatherPicture(Weather w, double size) => MovingWeather(weather: w, size: size, pic: weatherPic(w));
 
 /// The binder's feelings face.
 Widget feelingPicture(Feeling f, double size) => Pic(f.name, size: size);

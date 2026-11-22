@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
+import '../../../app/voices.dart';
+import '../../friends/friends.dart';
 import '../../../core/speaker.dart';
 import '../../calendar/presentation/sunny.dart';
 import '../data/my_day_state.dart';
@@ -26,7 +28,8 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
   void _say(String text) {
     final s = ref.read(settingsProvider);
     if (!s.voiceOn) return;
-    ref.read(speakerProvider).say(text, Localizations.localeOf(context).languageCode, child: s.childVoice);
+    // My day belongs to the puppy (the school day).
+    ref.read(speakerProvider).say(text, Localizations.localeOf(context).languageCode, voice: voiceFor(s, Friend.puppy));
   }
 
   void _done(int index, Activity a) {

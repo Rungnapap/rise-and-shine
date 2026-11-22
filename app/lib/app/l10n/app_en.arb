@@ -84,7 +84,11 @@
   "level2": "Level 2: Choose",
   "level3": "Level 3: Trace & Write",
   "calmMode": "Calm mode: Sunny stays still",
-  "childVoice": "Child-like voice (Sunny's voice)",
+  "voiceSunny": "Sunny's voice (child-like)",
+  "voiceLittleOne": "Little one (higher and slower)",
+  "voiceTeacher": "Teacher (normal voice)",
+  "animalVoices": "Each animal friend has its own voice",
+  "soundEffects": "Soft sound effects",
   "back": "Back",
 
   "lockTitle": "Grown-ups only",

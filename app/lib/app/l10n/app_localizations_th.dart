@@ -224,7 +224,19 @@ class AppLocalizationsTh extends AppLocalizations {
   String get calmMode => 'โหมดสงบ: ซันนี่อยู่นิ่ง ๆ';
 
   @override
-  String get childVoice => 'เสียงเด็ก (เสียงของซันนี่)';
+  String get voiceSunny => 'เสียงซันนี่ (เสียงเด็ก)';
+
+  @override
+  String get voiceLittleOne => 'เสียงน้องเล็ก (สูงและช้า)';
+
+  @override
+  String get voiceTeacher => 'เสียงคุณครู (เสียงปกติ)';
+
+  @override
+  String get animalVoices => 'เพื่อนสัตว์แต่ละตัวมีเสียงของตัวเอง';
+
+  @override
+  String get soundEffects => 'เสียงประกอบเบา ๆ';
 
   @override
   String get back => 'กลับ';
@@ -295,8 +307,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fullTitle => 'เวอร์ชันเต็ม';
 
   @override
-  String get fullPitch =>
-      'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
+  String get fullPitch => 'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
 
   @override
   String get fullFeature1 => 'ครบ 3 ระดับ: จับคู่ เลือก ลากเส้นและเขียน';

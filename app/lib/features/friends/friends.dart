@@ -121,9 +121,7 @@ class _AnimalFriendState extends State<AnimalFriend> with TickerProviderStateMix
     final picture = Stack(
       children: [
         Pic('animal-${widget.friend.name}', size: widget.size),
-        Positioned.fill(
-          child: CustomPaint(painter: _BlinkPainter(_eyes[widget.friend]!, _blink)),
-        ),
+        Positioned.fill(child: CustomPaint(painter: _BlinkPainter(_eyes[widget.friend]!, _blink))),
       ],
     );
     return ExcludeSemantics(
@@ -223,11 +221,8 @@ class FriendSwitcher extends StatelessWidget {
       duration: Duration(milliseconds: calm ? 0 : 500),
       switchInCurve: Curves.elasticOut,
       switchOutCurve: Curves.easeIn,
-      transitionBuilder: (child, animation) => ScaleTransition(
-        scale: animation,
-        alignment: Alignment.bottomCenter,
-        child: child,
-      ),
+      transitionBuilder: (child, animation) =>
+          ScaleTransition(scale: animation, alignment: Alignment.bottomCenter, child: child),
       child: child,
     );
   }

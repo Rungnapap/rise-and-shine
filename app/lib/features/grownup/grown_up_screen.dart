@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/settings.dart';
 import '../../app/tokens.dart';
+import '../../app/voices.dart';
 import '../../core/speaker.dart';
 import '../calendar/domain/calendar_steps.dart';
+import '../friends/friends.dart';
 import '../myday/presentation/schedule_editor.dart';
 import '../progress/progress_screen.dart';
 import '../unlock/store.dart';
@@ -123,18 +125,56 @@ class GrownUpScreen extends ConsumerWidget {
 
               heading(t.voiceTitle),
               SwitchListTile(value: s.voiceOn, onChanged: c.setVoiceOn, title: Text(t.voiceOn)),
+              RadioGroup<VoiceStyle>(
+                groupValue: s.voiceStyle,
+                onChanged: (v) {
+                  if (v == null || !s.voiceOn) return;
+                  c.setVoiceStyle(v);
+                  // Let the adult hear the difference straight away.
+                  ref
+                      .read(speakerProvider)
+                      .say(t.goodMorning, Localizations.localeOf(context).languageCode, voice: voiceOf(v));
+                },
+                child: Column(
+                  children: [
+                    for (final v in VoiceStyle.values)
+                      RadioListTile<VoiceStyle>(
+                        key: ValueKey('voice-${v.name}'),
+                        value: v,
+                        enabled: s.voiceOn,
+                        title: Text(switch (v) {
+                          VoiceStyle.sunny => t.voiceSunny,
+                          VoiceStyle.littleOne => t.voiceLittleOne,
+                          VoiceStyle.teacher => t.voiceTeacher,
+                        }),
+                      ),
+                  ],
+                ),
+              ),
               SwitchListTile(
-                value: s.childVoice,
+                key: const ValueKey('animal-voices'),
+                value: s.animalVoices,
                 onChanged: s.voiceOn
                     ? (v) {
-                        c.setChildVoice(v);
-                        // Let the adult hear the difference straight away.
-                        ref
-                            .read(speakerProvider)
-                            .say(t.goodMorning, Localizations.localeOf(context).languageCode, child: v);
+                        c.setAnimalVoices(v);
+                        if (v) {
+                          ref
+                              .read(speakerProvider)
+                              .say(
+                                t.goodMorning,
+                                Localizations.localeOf(context).languageCode,
+                                voice: friendVoice(Friend.duck),
+                              );
+                        }
                       }
                     : null,
-                title: Text(t.childVoice),
+                title: Text(t.animalVoices),
+              ),
+              SwitchListTile(
+                key: const ValueKey('sounds'),
+                value: s.sounds,
+                onChanged: c.setSounds,
+                title: Text(t.soundEffects),
               ),
               SwitchListTile(value: s.calm, onChanged: c.setCalm, title: Text(t.calmMode)),
 

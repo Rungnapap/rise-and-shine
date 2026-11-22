@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/storage.dart';
 import '../features/calendar/domain/calendar_steps.dart';
 import '../features/myday/domain/activities.dart';
+import 'voices.dart';
 
 /// The parts of the morning a grown-up can switch on or off (ST-2).
 enum MorningPart { day, date, month, year, weather, feeling, myDay }
@@ -25,7 +26,9 @@ class AppSettings {
     this.levels = const {},
     this.parts = const {...MorningPart.values},
     this.calm = false,
-    this.childVoice = true,
+    this.voiceStyle = VoiceStyle.sunny,
+    this.animalVoices = true,
+    this.sounds = true,
     this.voiceOn = true,
     this.schedule = defaultSchedule,
   });
@@ -45,8 +48,14 @@ class AppSettings {
   /// Calm mode: Sunny stays still (SU-3).
   final bool calm;
 
-  /// A higher, child-like voice (on by default; the owner asked for children's voices).
-  final bool childVoice;
+  /// How the voice sounds (child-like by default; the owner asked for children's voices).
+  final VoiceStyle voiceStyle;
+
+  /// Each animal friend speaks in its own voice.
+  final bool animalVoices;
+
+  /// Soft sound effects (pop, chime, cheer).
+  final bool sounds;
 
   /// Read words aloud at all.
   final bool voiceOn;
@@ -68,7 +77,9 @@ class AppSettings {
     Map<CalendarPart, Level>? levels,
     Set<MorningPart>? parts,
     bool? calm,
-    bool? childVoice,
+    VoiceStyle? voiceStyle,
+    bool? animalVoices,
+    bool? sounds,
     bool? voiceOn,
     List<Activity>? schedule,
   }) => AppSettings(
@@ -77,7 +88,9 @@ class AppSettings {
     levels: levels ?? this.levels,
     parts: parts ?? this.parts,
     calm: calm ?? this.calm,
-    childVoice: childVoice ?? this.childVoice,
+    voiceStyle: voiceStyle ?? this.voiceStyle,
+    animalVoices: animalVoices ?? this.animalVoices,
+    sounds: sounds ?? this.sounds,
     voiceOn: voiceOn ?? this.voiceOn,
     schedule: schedule ?? this.schedule,
   );
@@ -88,7 +101,9 @@ class AppSettings {
     'levels': {for (final e in levels.entries) e.key.name: e.value.name},
     'parts': [for (final p in parts) p.name],
     'calm': calm,
-    'childVoice': childVoice,
+    'voiceStyle': voiceStyle.name,
+    'animalVoices': animalVoices,
+    'sounds': sounds,
     'voiceOn': voiceOn,
     'schedule': [for (final a in schedule) a.name],
   };
@@ -111,7 +126,12 @@ class AppSettings {
       levels: levels,
       parts: parts.isEmpty ? const {...MorningPart.values} : parts,
       calm: j['calm'] as bool? ?? false,
-      childVoice: j['childVoice'] as bool? ?? true,
+      // Older apps saved only childVoice: off meant the normal voice.
+      voiceStyle:
+          byName(VoiceStyle.values, j['voiceStyle']) ??
+          (j['childVoice'] == false ? VoiceStyle.teacher : VoiceStyle.sunny),
+      animalVoices: j['animalVoices'] as bool? ?? true,
+      sounds: j['sounds'] as bool? ?? true,
       voiceOn: j['voiceOn'] as bool? ?? true,
       schedule: j.containsKey('schedule') ? schedule : defaultSchedule,
     );
@@ -140,7 +160,9 @@ class SettingsController extends Notifier<AppSettings> {
   void setLocale(Locale? locale) => _set(state.copyWith(locale: () => locale));
   void setBuddhistYear(bool value) => _set(state.copyWith(buddhistYear: value));
   void setCalm(bool value) => _set(state.copyWith(calm: value));
-  void setChildVoice(bool value) => _set(state.copyWith(childVoice: value));
+  void setVoiceStyle(VoiceStyle value) => _set(state.copyWith(voiceStyle: value));
+  void setAnimalVoices(bool value) => _set(state.copyWith(animalVoices: value));
+  void setSounds(bool value) => _set(state.copyWith(sounds: value));
   void setVoiceOn(bool value) => _set(state.copyWith(voiceOn: value));
   void setSchedule(List<Activity> value) => _set(state.copyWith(schedule: List.unmodifiable(value)));
 

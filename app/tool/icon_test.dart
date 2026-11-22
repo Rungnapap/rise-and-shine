@@ -20,7 +20,10 @@ void main() {
           child: Container(
             color: RiseColors.sky,
             alignment: Alignment.center,
-            child: CustomPaint(size: const Size.square(1000), painter: SunnyPainter(mood: SunnyMood.happy)),
+            child: CustomPaint(
+              size: const Size.square(1000),
+              painter: SunnyPainter(mood: SunnyMood.happy),
+            ),
           ),
         ),
       ),

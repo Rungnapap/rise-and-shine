@@ -81,9 +81,7 @@ class ProgressScreen extends ConsumerWidget {
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                ExcludeSemantics(
-                                  child: feelingPicture(r.feeling!, 28),
-                                ),
+                                ExcludeSemantics(child: feelingPicture(r.feeling!, 28)),
                                 const SizedBox(width: 4),
                                 Text(feelingWord(t, r.feeling!)),
                               ],

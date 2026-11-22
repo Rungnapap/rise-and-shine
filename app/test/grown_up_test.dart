@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:rise_and_shine/app/settings.dart';
+import 'package:rise_and_shine/app/voices.dart';
+import 'package:rise_and_shine/features/friends/friends.dart';
 import 'package:rise_and_shine/features/unlock/store.dart';
 
 import 'helpers.dart';
@@ -91,23 +94,37 @@ void main() {
       await next(tester);
     });
 
-    testWidgets('the child-like voice is on by default and can be switched off', (tester) async {
+    testWidgets('each animal friend speaks in its own voice', (tester) async {
       final app = await startApp(tester);
       await tester.tap(card('Monday'));
       await tester.pump();
-      expect(app.speaker.childVoice, everyElement(isTrue));
+      expect(app.speaker.voices.last, friendVoice(Friend.owl));
       await next(tester);
+      await calendarLevel1(tester, from: 1);
+      await tester.tap(pick('sunny'));
+      await tester.pump();
+      expect(app.speaker.voices.last, friendVoice(Friend.duck));
+      await next(tester);
+    });
 
+    testWidgets('a grown-up can choose a voice style instead of animal voices', (tester) async {
+      final app = await startApp(tester);
       await openGrownUps(tester);
-      await tapVisible(tester, find.text("Child-like voice (Sunny's voice)"));
+      await tapVisible(tester, find.byKey(const ValueKey('animal-voices')));
+      await tapVisible(tester, find.byKey(const ValueKey('voice-littleOne')));
       expect(app.speaker.said.last.$1, 'Good morning!', reason: 'the adult hears the new voice at once');
-      expect(app.speaker.childVoice.last, isFalse);
+      expect(app.speaker.voices.last, voiceOf(VoiceStyle.littleOne));
       await closeGrownUps(tester);
 
-      await tester.tap(card('23'));
+      await tester.tap(card('Monday'));
       await tester.pump();
-      expect(app.speaker.childVoice.last, isFalse);
+      expect(app.speaker.voices.last, voiceOf(VoiceStyle.littleOne));
       await next(tester);
+    });
+
+    test('an older app\'s "child voice off" becomes the teacher voice', () {
+      expect(AppSettings.fromJson({'childVoice': false}).voiceStyle, VoiceStyle.teacher);
+      expect(AppSettings.fromJson({}).voiceStyle, VoiceStyle.sunny);
     });
 
     testWidgets('a grown-up can switch to Thai and to the common-era year', (tester) async {

@@ -13,12 +13,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Remembers everything the app said.
 class RecordingSpeaker implements Speaker {
   final said = <(String, String)>[];
-  final childVoice = <bool>[];
+  final voices = <Voice>[];
 
   @override
-  Future<void> say(String text, String languageCode, {bool child = true}) async {
+  Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) async {
     said.add((text, languageCode));
-    childVoice.add(child);
+    voices.add(voice);
   }
 }
 
@@ -146,8 +146,8 @@ Future<void> trace(WidgetTester tester, String text) async {
   }
 }
 
-Future<void> calendarLevel1(WidgetTester tester) async {
-  for (final word in ['Monday', '23', 'November', '2026']) {
+Future<void> calendarLevel1(WidgetTester tester, {int from = 0}) async {
+  for (final word in ['Monday', '23', 'November', '2026'].skip(from)) {
     await tapAndNext(tester, card(word));
   }
 }

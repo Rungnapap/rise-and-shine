@@ -224,7 +224,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calmMode => 'Calm mode: Sunny stays still';
 
   @override
-  String get childVoice => 'Child-like voice (Sunny\'s voice)';
+  String get voiceSunny => 'Sunny\'s voice (child-like)';
+
+  @override
+  String get voiceLittleOne => 'Little one (higher and slower)';
+
+  @override
+  String get voiceTeacher => 'Teacher (normal voice)';
+
+  @override
+  String get animalVoices => 'Each animal friend has its own voice';
+
+  @override
+  String get soundEffects => 'Soft sound effects';
 
   @override
   String get back => 'Back';
@@ -296,8 +308,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullTitle => 'Full version';
 
   @override
-  String get fullPitch =>
-      'Unlock all 3 levels, feelings, My day and progress with one payment.';
+  String get fullPitch => 'Unlock all 3 levels, feelings, My day and progress with one payment.';
 
   @override
   String get fullFeature1 => 'All 3 levels: Match, Choose, Trace & Write';

@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 class RiseColors {
   static const sky = Color(0xFFFFF8EC);
   static const paper = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF1B2A4A);
+
+  /// Warm dark brown, the binder's outline colour (softer than black).
+  static const ink = Color(0xFF3B3330);
   static const muted = Color(0xFF6B7690);
   static const sun = Color(0xFFFFB627);
   static const sunSoft = Color(0xFFFFF1CC);
@@ -26,6 +28,9 @@ class RiseSizes {
 ThemeData buildTheme() {
   return ThemeData(
     useMaterial3: true,
+    // The binder's friendly handwriting font (SIL OFL). Thai letters use the
+    // tablet's own Thai font.
+    fontFamily: 'Playpen Sans',
     colorScheme: ColorScheme.fromSeed(
       seedColor: RiseColors.blue,
       surface: RiseColors.sky,

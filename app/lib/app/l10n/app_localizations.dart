@@ -62,8 +62,7 @@ import 'app_localizations_th.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('th'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('th')];
 
   /// No description provided for @appTitle.
   ///
@@ -494,11 +488,35 @@ abstract class AppLocalizations {
   /// **'Calm mode: Sunny stays still'**
   String get calmMode;
 
-  /// No description provided for @childVoice.
+  /// No description provided for @voiceSunny.
   ///
   /// In en, this message translates to:
-  /// **'Child-like voice (Sunny\'s voice)'**
-  String get childVoice;
+  /// **'Sunny\'s voice (child-like)'**
+  String get voiceSunny;
+
+  /// No description provided for @voiceLittleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Little one (higher and slower)'**
+  String get voiceLittleOne;
+
+  /// No description provided for @voiceTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher (normal voice)'**
+  String get voiceTeacher;
+
+  /// No description provided for @animalVoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Each animal friend has its own voice'**
+  String get animalVoices;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft sound effects'**
+  String get soundEffects;
 
   /// No description provided for @back.
   ///
@@ -1041,8 +1059,7 @@ abstract class AppLocalizations {
   String get actChange;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1051,8 +1068,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'th'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'th'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

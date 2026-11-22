@@ -9,22 +9,28 @@ void main() {
     tester.view.physicalSize = const Size(1200, 340);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color(0xFFFFF8EC),
-        body: Column(
-          children: [
-            Row(children: [
-              for (final m in SunnyMood.values.take(4)) Expanded(child: Sunny(size: 150, mood: m, still: true)),
-            ]),
-            Row(children: [
-              for (final m in SunnyMood.values.skip(4)) Expanded(child: Sunny(size: 150, mood: m, still: true)),
-            ]),
-          ],
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          backgroundColor: const Color(0xFFFFF8EC),
+          body: Column(
+            children: [
+              Row(
+                children: [
+                  for (final m in SunnyMood.values.take(4)) Expanded(child: Sunny(size: 150, mood: m, still: true)),
+                ],
+              ),
+              Row(
+                children: [
+                  for (final m in SunnyMood.values.skip(4)) Expanded(child: Sunny(size: 150, mood: m, still: true)),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
-    ));
+    );
     await expectLater(find.byType(Scaffold), matchesGoldenFile('screens/sunny_faces.png'));
   });
 }

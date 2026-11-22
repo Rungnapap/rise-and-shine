@@ -5,9 +5,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/cute.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
+import '../../../app/voices.dart';
 import '../../../core/speaker.dart';
 import '../../../core/storage.dart';
 import '../../friends/friends.dart';
@@ -89,13 +91,18 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   void _say(String text) {
     final s = ref.read(settingsProvider);
     if (!s.voiceOn || text.isEmpty) return;
-    ref.read(speakerProvider).say(text, _lang, child: s.childVoice);
+    final stages = _stages();
+    final speaking = friendFor(stages[_stage.clamp(0, stages.length - 1)].kind);
+    ref.read(speakerProvider).say(text, _lang, voice: voiceFor(s, speaking));
   }
 
+  /// Sunny and the friend play [move]; a right answer also bursts sparkles.
   void _sunny(SunnyMove move) => setState(() {
     _move = move;
     _moveId++;
+    if (move == SunnyMove.cheer || move == SunnyMove.dance) _sparkle++;
   });
+  int _sparkle = 0;
 
   void _greet() {
     if (!mounted) return;
@@ -304,117 +311,146 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     };
 
     return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final wide = box.maxWidth >= 720;
-            final friend = friendFor(stage.kind);
-            final sunny = Sunny(
-              key: const ValueKey('sunny'),
-              size: wide ? (friend == null ? 150 : 96) : 52,
-              mood: _mood,
-              move: _move,
-              moveId: _moveId,
-              still: settings.calm,
-            );
-            // The part's animal friend hops in; Sunny stays as the host.
-            Widget buddy(double size) => FriendSwitcher(
-              still: settings.calm,
-              child: friend == null
-                  ? SizedBox(key: const ValueKey('no-friend'), width: size)
-                  : AnimalFriend(
-                      key: ValueKey('friend-${friend.name}'),
-                      friend: friend,
-                      size: size,
-                      move: _move,
-                      moveId: _moveId,
-                      still: settings.calm,
-                    ),
-            );
-            final Widget content = switch (stage.kind) {
-              StageKind.calendar => _CalendarStepView(
-                key: ValueKey('step-$_stage-${stage.step!.mode.name}'),
-                step: stage.step!,
-                prompt: _prompt(stage.step!.part),
-                placed: _placed,
-                hints: _hints,
-                onTry: (card) => _tryCard(card, stage.step!),
-                onSay: _say,
-              ),
-              StageKind.weather => _PickStage<Weather>(
-                key: const ValueKey('weather'),
-                prompt: t.weatherPrompt,
-                onSay: _say,
-                grid: PickGrid<Weather>(
-                  items: Weather.values,
-                  word: (w) => weatherWord(t, w),
-                  picture: weatherPicture,
-                  selected: _weather,
-                  onPick: _pickWeather,
-                ),
-              ),
-              StageKind.feeling => _PickStage<Feeling>(
-                key: const ValueKey('feeling'),
-                prompt: t.feelPrompt,
-                onSay: _say,
-                grid: PickGrid<Feeling>(
-                  items: Feeling.values,
-                  word: (f) => feelingWord(t, f),
-                  picture: feelingPicture,
-                  selected: _feeling,
-                  onPick: _pickFeeling,
-                ),
-              ),
-              StageKind.myDay => _MyDayStage(
-                schedule: settings.schedule,
-                placed: _placed,
-                onSay: _say,
-                onReady: _ready,
-              ),
-              StageKind.finish => _FinishView(
-                calendar: _calendarSentence(stages),
-                weather: _weather,
-                feeling: _feeling,
-                showStar: !wide,
+      body: MorningSky(
+        still: settings.calm,
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final wide = box.maxWidth >= 720;
+              // A tall phone held upright: Sunny and the friend stand on the hills.
+              final tall = !wide && box.maxHeight >= 700;
+              final friend = friendFor(stage.kind);
+              final sunny = Sunny(
+                key: const ValueKey('sunny'),
+                size: wide ? (friend == null ? 150 : 96) : (tall ? 84 : 52),
+                mood: _mood,
+                move: _move,
                 moveId: _moveId,
                 still: settings.calm,
-                onSay: _say,
-                onRestart: _restart,
-                onMyDay: hasMyDay ? _openMyDay : null,
-              ),
-            };
-            return Column(
-              children: [
-                _TopBar(
-                  stage: _stage,
-                  names: [for (final st in stages) name(st)],
-                  icons: [for (final st in stages) icon(st)],
-                  leading: wide ? null : (friend == null ? sunny : buddy(52)),
+              );
+              // The part's animal friend hops in; Sunny stays as the host.
+              Widget buddy(double size) => FriendSwitcher(
+                still: settings.calm,
+                child: friend == null
+                    ? SizedBox(key: const ValueKey('no-friend'), width: size)
+                    : AnimalFriend(
+                        key: ValueKey('friend-${friend.name}'),
+                        friend: friend,
+                        size: size,
+                        move: _move,
+                        moveId: _moveId,
+                        still: settings.calm,
+                      ),
+              );
+              final Widget content = switch (stage.kind) {
+                StageKind.calendar => _CalendarStepView(
+                  key: ValueKey('step-$_stage-${stage.step!.mode.name}'),
+                  step: stage.step!,
+                  prompt: _prompt(stage.step!.part),
+                  placed: _placed,
+                  hints: _hints,
+                  onTry: (card) => _tryCard(card, stage.step!),
+                  onSay: _say,
+                ),
+                StageKind.weather => _PickStage<Weather>(
+                  key: const ValueKey('weather'),
+                  prompt: t.weatherPrompt,
+                  onSay: _say,
+                  grid: PickGrid<Weather>(
+                    items: Weather.values,
+                    word: (w) => weatherWord(t, w),
+                    picture: movingWeatherPicture,
+                    selected: _weather,
+                    onPick: _pickWeather,
+                  ),
+                ),
+                StageKind.feeling => _PickStage<Feeling>(
+                  key: const ValueKey('feeling'),
+                  prompt: t.feelPrompt,
+                  onSay: _say,
+                  grid: PickGrid<Feeling>(
+                    items: Feeling.values,
+                    word: (f) => feelingWord(t, f),
+                    picture: feelingPicture,
+                    selected: _feeling,
+                    onPick: _pickFeeling,
+                  ),
+                ),
+                StageKind.myDay => _MyDayStage(
+                  schedule: settings.schedule,
+                  placed: _placed,
+                  onSay: _say,
+                  onReady: _ready,
+                ),
+                StageKind.finish => _FinishView(
+                  calendar: _calendarSentence(stages),
+                  weather: _weather,
+                  feeling: _feeling,
+                  showStar: !wide,
+                  moveId: _moveId,
+                  still: settings.calm,
+                  onSay: _say,
+                  onRestart: _restart,
                   onMyDay: hasMyDay ? _openMyDay : null,
-                  onOpenSettings: _openGrownUps,
                 ),
-                Expanded(
-                  child: wide
-                      ? Row(
-                          children: [
-                            SizedBox(
-                              width: 180,
-                              child: Align(
-                                alignment: const Alignment(0, 0.5),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [sunny, if (friend != null) buddy(min(150, box.maxHeight * 0.3))],
-                                ),
-                              ),
-                            ),
-                            Expanded(child: content),
-                          ],
-                        )
-                      : content,
-                ),
-              ],
-            );
-          },
+              };
+              return Column(
+                children: [
+                  _TopBar(
+                    stage: _stage,
+                    names: [for (final st in stages) name(st)],
+                    icons: [for (final st in stages) icon(st)],
+                    // Phones: no room for the name next to the dots.
+                    leading: wide ? null : (tall ? const SizedBox.shrink() : (friend == null ? sunny : buddy(52))),
+                    onMyDay: hasMyDay ? _openMyDay : null,
+                    onOpenSettings: _openGrownUps,
+                  ),
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: wide
+                              ? Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 180,
+                                      child: Align(
+                                        alignment: const Alignment(0, 0.5),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [sunny, if (friend != null) buddy(min(150, box.maxHeight * 0.3))],
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(child: content),
+                                  ],
+                                )
+                              : tall
+                              ? Column(
+                                  children: [
+                                    Expanded(child: content),
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 12),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        children: [sunny, const SizedBox(width: 16), buddy(104)],
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : content,
+                        ),
+                        Positioned.fill(
+                          child: Sparkles(trigger: _sparkle, still: settings.calm),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
@@ -1009,7 +1045,7 @@ class _FinishView extends StatelessWidget {
               runSpacing: 6,
               children: [
                 if (weather != null) ...[
-                  ExcludeSemantics(child: weatherPicture(weather!, 44)),
+                  ExcludeSemantics(child: movingWeatherPicture(weather!, 52)),
                   Text(report.first, style: sentenceStyle),
                 ],
                 if (feeling != null) ...[
