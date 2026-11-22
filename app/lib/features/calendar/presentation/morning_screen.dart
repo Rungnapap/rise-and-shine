@@ -4,16 +4,20 @@ import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../../app/cute.dart';
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/pics.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
 import '../../../app/voices.dart';
 import '../../../core/sounds.dart';
 import '../../../core/speaker.dart';
 import '../../../core/storage.dart';
+import '../../about/domain/about.dart';
+import '../../about/presentation/about_words.dart';
+import '../../children/children.dart';
 import '../../friends/friends.dart';
 import '../../grownup/grown_up_screen.dart';
 import '../../grownup/lock.dart';
@@ -32,11 +36,22 @@ import 'sunny.dart';
 import 'trace_view.dart';
 import 'words.dart';
 
+part 'stages_about.dart';
 part 'stages_calendar.dart';
 part 'stages_today.dart';
 
 /// The kinds of stage in the morning, in order.
 enum StageKind {
+  // Milestone 8: About me (bunny) and My school (puppy) come first.
+  party,
+  name,
+  birthday,
+  phone,
+  address,
+  school,
+  grade,
+  teachers,
+  wayHome,
   calendar,
   week,
   yesterday,
@@ -56,6 +71,8 @@ enum StageKind {
 /// The binder's animal friend for each part (owl = calendar, duck = weather,
 /// bear = feelings, puppy = the school day). The finish belongs to Sunny.
 Friend? friendFor(StageKind kind) => switch (kind) {
+  StageKind.party || StageKind.name || StageKind.birthday || StageKind.phone || StageKind.address => Friend.bunny,
+  StageKind.school || StageKind.grade || StageKind.teachers || StageKind.wayHome => Friend.puppy,
   StageKind.calendar || StageKind.week || StageKind.yesterday || StageKind.grid || StageKind.count => Friend.owl,
   StageKind.weather || StageKind.temperature || StageKind.season || StageKind.clothes => Friend.duck,
   StageKind.feeling || StageKind.calm || StageKind.needs => Friend.bear,
@@ -74,7 +91,10 @@ class _Stage {
 /// which level, is set by the grown-ups. Sunny reacts along the way.
 /// Design: docs/designs/morning-screens.html
 class MorningScreen extends ConsumerStatefulWidget {
-  const MorningScreen({super.key});
+  const MorningScreen({super.key, this.onNextChild});
+
+  /// Back to "Whose turn is it?"; null when there is only one child.
+  final VoidCallback? onNextChild;
 
   /// How long a right answer stays on screen before the next step.
   static const nextStepDelay = Duration(milliseconds: 1800);
@@ -170,7 +190,28 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       levelFor: (p) => levelAllowed(s.levelFor(p), full: _full),
     );
     _Stage? cal(CalendarPart p) => _on(partOf(p)) ? _Stage(StageKind.calendar, steps[p.index]) : null;
+    final me = ref.read(currentAboutProvider);
+    final today = ref.read(clockProvider)();
+    // About me and My school only once a grown-up has typed the details; one a
+    // day, taking turns, unless the grown-ups want them all.
+    final about = aboutToday(
+      [
+        if (_on(MorningPart.aboutName) && nameTiles(me.name).isNotEmpty) StageKind.name,
+        if (_on(MorningPart.aboutBirthday) && me.birthday != null) StageKind.birthday,
+        if (_on(MorningPart.aboutPhone) && me.phone.isNotEmpty) StageKind.phone,
+        if (_on(MorningPart.aboutAddress) && me.hasAddress) StageKind.address,
+        if (_on(MorningPart.school) && me.school.trim().isNotEmpty) StageKind.school,
+        if (_on(MorningPart.grade) && me.grade != null) StageKind.grade,
+        if (_on(MorningPart.teachers) && me.teachers.isNotEmpty) StageKind.teachers,
+        if (_on(MorningPart.wayHome) && me.wayHome != null) StageKind.wayHome,
+      ],
+      today,
+      all: s.aboutAll,
+    );
+    final party = _on(MorningPart.aboutBirthday) && me.birthday != null && isBirthday(me.birthday!, today);
     return [
+      if (party) const _Stage(StageKind.party),
+      for (final k in about) _Stage(k),
       if (_on(MorningPart.week)) const _Stage(StageKind.week),
       ?cal(CalendarPart.day),
       if (_on(MorningPart.yesterday)) const _Stage(StageKind.yesterday),
@@ -218,6 +259,134 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     }
     return [for (final s in steps) '${_prompt(s.part)} ${s.answer}'].join('. ');
   }
+
+  /// The level for About me and My school.
+  Level get _aboutLevel => levelAllowed(ref.read(settingsProvider).aboutLevel, full: _full);
+
+  /// A seed that changes each day, so the right card moves around.
+  int get _seed {
+    final d = ref.read(clockProvider)();
+    return d.day + d.month * 31;
+  }
+
+  /// One right piece while spelling: say it, a soft pop, and fresh hints.
+  void _aboutGood(String unit) {
+    _say(unit);
+    _sfx(Sfx.pop);
+    setState(() => _hints = 0);
+  }
+
+  void _partyDone(String say) {
+    if (_placed) return;
+    setState(() => _placed = true);
+    _say(say);
+    _sunny(SunnyMove.dance);
+    _advanceSoon();
+  }
+
+  /// The child's own name, or "Child 2" when none is typed.
+  String _childName(AboutMe me) {
+    if (me.name.trim().isNotEmpty) return me.name.trim();
+    final id = ref.read(activeChildProvider);
+    final i = ref.read(childrenProvider).indexWhere((c) => c.id == id);
+    return _t.childNoName(i + 1);
+  }
+
+  /// The questions for a quiz part.
+  List<_Quiz> _quiz(StageKind kind, AboutMe me) {
+    final t = _t;
+    final level = _aboutLevel;
+    final seed = _seed;
+    List<String> cards(String answer, List<String> others) => cardsFor(answer, others, level, seed);
+    switch (kind) {
+      case StageKind.birthday:
+        final b = me.birthday!;
+        final month = DateFormat.MMMM(_lang);
+        final age = ageOn(b, ref.read(clockProvider)());
+        final m = month.format(b);
+        return [
+          _Quiz(
+            t.birthdayMonthPrompt,
+            m,
+            cards(m, [
+              month.format(DateTime(2000, b.month % 12 + 1)),
+              month.format(DateTime(2000, (b.month + 5) % 12 + 1)),
+            ]),
+            '${t.birthdayMonthPrompt} $m',
+          ),
+          _Quiz(
+            t.birthdayDatePrompt,
+            '${b.day}',
+            cards('${b.day}', ['${b.day <= 15 ? b.day + 10 : b.day - 10}', '${b.day <= 20 ? b.day + 5 : b.day - 5}']),
+            '${t.birthdayDatePrompt} ${b.day}',
+          ),
+          _Quiz(
+            t.agePrompt,
+            '$age',
+            cards('$age', ['${age + 1}', '${age > 1 ? age - 1 : age + 2}']),
+            t.ageSentence(age),
+          ),
+        ];
+      case StageKind.address:
+        return [
+          if (me.house.trim().isNotEmpty)
+            _Quiz(
+              t.housePrompt,
+              me.house.trim(),
+              cards(me.house.trim(), houseDecoys(me.house.trim())),
+              '${t.housePrompt} ${me.house.trim()}',
+            ),
+          if (me.street.trim().isNotEmpty)
+            _Quiz(
+              t.streetPrompt,
+              me.street.trim(),
+              cards(me.street.trim(), decoysFor('street', _lang)),
+              '${t.streetPrompt} ${me.street.trim()}',
+            ),
+          if (me.district.trim().isNotEmpty)
+            _Quiz(
+              t.districtPrompt,
+              me.district.trim(),
+              cards(me.district.trim(), decoysFor('district', _lang)),
+              '${t.districtPrompt} ${me.district.trim()}',
+            ),
+        ];
+      case StageKind.school:
+        final school = me.school.trim();
+        return [_Quiz(t.schoolPrompt, school, cards(school, decoysFor('school', _lang)), t.schoolSentence(school))];
+      case StageKind.grade:
+        final g = me.grade!;
+        final word = gradeWord(t, g);
+        final i = g.index;
+        return [
+          _Quiz(
+            t.gradePrompt,
+            word,
+            cards(word, [
+              gradeWord(t, Grade.values[(i + 1) % Grade.values.length]),
+              gradeWord(t, Grade.values[(i + Grade.values.length - 1) % Grade.values.length]),
+            ]),
+            t.gradeSentence(word),
+          ),
+        ];
+      case StageKind.teachers:
+        final names = [for (final x in me.teachers) x.name.trim()];
+        return [
+          for (final x in me.teachers)
+            _Quiz(
+              rolePrompt(t, x.role),
+              x.name.trim(),
+              cards(x.name.trim(), [...names.where((n) => n != x.name.trim()), ...decoysFor('teacher', _lang)]),
+              '${rolePrompt(t, x.role)} ${x.name.trim()}',
+            ),
+        ];
+      default:
+        return const [];
+    }
+  }
+
+  String _addressWords(AboutMe me) =>
+      [me.house, me.street, me.district].map((x) => x.trim()).where((x) => x.isNotEmpty).join(' ');
 
   /// The level for a part, as the grown-ups set it (Level 1 in the free version).
   Level _level(CalendarPart p) => levelAllowed(ref.read(settingsProvider).levelFor(p), full: _full);
@@ -438,7 +607,18 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     final hasMyDay = stages.any((s) => s.kind == StageKind.myDay);
     final today = ref.read(clockProvider)();
 
+    final me = ref.watch(currentAboutProvider);
+    ref.watch(activeChildProvider);
+
     String name(_Stage st) => switch (st.kind) {
+      StageKind.party || StageKind.birthday => t.partBirthday,
+      StageKind.name => t.partName,
+      StageKind.phone => t.partPhone,
+      StageKind.address => t.partAddress,
+      StageKind.school => t.partSchool,
+      StageKind.grade => t.partGrade,
+      StageKind.teachers => t.partTeachers,
+      StageKind.wayHome => t.partWayHome,
       StageKind.calendar => switch (st.step!.part) {
         CalendarPart.day => t.partDay,
         CalendarPart.date => t.partDate,
@@ -460,6 +640,15 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       StageKind.finish => t.partFinish,
     };
     IconData icon(_Stage st) => switch (st.kind) {
+      StageKind.party => Icons.cake_rounded,
+      StageKind.name => Icons.badge_rounded,
+      StageKind.birthday => Icons.cake_outlined,
+      StageKind.phone => Icons.phone_rounded,
+      StageKind.address => Icons.home_rounded,
+      StageKind.school => Icons.school_rounded,
+      StageKind.grade => Icons.class_rounded,
+      StageKind.teachers => Icons.person_rounded,
+      StageKind.wayHome => Icons.directions_bus_rounded,
       StageKind.calendar => switch (st.step!.part) {
         CalendarPart.day => Icons.calendar_today_rounded,
         CalendarPart.date => Icons.looks_one_rounded,
@@ -513,7 +702,86 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                         still: settings.calm,
                       ),
               );
+              void quizRight(String say, {required bool last}) {
+                if (!last) setState(() => _hints = 0);
+                _right(say, last: last);
+              }
+
               final Widget content = switch (stage.kind) {
+                StageKind.party => _BirthdayParty(
+                  key: const ValueKey('party'),
+                  title: t.happyBirthday(_childName(me)),
+                  candles: ageOn(me.birthday!, today).clamp(1, 10),
+                  still: settings.calm,
+                  onBlow: () => _sfx(Sfx.pop),
+                  onDone: () => _partyDone(t.happyBirthday(_childName(me))),
+                  onSay: _say,
+                ),
+                StageKind.name =>
+                  _aboutLevel == Level.trace
+                      ? _WriteOver(
+                          key: const ValueKey('name-write'),
+                          prompt: t.namePrompt,
+                          text: me.name.trim(),
+                          onDone: () => _right(t.nameSentence(me.name.trim())),
+                          onSay: _say,
+                        )
+                      : _SpellStage(
+                          key: const ValueKey('name'),
+                          prompt: t.namePrompt,
+                          units: nameTiles(me.name),
+                          tiles: nameTileSet(me.name, _lang, _aboutLevel, _seed),
+                          level: _aboutLevel,
+                          hints: _hints,
+                          onGood: _aboutGood,
+                          onDone: () => _right(t.nameSentence(me.name.trim())),
+                          onWrong: (u) => _wrong(u, _aboutLevel),
+                          onSay: _say,
+                        ),
+                StageKind.phone => _SpellStage(
+                  key: const ValueKey('phone'),
+                  prompt: t.phonePrompt,
+                  units: me.phone.split(''),
+                  tiles: '0123456789'.split(''),
+                  keypad: true,
+                  groups: phoneGroups(me.phone.length),
+                  level: _aboutLevel,
+                  hints: _hints,
+                  onGood: _aboutGood,
+                  onDone: () => _right(t.phoneSentence(me.phone.split('').join(' '))),
+                  onWrong: (u) => _wrong(u, _aboutLevel),
+                  onSay: _say,
+                ),
+                StageKind.birthday ||
+                StageKind.address ||
+                StageKind.school ||
+                StageKind.grade ||
+                StageKind.teachers => _QuizStage(
+                  key: ValueKey('quiz-${stage.kind.name}'),
+                  questions: _quiz(stage.kind, me),
+                  level: _aboutLevel,
+                  hints: _hints,
+                  finalSay: switch (stage.kind) {
+                    StageKind.birthday =>
+                      '${t.birthdaySentence(_lang == 'th' ? '${me.birthday!.day} ${DateFormat.MMMM(_lang).format(me.birthday!)}' : DateFormat.MMMMd(_lang).format(me.birthday!))} ${t.ageSentence(ageOn(me.birthday!, today))}',
+                    StageKind.address => t.addressSentence(_addressWords(me)),
+                    _ => _quiz(stage.kind, me).last.say,
+                  },
+                  onRight: quizRight,
+                  onWrong: (a) => _wrong(a, _aboutLevel),
+                  onSay: _say,
+                ),
+                StageKind.wayHome => _WayHomeStage(
+                  key: const ValueKey('wayHome'),
+                  way: me.wayHome!,
+                  bus: me.bus,
+                  level: _aboutLevel,
+                  hints: _hints,
+                  onRight: quizRight,
+                  onWrong: (a) => _wrong(a, _aboutLevel),
+                  onGood: _aboutGood,
+                  onSay: _say,
+                ),
                 StageKind.calendar => _CalendarStepView(
                   key: ValueKey('step-$_stage-${stage.step!.mode.name}'),
                   step: stage.step!,
@@ -655,6 +923,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onRestart: _restart,
                   onMyDay: hasMyDay ? _openMyDay : null,
                   onChart: _weather != null ? _openChart : null,
+                  onNextChild: widget.onNextChild,
+                  bunny: stages.any((st) => friendFor(st.kind) == Friend.bunny),
                 ),
               };
               return Column(
@@ -1230,7 +1500,15 @@ class _FinishView extends StatelessWidget {
     required this.onRestart,
     required this.onMyDay,
     this.onChart,
+    this.onNextChild,
+    this.bunny = false,
   });
+
+  /// Back to "Whose turn is it?" (several children).
+  final VoidCallback? onNextChild;
+
+  /// The bunny joins the party after About me.
+  final bool bunny;
 
   final String calendar;
   final Weather? weather;
@@ -1293,7 +1571,7 @@ class _FinishView extends StatelessWidget {
                 key: const ValueKey('friends-party'),
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (final f in [Friend.owl, Friend.duck, Friend.bear, Friend.puppy])
+                  for (final f in [if (bunny) Friend.bunny, Friend.owl, Friend.duck, Friend.bear, Friend.puppy])
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: AnimalFriend(friend: f, size: 72, move: SunnyMove.dance, moveId: moveId, still: still),
@@ -1385,6 +1663,18 @@ class _FinishView extends StatelessWidget {
                 icon: const Icon(Icons.replay_rounded),
                 label: Text(t.startAgain),
               ),
+              if (onNextChild != null)
+                FilledButton.icon(
+                  key: const ValueKey('finish-next-child'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(200, RiseSizes.childTouch),
+                    backgroundColor: RiseColors.green,
+                    textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 22, fontWeight: FontWeight.w700),
+                  ),
+                  onPressed: onNextChild,
+                  icon: const Icon(Icons.people_alt_rounded),
+                  label: Text(t.nextChild),
+                ),
             ],
           ),
         ],

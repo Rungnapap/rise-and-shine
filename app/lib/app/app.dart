@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../features/calendar/presentation/morning_screen.dart';
+import '../features/children/whose_turn.dart';
 import 'l10n/app_localizations.dart';
 import 'settings.dart';
 import 'tokens.dart';
@@ -18,7 +18,7 @@ class RiseApp extends ConsumerWidget {
       locale: ref.watch(settingsProvider).locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const MorningScreen(),
+      home: const HomeScreen(),
     );
   }
 }

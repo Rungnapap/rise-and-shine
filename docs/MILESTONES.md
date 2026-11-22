@@ -76,10 +76,44 @@ Days-of-the-week train with day colours, yesterday/today/tomorrow (CAL-5), calen
 school days, season and temperature, dress the duck (WX-2), calm corner with the bear, what do I need
 today, monthly weather graph.
 
-## Milestone 8 — About me and My school (planned)
+## Milestone 8 — About me and My school (plan, waiting for approval)
 
-Spell my name, birthday, age, phone; school, grade, teacher, how I get home, bus number; several
-children on one tablet (RW-3). Details stay on the tablet.
+From the binder's PER-1 to PER-4 and SCH-1 to SCH-5. Everything is typed by a grown-up, stays on the
+tablet and is never sent anywhere. All new parts are in the full version.
+
+**About me (the bunny)**
+
+| ID | Part | What the child does (Level 1 / 2 / 3) |
+|---|---|---|
+| ABT-1 | I can spell my name | Letter tiles fly in. L1: drag each tile onto the same letter. L2: empty spots, pick from a few tiles. L3: trace the name. Thai names are split into tiles by letter clusters, so vowels and tone marks stay with their letter |
+| ABT-2 | My birthday | Pick the month and the date (same cards as the calendar), then "I am __ years old" (the app works the age out). On the birthday itself: cake, candles and a party |
+| ABT-3 | My phone number | 10 digit spots (Thai style 0XX-XXX-XXXX), tap the number keys. Each digit is spoken |
+| ABT-4 | My address | House number, street/village, district. L1 match, L2 pick from 2, L3 trace. **Off by default** |
+
+**My school (the puppy)**
+
+| ID | Part | What the child does |
+|---|---|---|
+| SCH-1 | My school | The school name: match, pick or trace |
+| SCH-2 | My grade | Thai: อนุบาล 1–3, ป.1–6. English: pre-K, kindergarten, 1st–5th grade |
+| SCH-3 | My teachers | Up to 3 people with a name and who they are (teacher, helper, therapist), shown with a friendly person picture |
+| SCH-4 | How I get home | Bus, car, walking, motorbike (Thailand), after-school club |
+| SCH-5 | My bus number | Only when the way home is the bus: 1–3 digit spots |
+
+**Several children (RW-3)**
+
+- "Who is here today?" screen at the start, each child with their own animal picture.
+- Each child has their own details, levels, parts and progress. Up to 10 children.
+- The tablet's current data becomes child 1 after the update, so nothing is lost.
+- Free version: one child.
+
+**Keeping the morning short.** About me and My school are learned over weeks; the answers do not
+change each day. Suggested: one "about me" card a day, taking turns, with a grown-up switch for
+"all every day".
+
+**Technical.** No new packages (letter splitting uses the `characters` library that comes with
+Flutter). A grown-up "About this child" form; tests for every part, Thai name splitting, age on the
+day before and on the birthday, moving old data to child 1, and a small phone at 200% text.
 
 ## Milestone 9 — Closed test and launch
 

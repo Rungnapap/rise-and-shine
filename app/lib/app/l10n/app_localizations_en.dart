@@ -308,8 +308,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullTitle => 'Full version';
 
   @override
-  String get fullPitch =>
-      'Unlock all 3 levels, feelings, My day and progress with one payment.';
+  String get fullPitch => 'Unlock all 3 levels, feelings, My day and progress with one payment.';
 
   @override
   String get fullFeature1 => 'All 3 levels: Match, Choose, Trace & Write';
@@ -790,12 +789,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chartDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count days',
-      one: '1 day',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days', one: '1 day');
     return '$_temp0';
   }
 
@@ -804,4 +798,320 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get next => 'Next';
+
+  @override
+  String get partName => 'My name';
+
+  @override
+  String get partBirthday => 'My birthday';
+
+  @override
+  String get partPhone => 'My phone number';
+
+  @override
+  String get partAddress => 'My address';
+
+  @override
+  String get partSchool => 'My school';
+
+  @override
+  String get partGrade => 'My grade';
+
+  @override
+  String get partTeachers => 'My teachers';
+
+  @override
+  String get partWayHome => 'How I get home';
+
+  @override
+  String get namePrompt => 'My name is…';
+
+  @override
+  String nameSentence(String name) {
+    return 'My name is $name.';
+  }
+
+  @override
+  String get tileHint => 'Tap or drag to the next empty spot';
+
+  @override
+  String get birthdayMonthPrompt => 'My birthday month is…';
+
+  @override
+  String get birthdayDatePrompt => 'My birthday date is…';
+
+  @override
+  String get agePrompt => 'How old am I?';
+
+  @override
+  String ageSentence(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'I am $n years old.', one: 'I am 1 year old.');
+    return '$_temp0';
+  }
+
+  @override
+  String birthdaySentence(String date) {
+    return 'My birthday is $date.';
+  }
+
+  @override
+  String happyBirthday(String name) {
+    return 'Happy birthday, $name!';
+  }
+
+  @override
+  String get candlesPrompt => 'Blow out the candles!';
+
+  @override
+  String get candle => 'Candle';
+
+  @override
+  String get phonePrompt => 'My phone number is…';
+
+  @override
+  String phoneSentence(String digits) {
+    return 'My phone number is $digits.';
+  }
+
+  @override
+  String get housePrompt => 'My house number is…';
+
+  @override
+  String get streetPrompt => 'My street is…';
+
+  @override
+  String get districtPrompt => 'My district is…';
+
+  @override
+  String addressSentence(String address) {
+    return 'I live at $address.';
+  }
+
+  @override
+  String get schoolPrompt => 'My school is…';
+
+  @override
+  String schoolSentence(String school) {
+    return 'My school is $school.';
+  }
+
+  @override
+  String get gradePrompt => 'I am in…';
+
+  @override
+  String gradeSentence(String grade) {
+    return 'I am in $grade.';
+  }
+
+  @override
+  String get gradeK1 => 'nursery';
+
+  @override
+  String get gradeK2 => 'pre-K';
+
+  @override
+  String get gradeK3 => 'kindergarten';
+
+  @override
+  String get gradeG1 => '1st grade';
+
+  @override
+  String get gradeG2 => '2nd grade';
+
+  @override
+  String get gradeG3 => '3rd grade';
+
+  @override
+  String get gradeG4 => '4th grade';
+
+  @override
+  String get gradeG5 => '5th grade';
+
+  @override
+  String get gradeG6 => '6th grade';
+
+  @override
+  String get teacherPrompt => 'My teacher is…';
+
+  @override
+  String get helperPrompt => 'My helper is…';
+
+  @override
+  String get therapistPrompt => 'My therapist is…';
+
+  @override
+  String get roleTeacher => 'teacher';
+
+  @override
+  String get roleHelper => 'helper';
+
+  @override
+  String get roleTherapist => 'therapist';
+
+  @override
+  String get wayHomePrompt => 'How do I get home?';
+
+  @override
+  String get wayBus => 'bus';
+
+  @override
+  String get wayCar => 'car';
+
+  @override
+  String get wayWalk => 'walk';
+
+  @override
+  String get wayMotorbike => 'motorbike';
+
+  @override
+  String get wayClub => 'after-school club';
+
+  @override
+  String get homeBus => 'I go home by bus.';
+
+  @override
+  String get homeCar => 'I go home by car.';
+
+  @override
+  String get homeWalk => 'I walk home.';
+
+  @override
+  String get homeMotorbike => 'I go home by motorbike.';
+
+  @override
+  String get homeClub => 'After school I go to the club.';
+
+  @override
+  String get busPrompt => 'My bus number is…';
+
+  @override
+  String busSentence(String n) {
+    return 'My bus number is $n.';
+  }
+
+  @override
+  String get whoseTurn => 'Whose turn is it?';
+
+  @override
+  String childNoName(int n) {
+    return 'Child $n';
+  }
+
+  @override
+  String get nextChild => 'Next child';
+
+  @override
+  String get childrenTitle => 'Children';
+
+  @override
+  String get addChild => 'Add a child';
+
+  @override
+  String get removeChild => 'Remove this child';
+
+  @override
+  String removeChildAsk(String name) {
+    return 'Remove $name and everything saved for them? This cannot be undone.';
+  }
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String settingsFor(String name) {
+    return 'The settings below are for $name.';
+  }
+
+  @override
+  String get aboutEdit => 'About this child';
+
+  @override
+  String get aboutAll => 'All \"about me\" parts every day';
+
+  @override
+  String get aboutAllOff => 'Off: one a day, taking turns';
+
+  @override
+  String get aboutLevel => 'About me and my school';
+
+  @override
+  String get aboutPrivacy =>
+      'Type only what the child is learning. Everything stays on this tablet and is never sent anywhere.';
+
+  @override
+  String get aboutMeHeading => 'About me';
+
+  @override
+  String get mySchoolHeading => 'My school';
+
+  @override
+  String get fieldName => 'First name';
+
+  @override
+  String get fieldBirthday => 'Birthday';
+
+  @override
+  String get fieldPhone => 'Phone number';
+
+  @override
+  String get fieldHouse => 'House number';
+
+  @override
+  String get fieldStreet => 'Street or village';
+
+  @override
+  String get fieldDistrict => 'District';
+
+  @override
+  String get fieldSchool => 'School';
+
+  @override
+  String get fieldGrade => 'Grade';
+
+  @override
+  String fieldTeacher(int n) {
+    return 'Grown-up $n at school';
+  }
+
+  @override
+  String get fieldRole => 'Who';
+
+  @override
+  String get fieldWayHome => 'How they get home';
+
+  @override
+  String get fieldBus => 'Bus number';
+
+  @override
+  String get fieldAnimal => 'Picture';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get animalOwl => 'owl';
+
+  @override
+  String get animalDuck => 'duck';
+
+  @override
+  String get animalBear => 'bear';
+
+  @override
+  String get animalPuppy => 'puppy';
+
+  @override
+  String get animalBunny => 'bunny';
+
+  @override
+  String get animalCat => 'cat';
+
+  @override
+  String get aboutNeedsDetails => 'Add it in \"About this child\" first';
 }

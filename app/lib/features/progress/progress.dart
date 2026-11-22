@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/storage.dart';
 import '../calendar/domain/calendar_steps.dart';
 import '../calendar/domain/weather_feelings.dart';
+import '../children/children.dart';
 import '../today/domain/today.dart';
 
 /// One finished morning, for the grown-ups' progress view (RW-2).
@@ -65,13 +66,15 @@ class MorningRecord {
   }
 }
 
-/// Finished mornings, newest first, one per day, at most [keep].
+/// Finished mornings, newest first, one per day, at most [keep]. Each child
+/// has their own.
 class ProgressController extends Notifier<List<MorningRecord>> {
-  static const _key = 'progress';
+  late String _key;
   static const keep = 90;
 
   @override
   List<MorningRecord> build() {
+    _key = watchChildKey(ref, 'progress');
     final saved = ref.read(prefsProvider).getString(_key);
     if (saved == null) return const [];
     try {

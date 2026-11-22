@@ -307,8 +307,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fullTitle => 'เวอร์ชันเต็ม';
 
   @override
-  String get fullPitch =>
-      'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
+  String get fullPitch => 'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
 
   @override
   String get fullFeature1 => 'ครบ 3 ระดับ: จับคู่ เลือก ลากเส้นและเขียน';
@@ -797,4 +796,319 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get next => 'ต่อไป';
+
+  @override
+  String get partName => 'ชื่อของหนู';
+
+  @override
+  String get partBirthday => 'วันเกิดของหนู';
+
+  @override
+  String get partPhone => 'เบอร์โทรของหนู';
+
+  @override
+  String get partAddress => 'ที่อยู่ของหนู';
+
+  @override
+  String get partSchool => 'โรงเรียนของหนู';
+
+  @override
+  String get partGrade => 'ชั้นเรียนของหนู';
+
+  @override
+  String get partTeachers => 'คุณครูของหนู';
+
+  @override
+  String get partWayHome => 'หนูกลับบ้านอย่างไร';
+
+  @override
+  String get namePrompt => 'หนูชื่อ…';
+
+  @override
+  String nameSentence(String name) {
+    return 'หนูชื่อ$name';
+  }
+
+  @override
+  String get tileHint => 'แตะหรือลากไปช่องว่างถัดไป';
+
+  @override
+  String get birthdayMonthPrompt => 'หนูเกิดเดือน…';
+
+  @override
+  String get birthdayDatePrompt => 'หนูเกิดวันที่…';
+
+  @override
+  String get agePrompt => 'หนูอายุกี่ปี?';
+
+  @override
+  String ageSentence(int n) {
+    return 'หนูอายุ $n ปี';
+  }
+
+  @override
+  String birthdaySentence(String date) {
+    return 'หนูเกิดวันที่ $date';
+  }
+
+  @override
+  String happyBirthday(String name) {
+    return 'สุขสันต์วันเกิดนะ $name!';
+  }
+
+  @override
+  String get candlesPrompt => 'มาเป่าเทียนกัน!';
+
+  @override
+  String get candle => 'เทียน';
+
+  @override
+  String get phonePrompt => 'เบอร์โทรของหนูคือ…';
+
+  @override
+  String phoneSentence(String digits) {
+    return 'เบอร์โทรของหนูคือ $digits';
+  }
+
+  @override
+  String get housePrompt => 'หนูอยู่บ้านเลขที่…';
+
+  @override
+  String get streetPrompt => 'ถนนหรือหมู่บ้านของหนูคือ…';
+
+  @override
+  String get districtPrompt => 'เขตหรืออำเภอของหนูคือ…';
+
+  @override
+  String addressSentence(String address) {
+    return 'หนูอยู่ที่ $address';
+  }
+
+  @override
+  String get schoolPrompt => 'หนูเรียนที่…';
+
+  @override
+  String schoolSentence(String school) {
+    return 'หนูเรียนที่$school';
+  }
+
+  @override
+  String get gradePrompt => 'หนูเรียนอยู่ชั้น…';
+
+  @override
+  String gradeSentence(String grade) {
+    return 'หนูเรียนอยู่ชั้น$grade';
+  }
+
+  @override
+  String get gradeK1 => 'อนุบาล 1';
+
+  @override
+  String get gradeK2 => 'อนุบาล 2';
+
+  @override
+  String get gradeK3 => 'อนุบาล 3';
+
+  @override
+  String get gradeG1 => 'ป.1';
+
+  @override
+  String get gradeG2 => 'ป.2';
+
+  @override
+  String get gradeG3 => 'ป.3';
+
+  @override
+  String get gradeG4 => 'ป.4';
+
+  @override
+  String get gradeG5 => 'ป.5';
+
+  @override
+  String get gradeG6 => 'ป.6';
+
+  @override
+  String get teacherPrompt => 'คุณครูของหนูคือ…';
+
+  @override
+  String get helperPrompt => 'ผู้ช่วยครูของหนูคือ…';
+
+  @override
+  String get therapistPrompt => 'นักบำบัดของหนูคือ…';
+
+  @override
+  String get roleTeacher => 'คุณครู';
+
+  @override
+  String get roleHelper => 'ผู้ช่วยครู';
+
+  @override
+  String get roleTherapist => 'นักบำบัด';
+
+  @override
+  String get wayHomePrompt => 'หนูกลับบ้านอย่างไร?';
+
+  @override
+  String get wayBus => 'รถบัส';
+
+  @override
+  String get wayCar => 'รถยนต์';
+
+  @override
+  String get wayWalk => 'เดิน';
+
+  @override
+  String get wayMotorbike => 'มอเตอร์ไซค์';
+
+  @override
+  String get wayClub => 'ชมรมหลังเลิกเรียน';
+
+  @override
+  String get homeBus => 'หนูกลับบ้านโดยรถบัส';
+
+  @override
+  String get homeCar => 'หนูกลับบ้านโดยรถยนต์';
+
+  @override
+  String get homeWalk => 'หนูเดินกลับบ้าน';
+
+  @override
+  String get homeMotorbike => 'หนูกลับบ้านโดยมอเตอร์ไซค์';
+
+  @override
+  String get homeClub => 'หลังเลิกเรียนหนูไปชมรม';
+
+  @override
+  String get busPrompt => 'รถบัสของหนูเบอร์…';
+
+  @override
+  String busSentence(String n) {
+    return 'รถบัสของหนูเบอร์ $n';
+  }
+
+  @override
+  String get whoseTurn => 'ตอนนี้ตาของใคร?';
+
+  @override
+  String childNoName(int n) {
+    return 'เด็กคนที่ $n';
+  }
+
+  @override
+  String get nextChild => 'คนต่อไป';
+
+  @override
+  String get childrenTitle => 'เด็ก ๆ';
+
+  @override
+  String get addChild => 'เพิ่มเด็ก';
+
+  @override
+  String get removeChild => 'ลบเด็กคนนี้';
+
+  @override
+  String removeChildAsk(String name) {
+    return 'ลบ $name และทุกอย่างที่บันทึกไว้ของเด็กคนนี้? ย้อนกลับไม่ได้';
+  }
+
+  @override
+  String get remove => 'ลบ';
+
+  @override
+  String get cancel => 'ยกเลิก';
+
+  @override
+  String settingsFor(String name) {
+    return 'การตั้งค่าด้านล่างเป็นของ $name';
+  }
+
+  @override
+  String get aboutEdit => 'เกี่ยวกับเด็กคนนี้';
+
+  @override
+  String get aboutAll => 'ทุกส่วนของ \"เกี่ยวกับหนู\" ทุกวัน';
+
+  @override
+  String get aboutAllOff => 'ปิด: วันละหนึ่งส่วน สลับกันไป';
+
+  @override
+  String get aboutLevel => 'เกี่ยวกับหนูและโรงเรียน';
+
+  @override
+  String get aboutPrivacy =>
+      'พิมพ์เฉพาะสิ่งที่เด็กกำลังเรียนรู้ ข้อมูลทั้งหมดอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด';
+
+  @override
+  String get aboutMeHeading => 'เกี่ยวกับหนู';
+
+  @override
+  String get mySchoolHeading => 'โรงเรียนของหนู';
+
+  @override
+  String get fieldName => 'ชื่อ';
+
+  @override
+  String get fieldBirthday => 'วันเกิด';
+
+  @override
+  String get fieldPhone => 'เบอร์โทรศัพท์';
+
+  @override
+  String get fieldHouse => 'บ้านเลขที่';
+
+  @override
+  String get fieldStreet => 'ถนนหรือหมู่บ้าน';
+
+  @override
+  String get fieldDistrict => 'เขตหรืออำเภอ';
+
+  @override
+  String get fieldSchool => 'โรงเรียน';
+
+  @override
+  String get fieldGrade => 'ชั้นเรียน';
+
+  @override
+  String fieldTeacher(int n) {
+    return 'ผู้ใหญ่ที่โรงเรียน คนที่ $n';
+  }
+
+  @override
+  String get fieldRole => 'เป็น';
+
+  @override
+  String get fieldWayHome => 'กลับบ้านอย่างไร';
+
+  @override
+  String get fieldBus => 'เบอร์รถบัส';
+
+  @override
+  String get fieldAnimal => 'รูปของเด็ก';
+
+  @override
+  String get notSet => 'ยังไม่ได้ใส่';
+
+  @override
+  String get clear => 'ล้าง';
+
+  @override
+  String get animalOwl => 'นกฮูก';
+
+  @override
+  String get animalDuck => 'เป็ด';
+
+  @override
+  String get animalBear => 'หมี';
+
+  @override
+  String get animalPuppy => 'ลูกหมา';
+
+  @override
+  String get animalBunny => 'กระต่าย';
+
+  @override
+  String get animalCat => 'แมว';
+
+  @override
+  String get aboutNeedsDetails => 'ใส่ข้อมูลใน \"เกี่ยวกับเด็กคนนี้\" ก่อน';
 }

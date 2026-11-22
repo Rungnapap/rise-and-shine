@@ -17,6 +17,9 @@ class RiseColors {
   static const greenSoft = Color(0xFFE2F6EC);
   static const line = Color(0xFFE7E2D6);
   static const dash = Color(0xFFB9C3D8);
+
+  /// For removing things (grown-up area only).
+  static const red = Color(0xFFC0473A);
 }
 
 class RiseSizes {

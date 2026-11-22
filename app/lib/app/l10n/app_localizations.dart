@@ -62,8 +62,7 @@ import 'app_localizations_th.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('th'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('th')];
 
   /// No description provided for @appTitle.
   ///
@@ -1573,10 +1567,585 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get next;
+
+  /// No description provided for @partName.
+  ///
+  /// In en, this message translates to:
+  /// **'My name'**
+  String get partName;
+
+  /// No description provided for @partBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'My birthday'**
+  String get partBirthday;
+
+  /// No description provided for @partPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'My phone number'**
+  String get partPhone;
+
+  /// No description provided for @partAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'My address'**
+  String get partAddress;
+
+  /// No description provided for @partSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'My school'**
+  String get partSchool;
+
+  /// No description provided for @partGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'My grade'**
+  String get partGrade;
+
+  /// No description provided for @partTeachers.
+  ///
+  /// In en, this message translates to:
+  /// **'My teachers'**
+  String get partTeachers;
+
+  /// No description provided for @partWayHome.
+  ///
+  /// In en, this message translates to:
+  /// **'How I get home'**
+  String get partWayHome;
+
+  /// No description provided for @namePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My name is…'**
+  String get namePrompt;
+
+  /// No description provided for @nameSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'My name is {name}.'**
+  String nameSentence(String name);
+
+  /// No description provided for @tileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap or drag to the next empty spot'**
+  String get tileHint;
+
+  /// No description provided for @birthdayMonthPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My birthday month is…'**
+  String get birthdayMonthPrompt;
+
+  /// No description provided for @birthdayDatePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My birthday date is…'**
+  String get birthdayDatePrompt;
+
+  /// No description provided for @agePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How old am I?'**
+  String get agePrompt;
+
+  /// No description provided for @ageSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{I am 1 year old.} other{I am {n} years old.}}'**
+  String ageSentence(int n);
+
+  /// No description provided for @birthdaySentence.
+  ///
+  /// In en, this message translates to:
+  /// **'My birthday is {date}.'**
+  String birthdaySentence(String date);
+
+  /// No description provided for @happyBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name}!'**
+  String happyBirthday(String name);
+
+  /// No description provided for @candlesPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Blow out the candles!'**
+  String get candlesPrompt;
+
+  /// No description provided for @candle.
+  ///
+  /// In en, this message translates to:
+  /// **'Candle'**
+  String get candle;
+
+  /// No description provided for @phonePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My phone number is…'**
+  String get phonePrompt;
+
+  /// No description provided for @phoneSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'My phone number is {digits}.'**
+  String phoneSentence(String digits);
+
+  /// No description provided for @housePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My house number is…'**
+  String get housePrompt;
+
+  /// No description provided for @streetPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My street is…'**
+  String get streetPrompt;
+
+  /// No description provided for @districtPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My district is…'**
+  String get districtPrompt;
+
+  /// No description provided for @addressSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'I live at {address}.'**
+  String addressSentence(String address);
+
+  /// No description provided for @schoolPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My school is…'**
+  String get schoolPrompt;
+
+  /// No description provided for @schoolSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'My school is {school}.'**
+  String schoolSentence(String school);
+
+  /// No description provided for @gradePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'I am in…'**
+  String get gradePrompt;
+
+  /// No description provided for @gradeSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'I am in {grade}.'**
+  String gradeSentence(String grade);
+
+  /// No description provided for @gradeK1.
+  ///
+  /// In en, this message translates to:
+  /// **'nursery'**
+  String get gradeK1;
+
+  /// No description provided for @gradeK2.
+  ///
+  /// In en, this message translates to:
+  /// **'pre-K'**
+  String get gradeK2;
+
+  /// No description provided for @gradeK3.
+  ///
+  /// In en, this message translates to:
+  /// **'kindergarten'**
+  String get gradeK3;
+
+  /// No description provided for @gradeG1.
+  ///
+  /// In en, this message translates to:
+  /// **'1st grade'**
+  String get gradeG1;
+
+  /// No description provided for @gradeG2.
+  ///
+  /// In en, this message translates to:
+  /// **'2nd grade'**
+  String get gradeG2;
+
+  /// No description provided for @gradeG3.
+  ///
+  /// In en, this message translates to:
+  /// **'3rd grade'**
+  String get gradeG3;
+
+  /// No description provided for @gradeG4.
+  ///
+  /// In en, this message translates to:
+  /// **'4th grade'**
+  String get gradeG4;
+
+  /// No description provided for @gradeG5.
+  ///
+  /// In en, this message translates to:
+  /// **'5th grade'**
+  String get gradeG5;
+
+  /// No description provided for @gradeG6.
+  ///
+  /// In en, this message translates to:
+  /// **'6th grade'**
+  String get gradeG6;
+
+  /// No description provided for @teacherPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My teacher is…'**
+  String get teacherPrompt;
+
+  /// No description provided for @helperPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My helper is…'**
+  String get helperPrompt;
+
+  /// No description provided for @therapistPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My therapist is…'**
+  String get therapistPrompt;
+
+  /// No description provided for @roleTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'teacher'**
+  String get roleTeacher;
+
+  /// No description provided for @roleHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'helper'**
+  String get roleHelper;
+
+  /// No description provided for @roleTherapist.
+  ///
+  /// In en, this message translates to:
+  /// **'therapist'**
+  String get roleTherapist;
+
+  /// No description provided for @wayHomePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I get home?'**
+  String get wayHomePrompt;
+
+  /// No description provided for @wayBus.
+  ///
+  /// In en, this message translates to:
+  /// **'bus'**
+  String get wayBus;
+
+  /// No description provided for @wayCar.
+  ///
+  /// In en, this message translates to:
+  /// **'car'**
+  String get wayCar;
+
+  /// No description provided for @wayWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'walk'**
+  String get wayWalk;
+
+  /// No description provided for @wayMotorbike.
+  ///
+  /// In en, this message translates to:
+  /// **'motorbike'**
+  String get wayMotorbike;
+
+  /// No description provided for @wayClub.
+  ///
+  /// In en, this message translates to:
+  /// **'after-school club'**
+  String get wayClub;
+
+  /// No description provided for @homeBus.
+  ///
+  /// In en, this message translates to:
+  /// **'I go home by bus.'**
+  String get homeBus;
+
+  /// No description provided for @homeCar.
+  ///
+  /// In en, this message translates to:
+  /// **'I go home by car.'**
+  String get homeCar;
+
+  /// No description provided for @homeWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'I walk home.'**
+  String get homeWalk;
+
+  /// No description provided for @homeMotorbike.
+  ///
+  /// In en, this message translates to:
+  /// **'I go home by motorbike.'**
+  String get homeMotorbike;
+
+  /// No description provided for @homeClub.
+  ///
+  /// In en, this message translates to:
+  /// **'After school I go to the club.'**
+  String get homeClub;
+
+  /// No description provided for @busPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My bus number is…'**
+  String get busPrompt;
+
+  /// No description provided for @busSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'My bus number is {n}.'**
+  String busSentence(String n);
+
+  /// No description provided for @whoseTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose turn is it?'**
+  String get whoseTurn;
+
+  /// No description provided for @childNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Child {n}'**
+  String childNoName(int n);
+
+  /// No description provided for @nextChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Next child'**
+  String get nextChild;
+
+  /// No description provided for @childrenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get childrenTitle;
+
+  /// No description provided for @addChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a child'**
+  String get addChild;
+
+  /// No description provided for @removeChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this child'**
+  String get removeChild;
+
+  /// No description provided for @removeChildAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} and everything saved for them? This cannot be undone.'**
+  String removeChildAsk(String name);
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @settingsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings below are for {name}.'**
+  String settingsFor(String name);
+
+  /// No description provided for @aboutEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'About this child'**
+  String get aboutEdit;
+
+  /// No description provided for @aboutAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All \"about me\" parts every day'**
+  String get aboutAll;
+
+  /// No description provided for @aboutAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: one a day, taking turns'**
+  String get aboutAllOff;
+
+  /// No description provided for @aboutLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'About me and my school'**
+  String get aboutLevel;
+
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Type only what the child is learning. Everything stays on this tablet and is never sent anywhere.'**
+  String get aboutPrivacy;
+
+  /// No description provided for @aboutMeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get aboutMeHeading;
+
+  /// No description provided for @mySchoolHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'My school'**
+  String get mySchoolHeading;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get fieldName;
+
+  /// No description provided for @fieldBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get fieldBirthday;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get fieldPhone;
+
+  /// No description provided for @fieldHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House number'**
+  String get fieldHouse;
+
+  /// No description provided for @fieldStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street or village'**
+  String get fieldStreet;
+
+  /// No description provided for @fieldDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get fieldDistrict;
+
+  /// No description provided for @fieldSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get fieldSchool;
+
+  /// No description provided for @fieldGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get fieldGrade;
+
+  /// No description provided for @fieldTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown-up {n} at school'**
+  String fieldTeacher(int n);
+
+  /// No description provided for @fieldRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get fieldRole;
+
+  /// No description provided for @fieldWayHome.
+  ///
+  /// In en, this message translates to:
+  /// **'How they get home'**
+  String get fieldWayHome;
+
+  /// No description provided for @fieldBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus number'**
+  String get fieldBus;
+
+  /// No description provided for @fieldAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get fieldAnimal;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @animalOwl.
+  ///
+  /// In en, this message translates to:
+  /// **'owl'**
+  String get animalOwl;
+
+  /// No description provided for @animalDuck.
+  ///
+  /// In en, this message translates to:
+  /// **'duck'**
+  String get animalDuck;
+
+  /// No description provided for @animalBear.
+  ///
+  /// In en, this message translates to:
+  /// **'bear'**
+  String get animalBear;
+
+  /// No description provided for @animalPuppy.
+  ///
+  /// In en, this message translates to:
+  /// **'puppy'**
+  String get animalPuppy;
+
+  /// No description provided for @animalBunny.
+  ///
+  /// In en, this message translates to:
+  /// **'bunny'**
+  String get animalBunny;
+
+  /// No description provided for @animalCat.
+  ///
+  /// In en, this message translates to:
+  /// **'cat'**
+  String get animalCat;
+
+  /// No description provided for @aboutNeedsDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it in \"About this child\" first'**
+  String get aboutNeedsDetails;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1585,8 +2154,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'th'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'th'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

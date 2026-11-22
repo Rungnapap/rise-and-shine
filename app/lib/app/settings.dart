@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/storage.dart';
+import '../features/children/children.dart';
 import '../features/calendar/domain/calendar_steps.dart';
 import '../features/myday/domain/activities.dart';
 import '../features/today/domain/today.dart';
@@ -28,7 +29,28 @@ enum MorningPart {
   clothes,
   calm,
   needs,
+  // Milestone 8 (full version): About me and My school.
+  aboutName,
+  aboutBirthday,
+  aboutPhone,
+  aboutAddress,
+  school,
+  grade,
+  teachers,
+  wayHome,
 }
+
+/// The "about me" and "my school" parts (they take turns, one a day).
+const aboutParts = [
+  MorningPart.aboutName,
+  MorningPart.aboutBirthday,
+  MorningPart.aboutPhone,
+  MorningPart.aboutAddress,
+  MorningPart.school,
+  MorningPart.grade,
+  MorningPart.teachers,
+  MorningPart.wayHome,
+];
 
 /// Which parts are on for a new install. A long morning is hard for many
 /// children, so some extra parts start off (the grown-ups can switch them on).
@@ -45,6 +67,15 @@ const defaultParts = {
   MorningPart.temperature,
   MorningPart.clothes,
   MorningPart.calm,
+  // They only appear once a grown-up has typed the child's details. The
+  // address starts off: it is the most private.
+  MorningPart.aboutName,
+  MorningPart.aboutBirthday,
+  MorningPart.aboutPhone,
+  MorningPart.school,
+  MorningPart.grade,
+  MorningPart.teachers,
+  MorningPart.wayHome,
 };
 
 MorningPart partOf(CalendarPart p) => switch (p) {
@@ -68,6 +99,8 @@ class AppSettings {
     this.voiceOn = true,
     this.schedule = defaultSchedule,
     this.needs = defaultNeeds,
+    this.aboutLevel = Level.match,
+    this.aboutAll = false,
   });
 
   /// null = the tablet's own language.
@@ -103,6 +136,12 @@ class AppSettings {
   /// Things to bring, for "What do I need today?" (ME-2).
   final List<Need> needs;
 
+  /// The level for About me and My school.
+  final Level aboutLevel;
+
+  /// true = every "about me" part every day; false = one a day, taking turns.
+  final bool aboutAll;
+
   Level levelFor(CalendarPart part) => levels[part] ?? Level.match;
 
   /// The level shown as "all parts", or null when the parts differ.
@@ -123,6 +162,8 @@ class AppSettings {
     bool? voiceOn,
     List<Activity>? schedule,
     List<Need>? needs,
+    Level? aboutLevel,
+    bool? aboutAll,
   }) => AppSettings(
     locale: locale == null ? this.locale : locale(),
     buddhistYear: buddhistYear ?? this.buddhistYear,
@@ -135,6 +176,8 @@ class AppSettings {
     voiceOn: voiceOn ?? this.voiceOn,
     schedule: schedule ?? this.schedule,
     needs: needs ?? this.needs,
+    aboutLevel: aboutLevel ?? this.aboutLevel,
+    aboutAll: aboutAll ?? this.aboutAll,
   );
 
   Map<String, Object?> toJson() => {
@@ -151,6 +194,8 @@ class AppSettings {
     'voiceOn': voiceOn,
     'schedule': [for (final a in schedule) a.name],
     'needs': [for (final n in needs) n.name],
+    'aboutLevel': aboutLevel.name,
+    'aboutAll': aboutAll,
   };
 
   /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
@@ -190,15 +235,19 @@ class AppSettings {
       voiceOn: j['voiceOn'] as bool? ?? true,
       schedule: j.containsKey('schedule') ? schedule : defaultSchedule,
       needs: j.containsKey('needs') ? [for (final n in j['needs'] as List) ?byName(Need.values, n)] : defaultNeeds,
+      aboutLevel: byName(Level.values, j['aboutLevel']) ?? Level.match,
+      aboutAll: j['aboutAll'] as bool? ?? false,
     );
   }
 }
 
+/// The settings of the child using the app now (each child has their own).
 class SettingsController extends Notifier<AppSettings> {
-  static const _key = 'settings';
+  late String _key;
 
   @override
   AppSettings build() {
+    _key = watchChildKey(ref, 'settings');
     final saved = ref.read(prefsProvider).getString(_key);
     if (saved == null) return const AppSettings();
     try {
@@ -220,6 +269,8 @@ class SettingsController extends Notifier<AppSettings> {
   void setAnimalVoices(bool value) => _set(state.copyWith(animalVoices: value));
   void setSounds(bool value) => _set(state.copyWith(sounds: value));
   void setVoiceOn(bool value) => _set(state.copyWith(voiceOn: value));
+  void setAboutLevel(Level value) => _set(state.copyWith(aboutLevel: value));
+  void setAboutAll(bool value) => _set(state.copyWith(aboutAll: value));
   void setSchedule(List<Activity> value) => _set(state.copyWith(schedule: List.unmodifiable(value)));
 
   /// Adds or removes one thing from "What do I need today?".

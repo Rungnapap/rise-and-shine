@@ -6,7 +6,10 @@ import '../../app/settings.dart';
 import '../../app/tokens.dart';
 import '../../app/voices.dart';
 import '../../core/speaker.dart';
+import '../about/domain/about.dart';
 import '../calendar/domain/calendar_steps.dart';
+import '../children/about_child_screen.dart';
+import '../children/children.dart';
 import '../friends/friends.dart';
 import '../myday/presentation/schedule_editor.dart';
 import '../today/domain/today.dart';
@@ -26,6 +29,7 @@ class GrownUpScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context)!;
     final s = ref.watch(settingsProvider);
     final c = ref.read(settingsProvider.notifier);
+    final c2 = ref.read(childrenProvider.notifier);
     final full = ref.watch(fullProvider);
     void push(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
     Widget heading(String text) => Padding(
@@ -58,6 +62,36 @@ class GrownUpScreen extends ConsumerWidget {
       MorningPart.clothes => t.partClothes,
       MorningPart.calm => t.partCalm,
       MorningPart.needs => t.partNeeds,
+      MorningPart.aboutName => t.partName,
+      MorningPart.aboutBirthday => t.partBirthday,
+      MorningPart.aboutPhone => t.partPhone,
+      MorningPart.aboutAddress => t.partAddress,
+      MorningPart.school => t.partSchool,
+      MorningPart.grade => t.partGrade,
+      MorningPart.teachers => t.partTeachers,
+      MorningPart.wayHome => t.partWayHome,
+    };
+    final children = ref.watch(childrenProvider);
+    final active = ref.watch(activeChildProvider);
+    final me = ref.watch(currentAboutProvider);
+    String childName(int i) {
+      final n = ref.watch(aboutProvider(children[i].id)).name.trim();
+      return n.isEmpty ? t.childNoName(i + 1) : n;
+    }
+
+    final activeIndex = children.indexWhere((c) => c.id == active);
+
+    /// An "about me" part with nothing typed yet for this child.
+    bool missing(MorningPart p) => switch (p) {
+      MorningPart.aboutName => nameTiles(me.name).isEmpty,
+      MorningPart.aboutBirthday => me.birthday == null,
+      MorningPart.aboutPhone => me.phone.isEmpty,
+      MorningPart.aboutAddress => !me.hasAddress,
+      MorningPart.school => me.school.trim().isEmpty,
+      MorningPart.grade => me.grade == null,
+      MorningPart.teachers => me.teachers.isEmpty,
+      MorningPart.wayHome => me.wayHome == null,
+      _ => false,
     };
 
     return Scaffold(
@@ -77,6 +111,49 @@ class GrownUpScreen extends ConsumerWidget {
                   subtitle: Text(t.fullPitch),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => push(const UnlockScreen()),
+                ),
+
+              heading(t.childrenTitle),
+              for (var i = 0; i < children.length; i++)
+                ListTile(
+                  key: ValueKey('pick-child-${children[i].id}'),
+                  minTileHeight: 64,
+                  selected: children[i].id == active,
+                  selectedTileColor: RiseColors.blueSoft,
+                  leading: ChildAvatar(child: children[i], size: 48),
+                  title: Text(childName(i)),
+                  // Tap a child: the settings below become theirs.
+                  onTap: () => ref.read(activeChildProvider.notifier).choose(children[i].id),
+                  trailing: IconButton(
+                    key: ValueKey('edit-child-${children[i].id}'),
+                    tooltip: t.aboutEdit,
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: () => push(AboutChildScreen(id: children[i].id)),
+                  ),
+                ),
+              ListTile(
+                key: const ValueKey('add-child'),
+                minTileHeight: 56,
+                leading: const Icon(Icons.person_add_alt_1_rounded),
+                title: Text(t.addChild),
+                subtitle: full ? null : locked,
+                enabled: children.length < maxChildren,
+                onTap: () {
+                  if (!full) {
+                    push(const UnlockScreen());
+                    return;
+                  }
+                  final id = c2.add(copyFrom: active);
+                  if (id != null) push(AboutChildScreen(id: id));
+                },
+              ),
+              if (children.length > 1 && activeIndex >= 0)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Text(
+                    t.settingsFor(childName(activeIndex)),
+                    style: const TextStyle(fontWeight: FontWeight.w700, color: RiseColors.ink),
+                  ),
                 ),
 
               heading(t.levelTitle),
@@ -114,6 +191,18 @@ class GrownUpScreen extends ConsumerWidget {
                           items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
                         ),
                       ),
+                    ListTile(
+                      minTileHeight: 56,
+                      title: Text(t.aboutLevel),
+                      trailing: DropdownButton<Level>(
+                        key: const ValueKey('level-about'),
+                        value: s.aboutLevel,
+                        onChanged: (v) {
+                          if (v != null) c.setAboutLevel(v);
+                        },
+                        items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                      ),
+                    ),
                   ],
                 ),
 
@@ -124,7 +213,19 @@ class GrownUpScreen extends ConsumerWidget {
                   value: s.parts.contains(p) && partAllowed(p, full: full),
                   onChanged: partAllowed(p, full: full) ? (v) => c.setPart(p, v) : null,
                   title: Text(partName(p)),
-                  subtitle: partAllowed(p, full: full) ? null : locked,
+                  subtitle: !partAllowed(p, full: full)
+                      ? locked
+                      : (missing(p) && s.parts.contains(p)
+                            ? Text(t.aboutNeedsDetails, style: const TextStyle(color: RiseColors.muted))
+                            : null),
+                ),
+              if (full)
+                SwitchListTile(
+                  key: const ValueKey('about-all'),
+                  value: s.aboutAll,
+                  onChanged: c.setAboutAll,
+                  title: Text(t.aboutAll),
+                  subtitle: s.aboutAll ? null : Text(t.aboutAllOff),
                 ),
               if (full && s.parts.contains(MorningPart.needs))
                 ExpansionTile(
