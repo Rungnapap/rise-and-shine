@@ -133,7 +133,9 @@ Later: CAL-5, WX-2, DAY-3, RW-3, ST-5, Swedish, iPad.
 - **No server.** Everything is saved on the tablet. No account, no internet needed.
 - **Voice:** the tablet's built-in voice to start (free). Option: record a real voice for the
   ~150 words the app says, which sounds much nicer to children (see section 9).
-- **Payment:** Google Play's own payment system, through RevenueCat (already used in HukTalk, free at this size).
+- **Payment:** Google Play's own payment system with Google's `in_app_purchase` package (owner's choice
+  2026-11-22, Milestone 9): no extra account or company, one-time product `full_version`, ฿149.
+  Purchases are checked on the tablet (no server).
 
 ## 7. Costs
 
@@ -160,8 +162,8 @@ Later: CAL-5, WX-2, DAY-3, RW-3, ST-5, Swedish, iPad.
    yourself or with AI; clipart bought with a "printables only" licence usually does not cover apps.
 3. **Life skills.** Which life-skills pages are in the binder? They decide what goes in section C/E.
 4. **The voice.** Built-in tablet voice, or record a real voice (yours or someone else's)?
-5. **The name.** Pearson sells an English course called "Rise and Shine". For an app, adding your brand
-   (for example "LEM Rise & Shine Morning") lowers the risk. Not legal advice; worth a check.
+5. **The name.** Decided 2026-11-22: **LEM Rise & Shine Morning** in the store (the brand lowers the
+   risk of a clash with Pearson's "Rise and Shine" course; not legal advice), "Rise & Shine" under the icon.
 6. **Price.** Suggested: free part + one payment of about ฿149–199 (49 kr in Sweden).
 
 ## Milestone 7 additions (2026-11-22, from the printable binder)

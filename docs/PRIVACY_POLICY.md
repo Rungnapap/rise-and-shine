@@ -1,17 +1,20 @@
-# Privacy policy: Rise & Shine Morning (DRAFT)
+# Privacy policy: LEM Rise & Shine Morning (DRAFT)
+
+The web page version (Thai and English) is `docs/store/privacy.html`. Change both if you change one.
 
 > **Draft written by Claude on 2026-11-22. Not legal advice.** Have it checked (Thai PDPA, EU GDPR,
 > Google Play Families policy) before publishing. Replace everything in [square brackets].
 
 **Last updated:** [date]
 
-Rise & Shine Morning ("the app") is made by [RPro IT, owner's full name], [address in Sweden]
+LEM Rise & Shine Morning ("the app") is made by [RPro IT, owner's full name], [address in Sweden]
 ("we"). Contact: [email address].
 
 ## The short version
 
 - **We collect nothing.** The app has no account, no sign-in, no ads, no analytics and no tracking.
-- **Everything stays on the tablet.** The app does not use the internet.
+- **Everything stays on the tablet.** The app uses the internet only to talk to Google Play when a
+  grown-up buys the full version, or to check an earlier purchase.
 - **Children can use it safely.** No child's name, voice, picture or answer ever leaves the device.
 
 ## What the app stores, and where
@@ -39,11 +42,11 @@ terms.
 
 ## Buying the full version
 
-Payments are handled entirely by Google Play. We never see card details. Google tells the app only
-whether the full version was bought. Google's privacy policy applies to the payment.
-
-[If a payment service such as RevenueCat is used: name it here, and say what it receives
-(an anonymous purchase ID, the product and the store receipt), and link its privacy policy.]
+Payments are handled entirely by Google Play. We never see card details or who bought. Google tells
+the app only whether the full version was bought on this Google account. When the app starts without
+the full version, it asks Google Play once whether it was bought before (for example on a new tablet);
+without internet it simply skips this. No other payment service is used. Google's privacy policy
+applies to the payment.
 
 ## Children
 
