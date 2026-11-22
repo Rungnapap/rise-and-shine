@@ -3,3 +3,5 @@
 *.jks
 key.properties
 *.apk
+*.aab
+store-upload/
