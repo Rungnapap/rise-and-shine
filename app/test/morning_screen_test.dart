@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -254,6 +256,33 @@ void main() {
       await tester.tap(card('Monday'));
       await tester.pump(const Duration(milliseconds: 450));
       expect(tester.getTopLeft(find.byKey(const ValueKey('sunny-paint'))), at);
+      await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('each part has its animal friend from the binder', (tester) async {
+      await startApp(tester);
+      expect(find.byKey(const ValueKey('friend-owl')), findsOneWidget);
+      await calendarLevel1(tester);
+      expect(find.byKey(const ValueKey('friend-duck')), findsOneWidget);
+      await tapAndNext(tester, pick('sunny'));
+      expect(find.byKey(const ValueKey('friend-bear')), findsOneWidget);
+      await tapAndNext(tester, pick('happy'));
+      expect(find.byKey(const ValueKey('friend-puppy')), findsOneWidget);
+    });
+
+    testWidgets('the friend hops when the answer is right', (tester) async {
+      await startApp(tester, animations: true);
+      await tester.pump(const Duration(milliseconds: 600));
+      final owl = find.byKey(const ValueKey('friend-owl'));
+      final pic = find.descendant(of: owl, matching: find.byType(Stack)).first;
+      final rest = tester.getRect(pic).top;
+      await tester.tap(card('Monday'));
+      var top = rest;
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        top = min(top, tester.getRect(pic).top);
+      }
+      expect(top, lessThan(rest - 10));
       await tester.pump(const Duration(seconds: 3));
     });
 

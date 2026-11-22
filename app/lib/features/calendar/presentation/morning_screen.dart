@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
 import '../../../core/speaker.dart';
 import '../../../core/storage.dart';
+import '../../friends/friends.dart';
 import '../../grownup/grown_up_screen.dart';
 import '../../grownup/lock.dart';
 import '../../myday/domain/activities.dart';
@@ -25,6 +27,16 @@ import 'words.dart';
 
 /// The kinds of stage in the morning, in order.
 enum StageKind { calendar, weather, feeling, myDay, finish }
+
+/// The binder's animal friend for each part (owl = calendar, duck = weather,
+/// bear = feelings, puppy = the school day). The finish belongs to Sunny.
+Friend? friendFor(StageKind kind) => switch (kind) {
+  StageKind.calendar => Friend.owl,
+  StageKind.weather => Friend.duck,
+  StageKind.feeling => Friend.bear,
+  StageKind.myDay => Friend.puppy,
+  StageKind.finish => null,
+};
 
 class _Stage {
   const _Stage(this.kind, [this.step]);
@@ -296,13 +308,28 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         child: LayoutBuilder(
           builder: (context, box) {
             final wide = box.maxWidth >= 720;
+            final friend = friendFor(stage.kind);
             final sunny = Sunny(
               key: const ValueKey('sunny'),
-              size: wide ? 150 : 52,
+              size: wide ? (friend == null ? 150 : 96) : 52,
               mood: _mood,
               move: _move,
               moveId: _moveId,
               still: settings.calm,
+            );
+            // The part's animal friend hops in; Sunny stays as the host.
+            Widget buddy(double size) => FriendSwitcher(
+              still: settings.calm,
+              child: friend == null
+                  ? SizedBox(key: const ValueKey('no-friend'), width: size)
+                  : AnimalFriend(
+                      key: ValueKey('friend-${friend.name}'),
+                      friend: friend,
+                      size: size,
+                      move: _move,
+                      moveId: _moveId,
+                      still: settings.calm,
+                    ),
             );
             final Widget content = switch (stage.kind) {
               StageKind.calendar => _CalendarStepView(
@@ -349,6 +376,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                 weather: _weather,
                 feeling: _feeling,
                 showStar: !wide,
+                moveId: _moveId,
+                still: settings.calm,
                 onSay: _say,
                 onRestart: _restart,
                 onMyDay: hasMyDay ? _openMyDay : null,
@@ -360,7 +389,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   stage: _stage,
                   names: [for (final st in stages) name(st)],
                   icons: [for (final st in stages) icon(st)],
-                  leading: wide ? null : sunny,
+                  leading: wide ? null : (friend == null ? sunny : buddy(52)),
                   onMyDay: hasMyDay ? _openMyDay : null,
                   onOpenSettings: _openGrownUps,
                 ),
@@ -370,7 +399,13 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                           children: [
                             SizedBox(
                               width: 180,
-                              child: Align(alignment: const Alignment(0, 0.5), child: sunny),
+                              child: Align(
+                                alignment: const Alignment(0, 0.5),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [sunny, if (friend != null) buddy(min(150, box.maxHeight * 0.3))],
+                                ),
+                              ),
                             ),
                             Expanded(child: content),
                           ],
@@ -881,6 +916,8 @@ class _FinishView extends StatelessWidget {
     required this.weather,
     required this.feeling,
     required this.showStar,
+    required this.moveId,
+    required this.still,
     required this.onSay,
     required this.onRestart,
     required this.onMyDay,
@@ -889,6 +926,10 @@ class _FinishView extends StatelessWidget {
   final String calendar;
   final Weather? weather;
   final Feeling? feeling;
+
+  /// The friends dance along with Sunny each time this changes.
+  final int moveId;
+  final bool still;
 
   /// On wide screens big Sunny dances instead of the star.
   final bool showStar;
@@ -933,6 +974,21 @@ class _FinishView extends StatelessWidget {
               ),
             ],
           ),
+          if (!short)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                key: const ValueKey('friends-party'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final f in [Friend.owl, Friend.duck, Friend.bear, Friend.puppy])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: AnimalFriend(friend: f, size: 72, move: SunnyMove.dance, moveId: moveId, still: still),
+                    ),
+                ],
+              ),
+            ),
           SizedBox(height: short ? 6 : 14),
           Wrap(
             alignment: WrapAlignment.center,
