@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/pics.dart';
 import '../domain/activities.dart';
 
 String activityWord(AppLocalizations t, Activity a) => switch (a) {
@@ -24,37 +25,84 @@ String activityWord(AppLocalizations t, Activity a) => switch (a) {
   Activity.bath => t.actBath,
   Activity.bedtime => t.actBedtime,
   Activity.goHome => t.actGoHome,
+  Activity.morningWork => t.actMorningWork,
+  Activity.reading => t.actReading,
+  Activity.writing => t.actWriting,
+  Activity.math => t.actMath,
+  Activity.centers => t.actCenters,
+  Activity.recess => t.actRecess,
+  Activity.gym => t.actGym,
+  Activity.library => t.actLibrary,
+  Activity.computer => t.actComputer,
+  Activity.ot => t.actOt,
+  Activity.pt => t.actPt,
+  Activity.quietTime => t.actQuietTime,
+  Activity.choiceTime => t.actChoiceTime,
+  Activity.sensoryBreak => t.actSensoryBreak,
+  Activity.therapy => t.actTherapy,
+  Activity.bus => t.actBus,
+  Activity.car => t.actCar,
+  Activity.assembly => t.actAssembly,
+  Activity.fieldTrip => t.actFieldTrip,
+  Activity.science => t.actScience,
+  Activity.socialStudies => t.actSocialStudies,
+  Activity.specials => t.actSpecials,
+  Activity.cleanUp => t.actCleanUp,
+  Activity.packUp => t.actPackUp,
+  Activity.change => t.actChange,
 };
 
-/// Placeholder pictures (Material icons, free to use) until the binder's own
-/// artwork can be used.
-(IconData, Color) activityIcon(Activity a) => switch (a) {
-  Activity.arrive => (Icons.school_rounded, const Color(0xFF5B8DEF)),
-  Activity.circleTime => (Icons.groups_rounded, const Color(0xFF6C4BC4)),
-  Activity.learning => (Icons.menu_book_rounded, const Color(0xFF3F7FD6)),
-  Activity.snack => (Icons.cookie_rounded, const Color(0xFFC98A3A)),
-  Activity.play => (Icons.toys_rounded, const Color(0xFFF08A2B)),
-  Activity.outside => (Icons.park_rounded, const Color(0xFF3FB27F)),
-  Activity.washHands => (Icons.wash_rounded, const Color(0xFF3FA7D6)),
-  Activity.toilet => (Icons.wc_rounded, const Color(0xFF6B7690)),
-  Activity.lunch => (Icons.restaurant_rounded, const Color(0xFFE0663D)),
-  Activity.rest => (Icons.bed_rounded, const Color(0xFF8C7AE6)),
-  Activity.story => (Icons.auto_stories_rounded, const Color(0xFFD6539A)),
-  Activity.art => (Icons.palette_rounded, const Color(0xFFE85D75)),
-  Activity.music => (Icons.music_note_rounded, const Color(0xFF9B59B6)),
-  Activity.speech => (Icons.record_voice_over_rounded, const Color(0xFF2E9C8F)),
-  Activity.exercise => (Icons.directions_run_rounded, const Color(0xFF2FA35A)),
-  Activity.breakfast => (Icons.free_breakfast_rounded, const Color(0xFFC98A3A)),
-  Activity.getDressed => (Icons.checkroom_rounded, const Color(0xFF5B8DEF)),
-  Activity.bath => (Icons.bathtub_rounded, const Color(0xFF3FA7D6)),
-  Activity.bedtime => (Icons.bedtime_rounded, const Color(0xFF6C4BC4)),
-  Activity.goHome => (Icons.home_rounded, const Color(0xFFF08A2B)),
+/// The binder's picture for each card. Breakfast, bath and bedtime are drawn
+/// for the app in the binder's style (assets/pics/app-*.svg).
+String activityPic(Activity a) => switch (a) {
+  Activity.arrive => 'arrive',
+  Activity.circleTime => 'circle',
+  Activity.learning => 'morning-work',
+  Activity.snack => 'snack',
+  Activity.play => 'centers',
+  Activity.outside => 'recess',
+  Activity.washHands => 'wash-hands',
+  Activity.toilet => 'bathroom',
+  Activity.lunch => 'lunch',
+  Activity.rest => 'quiet-time',
+  Activity.story => 'library-book',
+  Activity.art => 'art',
+  Activity.music => 'music',
+  Activity.speech => 'speech',
+  Activity.exercise => 'gym-shoes',
+  Activity.breakfast => 'app-breakfast',
+  Activity.getDressed => 't-shirt',
+  Activity.bath => 'app-bath',
+  Activity.bedtime => 'app-bedtime',
+  Activity.goHome => 'go-home',
+  Activity.morningWork => 'morning-work',
+  Activity.reading => 'reading',
+  Activity.writing => 'writing',
+  Activity.math => 'math',
+  Activity.centers => 'centers',
+  Activity.recess => 'recess',
+  Activity.gym => 'gym',
+  Activity.library => 'library',
+  Activity.computer => 'computer',
+  Activity.ot => 'ot',
+  Activity.pt => 'pt',
+  Activity.quietTime => 'quiet-time',
+  Activity.choiceTime => 'choice-time',
+  Activity.sensoryBreak => 'sensory-break',
+  Activity.therapy => 'therapy',
+  Activity.bus => 'bus',
+  Activity.car => 'car',
+  Activity.assembly => 'assembly',
+  Activity.fieldTrip => 'field-trip',
+  Activity.science => 'science',
+  Activity.socialStudies => 'social-studies',
+  Activity.specials => 'specials',
+  Activity.cleanUp => 'clean-up',
+  Activity.packUp => 'pack-up',
+  Activity.change => 'change',
 };
 
-Widget activityPicture(Activity a, double size) {
-  final (icon, color) = activityIcon(a);
-  return Icon(icon, size: size, color: color);
-}
+Widget activityPicture(Activity a, double size) => Pic(activityPic(a), size: size);
 
 /// "First circle time, then snack, then play." for listening to the whole day.
 String scheduleSentence(AppLocalizations t, List<Activity> schedule) {

@@ -197,6 +197,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feelWorried => 'worried';
 
   @override
+  String get feelSick => 'sick';
+
+  @override
+  String get feelExcited => 'excited';
+
+  @override
+  String get feelSilly => 'silly';
+
+  @override
+  String get feelScared => 'scared';
+
+  @override
   String get levelTitle => 'Level';
 
   @override
@@ -430,4 +442,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actGoHome => 'go home';
+
+  @override
+  String get actMorningWork => 'morning work';
+
+  @override
+  String get actReading => 'reading';
+
+  @override
+  String get actWriting => 'writing';
+
+  @override
+  String get actMath => 'math';
+
+  @override
+  String get actCenters => 'centers';
+
+  @override
+  String get actRecess => 'recess';
+
+  @override
+  String get actGym => 'gym';
+
+  @override
+  String get actLibrary => 'library';
+
+  @override
+  String get actComputer => 'computer';
+
+  @override
+  String get actOt => 'OT';
+
+  @override
+  String get actPt => 'PT';
+
+  @override
+  String get actQuietTime => 'quiet time';
+
+  @override
+  String get actChoiceTime => 'choice time';
+
+  @override
+  String get actSensoryBreak => 'sensory break';
+
+  @override
+  String get actTherapy => 'therapy';
+
+  @override
+  String get actBus => 'bus';
+
+  @override
+  String get actCar => 'car';
+
+  @override
+  String get actAssembly => 'assembly';
+
+  @override
+  String get actFieldTrip => 'field trip';
+
+  @override
+  String get actScience => 'science';
+
+  @override
+  String get actSocialStudies => 'social studies';
+
+  @override
+  String get actSpecials => 'specials';
+
+  @override
+  String get actCleanUp => 'clean up';
+
+  @override
+  String get actPackUp => 'pack up';
+
+  @override
+  String get actChange => 'something new';
 }

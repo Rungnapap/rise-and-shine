@@ -440,6 +440,30 @@ abstract class AppLocalizations {
   /// **'worried'**
   String get feelWorried;
 
+  /// No description provided for @feelSick.
+  ///
+  /// In en, this message translates to:
+  /// **'sick'**
+  String get feelSick;
+
+  /// No description provided for @feelExcited.
+  ///
+  /// In en, this message translates to:
+  /// **'excited'**
+  String get feelExcited;
+
+  /// No description provided for @feelSilly.
+  ///
+  /// In en, this message translates to:
+  /// **'silly'**
+  String get feelSilly;
+
+  /// No description provided for @feelScared.
+  ///
+  /// In en, this message translates to:
+  /// **'scared'**
+  String get feelScared;
+
   /// No description provided for @levelTitle.
   ///
   /// In en, this message translates to:
@@ -865,6 +889,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'go home'**
   String get actGoHome;
+
+  /// No description provided for @actMorningWork.
+  ///
+  /// In en, this message translates to:
+  /// **'morning work'**
+  String get actMorningWork;
+
+  /// No description provided for @actReading.
+  ///
+  /// In en, this message translates to:
+  /// **'reading'**
+  String get actReading;
+
+  /// No description provided for @actWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'writing'**
+  String get actWriting;
+
+  /// No description provided for @actMath.
+  ///
+  /// In en, this message translates to:
+  /// **'math'**
+  String get actMath;
+
+  /// No description provided for @actCenters.
+  ///
+  /// In en, this message translates to:
+  /// **'centers'**
+  String get actCenters;
+
+  /// No description provided for @actRecess.
+  ///
+  /// In en, this message translates to:
+  /// **'recess'**
+  String get actRecess;
+
+  /// No description provided for @actGym.
+  ///
+  /// In en, this message translates to:
+  /// **'gym'**
+  String get actGym;
+
+  /// No description provided for @actLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'library'**
+  String get actLibrary;
+
+  /// No description provided for @actComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'computer'**
+  String get actComputer;
+
+  /// No description provided for @actOt.
+  ///
+  /// In en, this message translates to:
+  /// **'OT'**
+  String get actOt;
+
+  /// No description provided for @actPt.
+  ///
+  /// In en, this message translates to:
+  /// **'PT'**
+  String get actPt;
+
+  /// No description provided for @actQuietTime.
+  ///
+  /// In en, this message translates to:
+  /// **'quiet time'**
+  String get actQuietTime;
+
+  /// No description provided for @actChoiceTime.
+  ///
+  /// In en, this message translates to:
+  /// **'choice time'**
+  String get actChoiceTime;
+
+  /// No description provided for @actSensoryBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'sensory break'**
+  String get actSensoryBreak;
+
+  /// No description provided for @actTherapy.
+  ///
+  /// In en, this message translates to:
+  /// **'therapy'**
+  String get actTherapy;
+
+  /// No description provided for @actBus.
+  ///
+  /// In en, this message translates to:
+  /// **'bus'**
+  String get actBus;
+
+  /// No description provided for @actCar.
+  ///
+  /// In en, this message translates to:
+  /// **'car'**
+  String get actCar;
+
+  /// No description provided for @actAssembly.
+  ///
+  /// In en, this message translates to:
+  /// **'assembly'**
+  String get actAssembly;
+
+  /// No description provided for @actFieldTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'field trip'**
+  String get actFieldTrip;
+
+  /// No description provided for @actScience.
+  ///
+  /// In en, this message translates to:
+  /// **'science'**
+  String get actScience;
+
+  /// No description provided for @actSocialStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'social studies'**
+  String get actSocialStudies;
+
+  /// No description provided for @actSpecials.
+  ///
+  /// In en, this message translates to:
+  /// **'specials'**
+  String get actSpecials;
+
+  /// No description provided for @actCleanUp.
+  ///
+  /// In en, this message translates to:
+  /// **'clean up'**
+  String get actCleanUp;
+
+  /// No description provided for @actPackUp.
+  ///
+  /// In en, this message translates to:
+  /// **'pack up'**
+  String get actPackUp;
+
+  /// No description provided for @actChange.
+  ///
+  /// In en, this message translates to:
+  /// **'something new'**
+  String get actChange;
 }
 
 class _AppLocalizationsDelegate

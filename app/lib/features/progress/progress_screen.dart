@@ -5,7 +5,6 @@ import '../../app/l10n/app_localizations.dart';
 import '../../app/settings.dart';
 import '../../app/tokens.dart';
 import '../calendar/domain/calendar_steps.dart';
-import '../calendar/presentation/sunny.dart';
 import '../calendar/presentation/words.dart';
 import '../myday/data/my_day_state.dart';
 
@@ -83,7 +82,7 @@ class ProgressScreen extends ConsumerWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 ExcludeSemantics(
-                                  child: Sunny(size: 28, mood: moodFor(r.feeling!), still: true, rays: false),
+                                  child: feelingPicture(r.feeling!, 28),
                                 ),
                                 const SizedBox(width: 4),
                                 Text(feelingWord(t, r.feeling!)),

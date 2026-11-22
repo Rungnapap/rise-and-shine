@@ -1,4 +1,6 @@
 /// Picture cards for "My day" (DAY-1). The adult picks and orders them.
+/// The first 20 came first (home and school); the rest are the binder's school
+/// day cards. New ones go at the end; saved schedules are kept by name.
 enum Activity {
   arrive,
   circleTime,
@@ -20,6 +22,31 @@ enum Activity {
   bath,
   bedtime,
   goHome,
+  morningWork,
+  reading,
+  writing,
+  math,
+  centers,
+  recess,
+  gym,
+  library,
+  computer,
+  ot,
+  pt,
+  quietTime,
+  choiceTime,
+  sensoryBreak,
+  therapy,
+  bus,
+  car,
+  assembly,
+  fieldTrip,
+  science,
+  socialStudies,
+  specials,
+  cleanUp,
+  packUp,
+  change,
 }
 
 /// A typical school day, used until the adult changes it.

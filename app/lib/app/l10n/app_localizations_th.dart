@@ -197,6 +197,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get feelWorried => 'กังวล';
 
   @override
+  String get feelSick => 'ไม่สบาย';
+
+  @override
+  String get feelExcited => 'ตื่นเต้น';
+
+  @override
+  String get feelSilly => 'ขี้เล่น';
+
+  @override
+  String get feelScared => 'กลัว';
+
+  @override
   String get levelTitle => 'ระดับ';
 
   @override
@@ -429,4 +441,79 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get actGoHome => 'กลับบ้าน';
+
+  @override
+  String get actMorningWork => 'งานยามเช้า';
+
+  @override
+  String get actReading => 'อ่านหนังสือ';
+
+  @override
+  String get actWriting => 'เขียนหนังสือ';
+
+  @override
+  String get actMath => 'คณิตศาสตร์';
+
+  @override
+  String get actCenters => 'มุมกิจกรรม';
+
+  @override
+  String get actRecess => 'พักเล่น';
+
+  @override
+  String get actGym => 'พลศึกษา';
+
+  @override
+  String get actLibrary => 'ห้องสมุด';
+
+  @override
+  String get actComputer => 'คอมพิวเตอร์';
+
+  @override
+  String get actOt => 'กิจกรรมบำบัด';
+
+  @override
+  String get actPt => 'กายภาพบำบัด';
+
+  @override
+  String get actQuietTime => 'เวลาเงียบ';
+
+  @override
+  String get actChoiceTime => 'เวลาเลือกเล่น';
+
+  @override
+  String get actSensoryBreak => 'พักผ่อนประสาทสัมผัส';
+
+  @override
+  String get actTherapy => 'บำบัด';
+
+  @override
+  String get actBus => 'รถโรงเรียน';
+
+  @override
+  String get actCar => 'รถยนต์';
+
+  @override
+  String get actAssembly => 'เข้าแถว';
+
+  @override
+  String get actFieldTrip => 'ทัศนศึกษา';
+
+  @override
+  String get actScience => 'วิทยาศาสตร์';
+
+  @override
+  String get actSocialStudies => 'สังคมศึกษา';
+
+  @override
+  String get actSpecials => 'วิชาพิเศษ';
+
+  @override
+  String get actCleanUp => 'เก็บของ';
+
+  @override
+  String get actPackUp => 'จัดกระเป๋า';
+
+  @override
+  String get actChange => 'มีเรื่องใหม่';
 }

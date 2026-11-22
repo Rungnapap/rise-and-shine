@@ -333,7 +333,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                 grid: PickGrid<Feeling>(
                   items: Feeling.values,
                   word: (f) => feelingWord(t, f),
-                  picture: (f, size) => Sunny(size: size, mood: moodFor(f), still: true, rays: false),
+                  picture: feelingPicture,
                   selected: _feeling,
                   onPick: _pickFeeling,
                 ),
@@ -957,7 +957,7 @@ class _FinishView extends StatelessWidget {
                   Text(report.first, style: sentenceStyle),
                 ],
                 if (feeling != null) ...[
-                  ExcludeSemantics(child: Sunny(size: 44, mood: moodFor(feeling!), still: true, rays: false)),
+                  ExcludeSemantics(child: feelingPicture(feeling!, 44)),
                   Text(report.last, style: sentenceStyle),
                 ],
               ],
