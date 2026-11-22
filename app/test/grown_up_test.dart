@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:rise_and_shine/app/settings.dart';
 import 'package:rise_and_shine/app/voices.dart';
+import 'package:rise_and_shine/core/sounds.dart';
 import 'package:rise_and_shine/features/friends/friends.dart';
 import 'package:rise_and_shine/features/unlock/store.dart';
 
@@ -119,6 +120,34 @@ void main() {
       await tester.tap(card('Monday'));
       await tester.pump();
       expect(app.speaker.voices.last, voiceOf(VoiceStyle.littleOne));
+      await next(tester);
+    });
+
+    testWidgets('soft sounds: chime when right, "hmm" when not, and none when switched off', (tester) async {
+      final app = await startApp(tester);
+      final wrong = [
+        'Sunday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ].firstWhere((w) => card(w).evaluate().isNotEmpty);
+      await tester.tap(card(wrong));
+      await tester.pump();
+      expect(app.sounds.played.last, Sfx.hmm);
+      await tester.tap(card('Monday'));
+      await tester.pump();
+      expect(app.sounds.played.last, Sfx.chime);
+      await next(tester);
+
+      await openGrownUps(tester);
+      await tapVisible(tester, find.byKey(const ValueKey('sounds')));
+      await closeGrownUps(tester);
+      final before = app.sounds.played.length;
+      await tester.tap(card('23'));
+      await tester.pump();
+      expect(app.sounds.played.length, before);
       await next(tester);
     });
 

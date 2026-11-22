@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'core/sounds.dart';
 import 'core/speaker.dart';
 import 'core/storage.dart';
 import 'features/unlock/store.dart';
@@ -21,6 +22,7 @@ Future<void> main() async {
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         speakerProvider.overrideWithValue(TtsSpeaker()),
+        soundProvider.overrideWithValue(AudioSoundPlayer()),
         if (_fakeStore) storeProvider.overrideWithValue(FakeStore()),
       ],
       child: const RiseApp(),

@@ -10,6 +10,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
 import '../../../app/voices.dart';
+import '../../../core/sounds.dart';
 import '../../../core/speaker.dart';
 import '../../../core/storage.dart';
 import '../../friends/friends.dart';
@@ -96,8 +97,28 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     ref.read(speakerProvider).say(text, _lang, voice: voiceFor(s, speaking));
   }
 
-  /// Sunny and the friend play [move]; a right answer also bursts sparkles.
-  void _sunny(SunnyMove move) => setState(() {
+  /// A soft sound effect, when the grown-ups have sounds on.
+  void _sfx(Sfx sfx) {
+    if (ref.read(settingsProvider).sounds) ref.read(soundProvider).play(sfx);
+  }
+
+  /// Sunny and the friend play [move]; a right answer also bursts sparkles and
+  /// chimes, a wrong one says a gentle "hmm?".
+  void _sunny(SunnyMove move) {
+    switch (move) {
+      case SunnyMove.cheer:
+        _sfx(Sfx.chime);
+      case SunnyMove.hmm:
+        _sfx(Sfx.hmm);
+      case SunnyMove.dance:
+        _sfx(Sfx.tada);
+      case SunnyMove.wave || SunnyMove.none:
+        break;
+    }
+    _moveSunny(move);
+  }
+
+  void _moveSunny(SunnyMove move) => setState(() {
     _move = move;
     _moveId++;
     if (move == SunnyMove.cheer || move == SunnyMove.dance) _sparkle++;
@@ -240,6 +261,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       _mood = moodFor(f);
     });
     _say(_t.feelSentence(feelingWord(_t, f)));
+    _sfx(Sfx.pop);
     _sunny(SunnyMove.wave);
     _advanceSoon();
   }

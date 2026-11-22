@@ -7,6 +7,7 @@ import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
 import '../../../app/voices.dart';
 import '../../friends/friends.dart';
+import '../../../core/sounds.dart';
 import '../../../core/speaker.dart';
 import '../../calendar/presentation/sunny.dart';
 import '../data/my_day_state.dart';
@@ -39,6 +40,7 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
     ref.read(myDayProvider.notifier).markDone(index);
     final allDone = ref.read(myDayProvider).length >= schedule.length;
     _say(allDone ? '${t.myDayDoneSay(activityWord(t, a))} ${t.myDayAllDone}' : t.myDayDoneSay(activityWord(t, a)));
+    if (ref.read(settingsProvider).sounds) ref.read(soundProvider).play(allDone ? Sfx.tada : Sfx.chime);
     setState(() {
       _move = allDone ? SunnyMove.dance : SunnyMove.cheer;
       _moveId++;

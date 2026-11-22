@@ -39,4 +39,5 @@ today's calendar, weather, feelings, visual schedule, in 3 levels (Match, Choose
 - App icon: `flutter test tool/icon_test.dart --update-goldens`, then `powershell -File tool/make_icons.ps1`
 - Binder pictures into the app (after changes in the binder project): `node tool/export_binder_pics.js "C:\Live Product\App\morning-binder"`
 - All pictures / animal friends as a sheet: `flutter test tool/pics_preview_test.dart --update-goldens`, `flutter test tool/friends_preview_test.dart --update-goldens`
+- Sound effects (after changing them): `node tool/make_sounds.js`
 - What still needs the owner: `docs/LAUNCH_CHECKLIST.md`

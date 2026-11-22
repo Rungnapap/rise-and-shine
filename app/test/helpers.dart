@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rise_and_shine/app/app.dart';
+import 'package:rise_and_shine/core/sounds.dart';
 import 'package:rise_and_shine/core/speaker.dart';
 import 'package:rise_and_shine/core/storage.dart';
 import 'package:rise_and_shine/features/calendar/domain/trace_shapes.dart';
@@ -26,7 +27,7 @@ final monday = DateTime(2026, 11, 23, 8, 30);
 
 /// Starts the app like a fresh install (unless [prefs] is given), with the
 /// full version unless [full] is false. The grown-up sum is always 3 + 4.
-Future<({RecordingSpeaker speaker, SharedPreferences prefs})> startApp(
+Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer sounds})> startApp(
   WidgetTester tester, {
   String lang = 'en',
   Size? size,
@@ -38,6 +39,7 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs})> startApp(
   PurchaseStore? store,
 }) async {
   final speaker = RecordingSpeaker();
+  final sounds = SilentSoundPlayer();
   if (prefs == null) {
     SharedPreferences.setMockInitialValues({'full': full});
     prefs = await SharedPreferences.getInstance();
@@ -61,6 +63,7 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs})> startApp(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         speakerProvider.overrideWithValue(speaker),
+        soundProvider.overrideWithValue(sounds),
         clockProvider.overrideWithValue(() => today ?? monday),
         lockSumProvider.overrideWithValue(() => (3, 4)),
         if (store != null) storeProvider.overrideWithValue(store),
@@ -74,7 +77,7 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs})> startApp(
   } else {
     await tester.pumpAndSettle();
   }
-  return (speaker: speaker, prefs: prefs);
+  return (speaker: speaker, prefs: prefs, sounds: sounds);
 }
 
 Finder card(String word) => find.byKey(ValueKey('card-$word'));
