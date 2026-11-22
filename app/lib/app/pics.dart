@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'moving_pics.dart';
@@ -71,6 +72,27 @@ abstract final class PicImages {
     _pictures[asset] = info;
     return info;
   });
+
+  /// Reads in every object picture and part, one at a time with a pause in
+  /// between, so the screen stays smooth. Story scenes are read when needed.
+  static Future<void> preloadAll() async {
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final names = [
+        for (final a in manifest.listAssets())
+          if (a.startsWith('assets/pics/') && a.endsWith('.svg') && !RegExp(r'/st-\d+\.svg$').hasMatch(a))
+            a.substring('assets/pics/'.length, a.length - '.svg'.length),
+      ];
+      // Moving pictures and their parts first: they wait for all their parts.
+      names.sort((a, b) => (b.contains('parts/') ? 1 : 0).compareTo(a.contains('parts/') ? 1 : 0));
+      for (final name in names) {
+        await load(name);
+        await Future<void>.delayed(const Duration(milliseconds: 8));
+      }
+    } catch (_) {
+      // Pictures are then read when they are first shown.
+    }
+  }
 
   /// The image side in pixels for a box of [size]: rounded up, so a picture
   /// that changes size a little does not make a new image every frame.

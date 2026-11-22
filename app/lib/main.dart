@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'app/pics.dart';
 import 'core/sounds.dart';
 import 'core/speaker.dart';
 import 'core/storage.dart';
@@ -28,4 +29,6 @@ Future<void> main() async {
       child: const RiseApp(),
     ),
   );
+  // Read the pictures in quietly after the first screen, so new cards show at once.
+  WidgetsBinding.instance.addPostFrameCallback((_) => PicImages.preloadAll());
 }
