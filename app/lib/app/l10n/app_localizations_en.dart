@@ -284,7 +284,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullTitle => 'Full version';
 
   @override
-  String get fullPitch => 'Unlock all 3 levels, feelings, My day and progress with one payment.';
+  String get fullPitch =>
+      'Unlock all 3 levels, feelings, My day and progress with one payment.';
 
   @override
   String get fullFeature1 => 'All 3 levels: Match, Choose, Trace & Write';

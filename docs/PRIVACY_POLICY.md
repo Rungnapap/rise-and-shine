@@ -1,0 +1,61 @@
+# Privacy policy: Rise & Shine Morning (DRAFT)
+
+> **Draft written by Claude on 2026-11-22. Not legal advice.** Have it checked (Thai PDPA, EU GDPR,
+> Google Play Families policy) before publishing. Replace everything in [square brackets].
+
+**Last updated:** [date]
+
+Rise & Shine Morning ("the app") is made by [RPro IT, owner's full name], [address in Sweden]
+("we"). Contact: [email address].
+
+## The short version
+
+- **We collect nothing.** The app has no account, no sign-in, no ads, no analytics and no tracking.
+- **Everything stays on the tablet.** The app does not use the internet.
+- **Children can use it safely.** No child's name, voice, picture or answer ever leaves the device.
+
+## What the app stores, and where
+
+The app stores a few things **only on the device it is installed on**, so it can work as expected:
+
+| What | Why |
+|---|---|
+| Grown-up settings (language, levels, which parts are on, voice settings) | So the app remembers how a grown-up set it up |
+| The picture schedule ("My day") and which steps are ticked today | So the child can tick off the day |
+| A short record of finished mornings (date, level, how many hints, chosen weather and feeling) | So grown-ups can see progress |
+| Whether the full version was bought | So the app works offline after buying |
+
+None of this is sent to us or to anyone else. It is deleted when the app is uninstalled, or when
+"Clear storage" is chosen for the app in the device's settings.
+
+## Speech
+
+The app reads words aloud using the text-to-speech engine that is already installed on the device
+(for example Google's speech engine). The app gives it the words to say on the device; the app itself
+sends nothing over the internet. The speech engine is made by another company and has its own privacy
+terms.
+
+## Buying the full version
+
+Payments are handled entirely by Google Play. We never see card details. Google tells the app only
+whether the full version was bought. Google's privacy policy applies to the payment.
+
+[If a payment service such as RevenueCat is used: name it here, and say what it receives
+(an anonymous purchase ID, the product and the store receipt), and link its privacy policy.]
+
+## Children
+
+The app is made for children together with their teachers and parents. It does not collect personal
+information from children. Settings and purchases are behind a grown-up lock (hold for 3 seconds, then
+answer a sum).
+
+## Your rights
+
+Because we do not collect or hold any personal data, there is nothing for us to give access to,
+correct or delete. All data on the device can be removed by uninstalling the app.
+Questions: [email address]. You can also complain to your data protection authority
+(in Sweden: IMY; in Thailand: the PDPC).
+
+## Changes
+
+If this policy changes, the new version will be published at this address with a new date.

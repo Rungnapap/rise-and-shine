@@ -34,3 +34,7 @@ today's calendar, weather, feelings, visual schedule, in 3 levels (Match, Choose
 ## Commands
 
 - Flutter SDK: `C:\src\flutter`. In `app\`: `flutter pub get`, `flutter analyze`, `flutter test`.
+- Test install file with a pretend store (unlock without paying): `flutter build apk --release --dart-define=FAKE_STORE=true`
+- Sunny's faces as a picture: `flutter test tool/sunny_preview_test.dart --update-goldens`
+- App icon: `flutter test tool/icon_test.dart --update-goldens`, then `powershell -File tool/make_icons.ps1`
+- What still needs the owner: `docs/LAUNCH_CHECKLIST.md`

@@ -1,4 +1,8 @@
-# Rise & Shine Morning: milestones (draft, waiting for approval)
+# Rise & Shine Morning: milestones
+
+**Status 2026-11-22:** Milestones 1 to 4 are built and tested. Milestone 5 is built as far as it can be
+without the owner's store account (free/full, unlock page, icon, privacy and store drafts). What is left
+is in `docs/LAUNCH_CHECKLIST.md`.
 
 One milestone at a time. Each ends with something you can try yourself.
 Feature IDs refer to `PRODUCT.md` section 4.
