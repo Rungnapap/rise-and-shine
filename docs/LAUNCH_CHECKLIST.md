@@ -51,7 +51,9 @@ Then I set up the signed store build (it reads the key from a local file that gi
 
 - **Privacy policy:** `docs/PRIVACY_POLICY.md` is a draft. Have it checked, fill in the [brackets],
   and put it on a public web page (it can be a simple free page).
-- **Data safety:** no data collected, no data shared (everything stays on the device).
+- **Data safety:** no data collected, no data shared (everything stays on the device). In Google's
+  terms, data that never leaves the device is not "collected", even the child details typed in
+  "About this child" (Milestone 8). Worth a second check when filling in the form.
 - **Target audience:** children (5 and under, 6–8) and the Families policy: no ads, purchases behind
   the grown-up lock (already done).
 - **Content rating** questionnaire: no violence, no chat, no ads.

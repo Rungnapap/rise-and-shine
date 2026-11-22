@@ -205,8 +205,10 @@ class _SpellStageState extends State<_SpellStage> {
           SizedBox(height: short ? 12 : 26),
           if (widget.keypad)
             // A phone's number keys: 1 2 3 / 4 5 6 / 7 8 9 / 0.
+            // On a short screen (a phone on its side) two rows of five, so
+            // every key is on screen.
             SizedBox(
-              width: (short ? 56 : 68) * 3 + 12 * 2 + 1,
+              width: short ? 56 * 5 + 12 * 4 + 1 : 68 * 3 + 12 * 2 + 1,
               child: Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 12,
@@ -624,9 +626,12 @@ class _BirthdayPartyState extends State<_BirthdayParty> with SingleTickerProvide
           SizedBox(height: short ? 6 : 12),
           Wrap(
             alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.end,
             spacing: 4,
             runSpacing: 4,
             children: [
+              // On a short screen the cake stands beside the candles.
+              if (short) ExcludeSemantics(child: Pic('birthday', size: 96)),
               for (var i = 0; i < widget.candles; i++)
                 Semantics(
                   button: true,
@@ -649,7 +654,7 @@ class _BirthdayPartyState extends State<_BirthdayParty> with SingleTickerProvide
                 ),
             ],
           ),
-          ExcludeSemantics(child: Pic('birthday', size: short ? 110 : 170)),
+          if (!short) ExcludeSemantics(child: Pic('birthday', size: 170)),
         ],
       ),
     );

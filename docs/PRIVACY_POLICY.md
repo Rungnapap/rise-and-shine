@@ -24,8 +24,10 @@ The app stores a few things **only on the device it is installed on**, so it can
 | The picture schedule ("My day") and which steps are ticked today | So the child can tick off the day |
 | A short record of finished mornings (date, level, how many hints, chosen weather and feeling) | So grown-ups can see progress |
 | Whether the full version was bought | So the app works offline after buying |
+| For each child, only what a grown-up chooses to type: first name, birthday, phone number, address, school, grade, names of grown-ups at school, how the child gets home, bus number, and an animal picture | So the child can practise "About me" and "My school" (all optional; the address part is off unless a grown-up switches it on) |
 
-None of this is sent to us or to anyone else. It is deleted when the app is uninstalled, or when
+None of this is sent to us or to anyone else. A child and everything saved for them can be removed in
+the grown-up area ("Remove this child"). Everything is deleted when the app is uninstalled, or when
 "Clear storage" is chosen for the app in the device's settings.
 
 ## Speech
@@ -52,7 +54,8 @@ answer a sum).
 ## Your rights
 
 Because we do not collect or hold any personal data, there is nothing for us to give access to,
-correct or delete. All data on the device can be removed by uninstalling the app.
+correct or delete. A grown-up can change or remove a child's details at any time in the grown-up
+area, and all data on the device can be removed by uninstalling the app.
 Questions: [email address]. You can also complain to your data protection authority
 (in Sweden: IMY; in Thailand: the PDPC).
 

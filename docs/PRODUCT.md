@@ -178,3 +178,22 @@ Later: CAL-5, WX-2, DAY-3, RW-3, ST-5, Swedish, iPad.
 | ME-1 | Calm corner | Only after a hard feeling (sad, angry, worried, scared, tired, sick): breathe with the balloon, drink water, a break, a hug, the quiet corner; "I'm OK now" any time |
 | ME-2 | What do I need today? | The grown-up picks the things (default backpack, lunch box, water bottle); the child ticks each |
 | WEA-2 | Weather chart | Each morning's weather fills the month's chart; from the finish screen and the grown-up area |
+
+## Milestone 8 additions (2026-11-22, from the printable binder)
+
+Bunny = About me, puppy = My school. Details are typed by a grown-up ("About this child") and stay on
+the tablet. A part only appears once its details are typed. One part a day, taking turns, unless the
+grown-up switches on "all every day". Level set separately ("About me and my school").
+
+| ID | Feature | Notes |
+|---|---|---|
+| ABT-1 | I can spell my name | Letter tiles (Thai: a vowel or tone mark above or below stays on its letter's tile). L1 soft letters in the spots, L2 two extra tiles, L3 write over the light name |
+| ABT-2 | My birthday | Month, date, then age (worked out by the app). On the day: a cake and one candle per year to blow out (tap) |
+| ABT-3 | My phone number | Number keys; spots in 3-3-4 (mobile) or 2-3-4 (Bangkok) |
+| ABT-4 | My address | House number, street or village, district. Off by default |
+| SCH-1 | My school | Word cards with made-up other schools |
+| SCH-2 | My grade | Thai อนุบาล 1–3, ป.1–6; English nursery, pre-K, kindergarten, 1st–6th grade |
+| SCH-3 | My teachers | Up to 3 grown-ups: teacher, helper, therapist |
+| SCH-4 | How I get home | Bus, car, walk, motorbike, after-school club (pictures) |
+| SCH-5 | My bus number | Only when going home by bus |
+| RW-3 | Several children | Up to 10, each with an animal picture, own settings, details, progress and My day. "Whose turn is it?" at the start; "Next child" at the finish. Full version only. Old data becomes child 1 |

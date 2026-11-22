@@ -307,7 +307,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fullTitle => 'เวอร์ชันเต็ม';
 
   @override
-  String get fullPitch => 'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
+  String get fullPitch =>
+      'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
 
   @override
   String get fullFeature1 => 'ครบ 3 ระดับ: จับคู่ เลือก ลากเส้นและเขียน';

@@ -1282,17 +1282,20 @@ class _CalendarStepView extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final traceHeight = (MediaQuery.sizeOf(context).height * 0.34).clamp(130.0, 300.0);
+    // A phone on its side: smaller boxes and cards, so the cards stay on screen.
+    final short = MediaQuery.sizeOf(context).height < 560;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      padding: EdgeInsets.fromLTRB(20, short ? 2 : 8, 20, 24),
       child: Column(
         children: [
           _PromptCard(
             prompt: prompt,
             onSay: onSay,
             onListen: () => onSay('$prompt ${step.answer}'),
-            slot: _Slot(step: step, placed: placed, hints: hints, onDrop: onTry),
+            compact: short,
+            slot: _Slot(step: step, placed: placed, hints: hints, onDrop: onTry, compact: short),
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: short ? 10 : 20),
           if (!placed && step.mode == StepMode.trace)
             TraceView(text: step.answer, height: traceHeight, onFinished: () => onTry(step.answer))
           else if (!placed)
@@ -1306,6 +1309,7 @@ class _CalendarStepView extends StatelessWidget {
                     key: ValueKey('card-$card'),
                     word: card,
                     hint: t.cardHint,
+                    compact: short,
                     onTap: () {
                       onSay(card);
                       onTry(card);
@@ -1322,7 +1326,15 @@ class _CalendarStepView extends StatelessWidget {
 /// The box the answer goes into. At Level 1 the answer shows faintly; at
 /// Level 2 it appears after two tries; while tracing it fills in at the end.
 class _Slot extends StatelessWidget {
-  const _Slot({required this.step, required this.placed, required this.hints, required this.onDrop});
+  const _Slot({
+    required this.step,
+    required this.placed,
+    required this.hints,
+    required this.onDrop,
+    this.compact = false,
+  });
+
+  final bool compact;
 
   final CalendarStep step;
   final bool placed;
@@ -1343,8 +1355,8 @@ class _Slot extends StatelessWidget {
           label: placed ? step.answer : (showAnswer ? t.slotEmpty(step.answer) : '?'),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 300),
-            constraints: const BoxConstraints(minWidth: 180, minHeight: RiseSizes.card),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            constraints: BoxConstraints(minWidth: compact ? 140 : 180, minHeight: compact ? 64 : RiseSizes.card),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 14 : 20, vertical: compact ? 4 : 8),
             decoration: BoxDecoration(
               color: placed ? RiseColors.greenSoft : (glow ? RiseColors.blueSoft : RiseColors.paper),
               borderRadius: BorderRadius.circular(18),
@@ -1359,7 +1371,7 @@ class _Slot extends StatelessWidget {
                 child: Text(
                   showAnswer ? step.answer : '?',
                   style: TextStyle(
-                    fontSize: 32,
+                    fontSize: compact ? 26 : 32,
                     fontWeight: FontWeight.w700,
                     color: placed ? RiseColors.ink : (glow ? RiseColors.blue : RiseColors.dash),
                   ),
@@ -1375,7 +1387,17 @@ class _Slot extends StatelessWidget {
 
 /// A word card. Drag it to the box, or tap it (easier for some hands).
 class _Card extends StatelessWidget {
-  const _Card({super.key, required this.word, required this.hint, required this.onTap, this.glow = false});
+  const _Card({
+    super.key,
+    required this.word,
+    required this.hint,
+    required this.onTap,
+    this.glow = false,
+    this.compact = false,
+  });
+
+  /// Smaller, for a phone on its side.
+  final bool compact;
 
   final String word;
   final String hint;
@@ -1385,8 +1407,8 @@ class _Card extends StatelessWidget {
   final bool glow;
 
   Widget _face({bool lifted = false}) => Container(
-    constraints: const BoxConstraints(minWidth: 150, minHeight: RiseSizes.card),
-    padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+    constraints: BoxConstraints(minWidth: compact ? 120 : 150, minHeight: compact ? 64 : RiseSizes.card),
+    padding: EdgeInsets.symmetric(horizontal: compact ? 16 : 22, vertical: compact ? 4 : 8),
     decoration: BoxDecoration(
       color: RiseColors.paper,
       borderRadius: BorderRadius.circular(18),
@@ -1406,7 +1428,7 @@ class _Card extends StatelessWidget {
       widthFactor: 1,
       child: Text(
         word,
-        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: RiseColors.ink),
+        style: TextStyle(fontSize: compact ? 26 : 32, fontWeight: FontWeight.w700, color: RiseColors.ink),
       ),
     ),
   );

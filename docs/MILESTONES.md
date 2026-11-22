@@ -76,7 +76,18 @@ Days-of-the-week train with day colours, yesterday/today/tomorrow (CAL-5), calen
 school days, season and temperature, dress the duck (WX-2), calm corner with the bear, what do I need
 today, monthly weather graph.
 
-## Milestone 8 — About me and My school (plan, waiting for approval)
+## Milestone 8 — About me and My school (done)
+
+**Done 2026-11-22** (screens in `docs/screens/m8/`). Built as planned, with the owner's three choices:
+one "about me" part a day taking turns (switch for all every day), the address off by default, and
+drawn people instead of teacher photos. Level 3 for the name is "write over the light letters"
+(there is no tracing guide for letters); the other word parts use Level 2 cards at Level 3. On a phone
+lying sideways the number keys come in two rows of five, and word cards are smaller.
+Checked on the emulator: the old data became child 1, the form, the candle party, the name, birthday,
+phone, school, teacher, way home with bus number, adding a second child and "Whose turn is it?".
+Not checked on a device: Thai names spoken letter by letter, and the voices.
+
+What was planned:
 
 From the binder's PER-1 to PER-4 and SCH-1 to SCH-5. Everything is typed by a grown-up, stays on the
 tablet and is never sent anywhere. All new parts are in the full version.
