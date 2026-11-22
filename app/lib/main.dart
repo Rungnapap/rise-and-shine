@@ -23,7 +23,7 @@ Future<void> main() async {
         prefsProvider.overrideWithValue(prefs),
         speakerProvider.overrideWithValue(TtsSpeaker()),
         soundProvider.overrideWithValue(AudioSoundPlayer()),
-        if (_fakeStore) storeProvider.overrideWithValue(FakeStore()),
+        storeProvider.overrideWithValue(_fakeStore ? FakeStore() : PlayStore()),
       ],
       child: const RiseApp(),
     ),

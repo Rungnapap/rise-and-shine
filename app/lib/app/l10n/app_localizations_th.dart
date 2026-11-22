@@ -308,19 +308,27 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get fullPitch =>
-      'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
+      'ปลดล็อกทุกอย่าง จ่ายครั้งเดียว ไม่มีรายเดือน ไม่มีโฆษณา';
 
   @override
   String get fullFeature1 => 'ครบ 3 ระดับ: จับคู่ เลือก ลากเส้นและเขียน';
 
   @override
-  String get fullFeature2 => 'วันนี้หนูรู้สึกอย่างไร';
+  String get fullFeature2 =>
+      'วันนี้หนูรู้สึกอย่างไร มุมสงบ และแต่งตัวให้เหมาะกับอากาศ';
 
   @override
   String get fullFeature3 => 'ตารางภาพประจำวัน';
 
   @override
   String get fullFeature4 => 'ความก้าวหน้าสำหรับผู้ใหญ่';
+
+  @override
+  String get fullFeature5 => 'เรื่องของหนู โรงเรียนของหนู และเด็กได้ถึง 10 คน';
+
+  @override
+  String get fullPending =>
+      'กำลังรอการชำระเงิน เวอร์ชันเต็มจะปลดล็อกเองเมื่อชำระเงินเสร็จ';
 
   @override
   String fullBuy(String price) {
@@ -331,7 +339,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fullRestore => 'เคยซื้อแล้ว';
 
   @override
-  String get fullUnavailable => 'ยังซื้อไม่ได้ในตอนนี้';
+  String get fullUnavailable =>
+      'การซื้อต้องใช้อินเทอร์เน็ตและ Google Play กรุณาลองใหม่ภายหลัง';
 
   @override
   String get fullThanks => 'ขอบคุณ! ปลดล็อกทุกอย่างแล้ว';

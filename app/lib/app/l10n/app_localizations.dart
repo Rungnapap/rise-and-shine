@@ -635,7 +635,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullPitch.
   ///
   /// In en, this message translates to:
-  /// **'Unlock all 3 levels, feelings, My day and progress with one payment.'**
+  /// **'Unlock everything with one payment. No subscription, no ads.'**
   String get fullPitch;
 
   /// No description provided for @fullFeature1.
@@ -647,7 +647,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullFeature2.
   ///
   /// In en, this message translates to:
-  /// **'How do I feel?'**
+  /// **'How do I feel?, the calm corner and what to wear'**
   String get fullFeature2;
 
   /// No description provided for @fullFeature3.
@@ -661,6 +661,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Progress for grown-ups'**
   String get fullFeature4;
+
+  /// No description provided for @fullFeature5.
+  ///
+  /// In en, this message translates to:
+  /// **'About me, My school and up to 10 children'**
+  String get fullFeature5;
+
+  /// No description provided for @fullPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is waiting. The full version unlocks by itself when the payment is done.'**
+  String get fullPending;
 
   /// No description provided for @fullBuy.
   ///
@@ -677,7 +689,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Buying is not available yet.'**
+  /// **'Buying needs the internet and Google Play. Please try again later.'**
   String get fullUnavailable;
 
   /// No description provided for @fullThanks.

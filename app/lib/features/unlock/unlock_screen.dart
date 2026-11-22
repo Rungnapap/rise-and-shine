@@ -19,30 +19,39 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
   bool _busy = false;
   String? _message;
 
-  Future<void> _run(Future<bool> Function() action, String failed) async {
+  Future<void> _run(Future<String?> Function(AppLocalizations t) action) async {
     setState(() {
       _busy = true;
       _message = null;
     });
     final t = AppLocalizations.of(context)!;
-    bool ok;
+    String? message;
     try {
-      ok = await action();
+      message = await action(t);
     } catch (_) {
-      ok = false;
+      message = t.fullFailed;
     }
     if (!mounted) return;
     setState(() {
       _busy = false;
-      _message = ok ? t.fullThanks : failed;
+      _message = message;
     });
   }
+
+  Future<String?> _buy(AppLocalizations t) async => switch (await ref.read(fullProvider.notifier).buy()) {
+        BuyResult.owned => t.fullThanks,
+        BuyResult.pending => t.fullPending,
+        BuyResult.cancelled => null,
+        BuyResult.failed => t.fullFailed,
+      };
+
+  Future<String?> _restore(AppLocalizations t) async =>
+      await ref.read(fullProvider.notifier).restore() ? t.fullThanks : t.fullNothingToRestore;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final full = ref.watch(fullProvider);
-    final c = ref.read(fullProvider.notifier);
     return Scaffold(
       appBar: AppBar(title: Text(t.fullTitle)),
       body: SafeArea(
@@ -54,7 +63,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
             else ...[
               Text(t.fullPitch, style: const TextStyle(fontSize: 18)),
               const SizedBox(height: 12),
-              for (final line in [t.fullFeature1, t.fullFeature2, t.fullFeature3, t.fullFeature4])
+              for (final line in [t.fullFeature1, t.fullFeature5, t.fullFeature2, t.fullFeature3, t.fullFeature4])
                 ListTile(
                   leading: const Icon(Icons.check_circle_rounded, color: RiseColors.green),
                   title: Text(line),
@@ -77,7 +86,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
                   return FilledButton(
                     key: const ValueKey('buy'),
                     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                    onPressed: _busy ? null : () => _run(c.buy, t.fullFailed),
+                    onPressed: _busy ? null : () => _run(_buy),
                     child: Text(t.fullBuy(price), style: const TextStyle(fontSize: 18)),
                   );
                 },
@@ -85,7 +94,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
               const SizedBox(height: 8),
               TextButton(
                 style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                onPressed: _busy ? null : () => _run(c.restore, t.fullNothingToRestore),
+                onPressed: _busy ? null : () => _run(_restore),
                 child: Text(t.fullRestore),
               ),
             ],

@@ -309,19 +309,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fullPitch =>
-      'Unlock all 3 levels, feelings, My day and progress with one payment.';
+      'Unlock everything with one payment. No subscription, no ads.';
 
   @override
   String get fullFeature1 => 'All 3 levels: Match, Choose, Trace & Write';
 
   @override
-  String get fullFeature2 => 'How do I feel?';
+  String get fullFeature2 => 'How do I feel?, the calm corner and what to wear';
 
   @override
   String get fullFeature3 => 'My day picture schedule';
 
   @override
   String get fullFeature4 => 'Progress for grown-ups';
+
+  @override
+  String get fullFeature5 => 'About me, My school and up to 10 children';
+
+  @override
+  String get fullPending =>
+      'The payment is waiting. The full version unlocks by itself when the payment is done.';
 
   @override
   String fullBuy(String price) {
@@ -332,7 +339,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullRestore => 'I already bought it';
 
   @override
-  String get fullUnavailable => 'Buying is not available yet.';
+  String get fullUnavailable =>
+      'Buying needs the internet and Google Play. Please try again later.';
 
   @override
   String get fullThanks => 'Thank you! Everything is unlocked.';
