@@ -199,3 +199,15 @@ grown-up switches on "all every day". Level set separately ("About me and my sch
 | SCH-4 | How I get home | Bus, car, walk, motorbike, after-school club (pictures) |
 | SCH-5 | My bus number | Only when going home by bus |
 | RW-3 | Several children | Up to 10, each with an animal picture, own settings, details, progress and My day. "Whose turn is it?" at the start; "Next child" at the finish. Full version only. Old data becomes child 1 |
+
+## Milestone 10 additions (2026-11-22, from LEM's Early Finisher Task Cards)
+
+| ID | Feature | Notes |
+|---|---|---|
+| LRN-1 | Learning time | 8 topics: letters, shapes, counting 1–10, first sounds, sight words, simple words, patterns, sorting. Sets of 8 cards, read aloud, the cat as friend. Free: Counting |
+| LRN-2 | 3 levels per topic | Match, Choose, Write (letter tiles, number keys or the word bank) |
+| LRN-3 | Thai cards | Thai consonants, Thai first sounds, Thai sight words and simple words; other topics with Thai words |
+| LRN-4 | Grown-ups | Topics on/off, level per topic, progress per child (cards, right the first time, sets) |
+
+Card words (cat, แมว…) live in `learning/domain/learn_words.dart` as card content, like the words of a
+book; the app's own interface text stays in the l10n files.

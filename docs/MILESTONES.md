@@ -126,10 +126,36 @@ change each day. Suggested: one "about me" card a day, taking turns, with a grow
 Flutter). A grown-up "About this child" form; tests for every part, Thai name splitting, age on the
 day before and on the birthday, moving old data to child 1, and a small phone at 200% text.
 
-## Milestone 9 — Closed test and launch
+## Milestone 9 — Closed test and launch (in progress)
 
+- Done 2026-11-22: real Google Play payment (`in_app_purchase`, product `full_version`), signed store build
+  (`docs/STORE_BUILD.md`), name "LEM Rise & Shine Morning", privacy page `docs/store/privacy.html`, store text.
+- Left: store pictures (after M10), tester pack, the owner's Play Console steps.
 - 12 testers for 14 days (teachers and parents with Android tablets or phones).
 - Fix what they find, then publish on Google Play.
+
+## Milestone 10 — Learning time (done)
+
+**Done 2026-11-22** (screens in `docs/screens/m10/`). Owner's go-ahead the same day, from LEM's
+Early Finisher Task Cards. A "Learning time" button (puzzle piece) in the morning's top bar and on the
+finish screen. 8 topics x 3 levels x 8 cards = 192 cards per language, the cat as friend.
+
+- Pictures: 56 cut from the task-card PDF as drawings (`assets/pics/lc-*.svg`); the bee drawn again for
+  the app (the PDF's bee could not be copied cleanly).
+- English cards follow the printed cards and answer keys. Level 3 "write": letter tiles or number keys;
+  shapes and sorting use the card's word bank; patterns choose from 4 with no spoken help.
+- Thai: letters, first sounds, sight words and simple words are new Thai cards (list in
+  `docs/THAI_CARDS.md`, for the owner to check); shapes, counting, patterns and sorting use Thai words.
+- Errorless help: the right card glows after one try at Level 1, after two at Levels 2 and 3.
+- Grown-ups: each topic on or off, a level for each topic; progress per child (cards, right the first
+  time, sets done), like the printed IEP data sheet.
+- Free version: Counting at Level 1.
+- Checked on the emulator: topics, a Level 1 card with a wrong and a right answer, patterns, letter
+  tiles at Level 3, Thai topics and a Thai card. Not checked: the voices on a device.
+
+## Milestone 11 — Picture stories (planned)
+
+From LEM's "What Would You Do?": 36 stories in 6 themes, read aloud, choose A, B or C, gentle "why".
 
 ## After launch
 

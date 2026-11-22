@@ -26,6 +26,7 @@ The app stores a few things **only on the device it is installed on**, so it can
 | Grown-up settings (language, levels, which parts are on, voice settings) | So the app remembers how a grown-up set it up |
 | The picture schedule ("My day") and which steps are ticked today | So the child can tick off the day |
 | A short record of finished mornings (date, level, how many hints, chosen weather and feeling) | So grown-ups can see progress |
+| Learning time progress for each child (topic, level, how many cards, how many right the first time) | So grown-ups can see progress |
 | Whether the full version was bought | So the app works offline after buying |
 | For each child, only what a grown-up chooses to type: first name, birthday, phone number, address, school, grade, names of grown-ups at school, how the child gets home, bus number, and an animal picture | So the child can practise "About me" and "My school" (all optional; the address part is off unless a grown-up switches it on) |
 
