@@ -37,4 +37,6 @@ today's calendar, weather, feelings, visual schedule, in 3 levels (Match, Choose
 - Test install file with a pretend store (unlock without paying): `flutter build apk --release --dart-define=FAKE_STORE=true`
 - Sunny's faces as a picture: `flutter test tool/sunny_preview_test.dart --update-goldens`
 - App icon: `flutter test tool/icon_test.dart --update-goldens`, then `powershell -File tool/make_icons.ps1`
+- Binder pictures into the app (after changes in the binder project): `node tool/export_binder_pics.js "C:\Live Product\App\morning-binder"`
+- All pictures / animal friends as a sheet: `flutter test tool/pics_preview_test.dart --update-goldens`, `flutter test tool/friends_preview_test.dart --update-goldens`
 - What still needs the owner: `docs/LAUNCH_CHECKLIST.md`

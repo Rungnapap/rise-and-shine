@@ -50,7 +50,7 @@ class _TraceViewState extends State<TraceView> {
           minimumSize: const Size(140, RiseSizes.childTouch),
           foregroundColor: RiseColors.muted,
           side: const BorderSide(color: RiseColors.line, width: 2),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 20, fontWeight: FontWeight.w600),
         ),
         onPressed: () => setState(_strokes.clear),
         icon: const Icon(Icons.cleaning_services_rounded),
@@ -60,7 +60,7 @@ class _TraceViewState extends State<TraceView> {
         style: FilledButton.styleFrom(
           minimumSize: const Size(160, RiseSizes.childTouch),
           backgroundColor: RiseColors.green,
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 20, fontWeight: FontWeight.w700),
         ),
         onPressed: _finish,
         icon: const Icon(Icons.check_rounded),

@@ -93,7 +93,12 @@ The smiling sun from the binder's cover becomes a cute moving friend (ดุ๊�
 |---|---|---|
 | SU-1 | Sunny reacts | Waves hello, bobs gently while waiting, jumps and claps on a right answer, tilts its head ("hmm?") on a wrong one, dances at the finish |
 | SU-2 | Sunny's faces | Happy, excited, thinking, sad, tired, angry, calm, worried. The feelings cards use the same faces |
-| SU-3 | Calm mode | Sunny stays still (faces still change). Also on automatically when the tablet's "remove animations" setting is on |
+| SU-3 | Calm mode | Sunny stays still (faces still change). Also on automatically when the tablet's "remove animations" setting is on. In calm mode the friends, clouds, weather and sparkles stay still too |
+| SU-4 | Animal friends | The binder's own animals, one per part: owl = calendar, duck = weather and clothes, bear = feelings, puppy = school day (My day), bunny = about me, cat = grown-ups. They blink, breathe, hop on a right answer, tilt their head on a wrong one and dance at the finish. Each has its own voice (can be turned off) |
+
+Pictures: the binder's own SVG pictures (`app/tool/export_binder_pics.js` copies them from the binder
+project into `app/assets/pics/`). Breakfast, bath and bedtime are drawn for the app in the same style.
+Font: Playpen Sans (SIL OFL), as in the binder.
 
 Sunny moves at moments, not all the time, so the child can concentrate. A professional animated character can replace it later without rebuilding the app.
 

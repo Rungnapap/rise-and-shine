@@ -150,7 +150,7 @@ class _MyDayScreenState extends ConsumerState<MyDayScreen> {
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(180, RiseSizes.childTouch),
                     backgroundColor: RiseColors.green,
-                    textStyle: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+                    textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 24, fontWeight: FontWeight.w800),
                   ),
                   onPressed: () => _done(next, schedule[next]),
                   icon: const Icon(Icons.check_rounded, size: 30),
@@ -306,6 +306,7 @@ class ScheduleCard extends StatelessWidget {
             ),
             child: ExcludeSemantics(
               child: Stack(
+                alignment: Alignment.topCenter,
                 children: [
                   Column(
                     mainAxisSize: MainAxisSize.min,

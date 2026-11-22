@@ -434,7 +434,10 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.end,
-                                        children: [sunny, const SizedBox(width: 16), buddy(104)],
+                                        children: [
+                                          sunny,
+                                          if (friend != null) ...[const SizedBox(width: 16), buddy(104)],
+                                        ],
                                       ),
                                     ),
                                   ],
@@ -665,7 +668,7 @@ class _MyDayStage extends StatelessWidget {
               minimumSize: const Size(220, RiseSizes.childTouch),
               backgroundColor: placed ? RiseColors.green : RiseColors.sun,
               foregroundColor: RiseColors.ink,
-              textStyle: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+              textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 24, fontWeight: FontWeight.w800),
             ),
             onPressed: placed ? null : onReady,
             icon: const Icon(Icons.thumb_up_alt_rounded),
@@ -1044,14 +1047,25 @@ class _FinishView extends StatelessWidget {
               spacing: 10,
               runSpacing: 6,
               children: [
-                if (weather != null) ...[
-                  ExcludeSemantics(child: movingWeatherPicture(weather!, 52)),
-                  Text(report.first, style: sentenceStyle),
-                ],
-                if (feeling != null) ...[
-                  ExcludeSemantics(child: feelingPicture(feeling!, 44)),
-                  Text(report.last, style: sentenceStyle),
-                ],
+                // Each picture stays next to its own sentence.
+                if (weather != null)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExcludeSemantics(child: movingWeatherPicture(weather!, short ? 34 : 52)),
+                      const SizedBox(width: 10),
+                      Flexible(child: Text(report.first, style: sentenceStyle)),
+                    ],
+                  ),
+                if (feeling != null)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExcludeSemantics(child: feelingPicture(feeling!, short ? 30 : 44)),
+                      const SizedBox(width: 10),
+                      Flexible(child: Text(report.last, style: sentenceStyle)),
+                    ],
+                  ),
               ],
             ),
           ],
@@ -1067,7 +1081,7 @@ class _FinishView extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(200, RiseSizes.childTouch),
                     backgroundColor: RiseColors.blue,
-                    textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                    textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 22, fontWeight: FontWeight.w700),
                   ),
                   onPressed: onMyDay,
                   icon: const Icon(Icons.view_agenda_rounded),
@@ -1078,7 +1092,7 @@ class _FinishView extends StatelessWidget {
                   minimumSize: const Size(200, RiseSizes.childTouch),
                   backgroundColor: RiseColors.sun,
                   foregroundColor: RiseColors.ink,
-                  textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                  textStyle: const TextStyle(fontFamily: 'Playpen Sans', fontSize: 22, fontWeight: FontWeight.w700),
                 ),
                 onPressed: onRestart,
                 icon: const Icon(Icons.replay_rounded),

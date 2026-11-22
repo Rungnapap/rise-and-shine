@@ -49,7 +49,31 @@ Done when: the full morning routine works at all three levels.
 - Free part and one-payment unlock through Google Play (PAY-1 to PAY-3).
 - Privacy policy page, Google Families forms, store pictures and text in Thai and English.
 
-## Milestone 6 — Closed test and launch
+## Milestone 6 — The binder's pictures, animal friends, cute moving look (owner's go-ahead 2026-11-22)
+
+**Done 2026-11-22** (screens in `docs/screens/m6/`), except sound effects (needs a sound package, waiting for the owner's OK).
+
+- The binder's own pictures (≈150, drawn for the binder) in the app instead of placeholders.
+- 8 weathers, 10 feelings, 45 My day cards; First / Then in My day (DAY-3).
+- Animal friends from the binder come alive (SU-4): owl = calendar, duck = weather, bear = feelings,
+  puppy = My day. They blink, breathe, hop on a right answer and dance at the end.
+- Cute moving look: soft sky with drifting clouds and hills, the binder's font, sparkles on right
+  answers, moving weather (rain falls, snow drifts, wind blows). All still in calm mode.
+- Voice styles (Sunny, little one, teacher) and a voice for each animal friend (ST-4).
+- Sound effects: setting is there; the sounds need the `audioplayers` package (owner to approve).
+
+## Milestone 7 — More calendar and weather (planned)
+
+Days-of-the-week train with day colours, yesterday/today/tomorrow (CAL-5), calendar grid, counting
+school days, season and temperature, dress the duck (WX-2), calm corner with the bear, what do I need
+today, monthly weather graph.
+
+## Milestone 8 — About me and My school (planned)
+
+Spell my name, birthday, age, phone; school, grade, teacher, how I get home, bus number; several
+children on one tablet (RW-3). Details stay on the tablet.
+
+## Milestone 9 — Closed test and launch
 
 - 12 testers for 14 days (teachers and parents with Android tablets or phones).
 - Fix what they find, then publish on Google Play.
