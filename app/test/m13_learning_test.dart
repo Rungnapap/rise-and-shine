@@ -18,6 +18,12 @@ void main() {
     expect(spoken('ทับ / ไม่มีเลข', 'th'), 'ทับ / ไม่มีเลข');
   });
 
+  test('Thai is spoken at the normal pitch (owner: the higher Thai voice sounded hoarse)', () {
+    expect(thaiVoice(const Voice(1.45, 0.45), 'th'), const Voice(1.0, 0.45));
+    expect(thaiVoice(const Voice(0.8, 0.4), 'th'), const Voice(0.8, 0.4), reason: 'the bear stays low');
+    expect(thaiVoice(const Voice(1.45, 0.45), 'en'), const Voice(1.45, 0.45), reason: 'English unchanged');
+  });
+
   testWidgets('the phone back button in the morning goes back to the doors, not out of the app', (tester) async {
     await startApp(tester);
     expect(find.text('Today is'), findsOneWidget);

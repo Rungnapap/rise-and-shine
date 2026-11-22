@@ -80,6 +80,12 @@ final speakerProvider = Provider<Speaker>((ref) => SilentSpeaker());
 String spoken(String text, String languageCode) =>
     text.replaceAllMapped(RegExp(r'(\d)\s*/\s*(\d)'), (m) => '${m[1]} ${languageCode == 'th' ? 'ทับ' : 'slash'} ${m[2]}');
 
+/// Thai is never raised above the normal pitch: the tablet's Thai voice sounds
+/// hoarse when it is made higher (owner chose "Thai voice 1, pitch 1.0",
+/// 2026-11-22). Lower voices (the bear) and the speeds stay as they are.
+Voice thaiVoice(Voice v, String languageCode) =>
+    languageCode == 'th' && v.pitch > 1.0 ? Voice(1.0, v.rate) : v;
+
 /// The app's voice, remembering the latest sentence, so a screen can wait
 /// until the voice has finished before it moves on (owner's phone test
 /// 2026-11-22: Thai at the slow child voice was cut off by the next page).
@@ -92,7 +98,9 @@ class Speech {
   static const pauseAfter = Duration(milliseconds: 500);
 
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
-    final f = _speaker.say(spoken(text, languageCode), languageCode, voice: voice).catchError((Object _) {});
+    final f = _speaker
+        .say(spoken(text, languageCode), languageCode, voice: thaiVoice(voice, languageCode))
+        .catchError((Object _) {});
     _last = f;
     return f;
   }
