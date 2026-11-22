@@ -2659,6 +2659,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Locked. Ask a grown-up'**
   String get lockedDoor;
+
+  /// No description provided for @partLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'My lunch number'**
+  String get partLunch;
+
+  /// No description provided for @lunchPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My lunch number is…'**
+  String get lunchPrompt;
+
+  /// No description provided for @lunchSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'My lunch number is {n}.'**
+  String lunchSentence(String n);
+
+  /// No description provided for @partLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'My computer login'**
+  String get partLogin;
+
+  /// No description provided for @loginUserPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My user name is…'**
+  String get loginUserPrompt;
+
+  /// No description provided for @loginPasswordPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'My password is…'**
+  String get loginPasswordPrompt;
+
+  /// No description provided for @loginDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I know my computer login!'**
+  String get loginDone;
+
+  /// No description provided for @fieldLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch number'**
+  String get fieldLunch;
+
+  /// No description provided for @loginHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer login (school)'**
+  String get loginHeading;
+
+  /// No description provided for @fieldLoginUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User name'**
+  String get fieldLoginUser;
+
+  /// No description provided for @fieldLoginPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldLoginPassword;
+
+  /// No description provided for @loginNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a school computer login the child is learning. The child sees it on the screen, and it stays on this tablet. Never type a bank, email or grown-up\'s password. Switch on \"My computer login\" in the grown-up settings to use it.'**
+  String get loginNote;
+
+  /// No description provided for @partMonthSpell.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell the month'**
+  String get partMonthSpell;
+
+  /// No description provided for @monthSpellPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell it:'**
+  String get monthSpellPrompt;
+
+  /// No description provided for @partMonthsYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Months of the year'**
+  String get partMonthsYear;
+
+  /// No description provided for @monthsYearPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the months in order.'**
+  String get monthsYearPrompt;
+
+  /// No description provided for @monthsYearDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve months in a year!'**
+  String get monthsYearDone;
+
+  /// No description provided for @monthsYearNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Which month comes next?'**
+  String get monthsYearNext;
+
+  /// No description provided for @monthsYearSong.
+  ///
+  /// In en, this message translates to:
+  /// **'Sing the months'**
+  String get monthsYearSong;
+
+  /// No description provided for @partGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather graph: most days'**
+  String get partGraph;
+
+  /// No description provided for @graphPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Most days were…'**
+  String get graphPrompt;
+
+  /// No description provided for @thermoPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The temperature is…'**
+  String get thermoPrompt;
+
+  /// No description provided for @thermoSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The temperature is {n} degrees {unit}.'**
+  String thermoSentence(int n, String unit);
+
+  /// No description provided for @celsius.
+  ///
+  /// In en, this message translates to:
+  /// **'Celsius'**
+  String get celsius;
+
+  /// No description provided for @fahrenheit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fahrenheit'**
+  String get fahrenheit;
+
+  /// No description provided for @thermoSlide.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide the red up to the temperature.'**
+  String get thermoSlide;
+
+  /// No description provided for @thermoOk.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s it'**
+  String get thermoOk;
+
+  /// No description provided for @thermoUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmer'**
+  String get thermoUp;
+
+  /// No description provided for @thermoDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Colder'**
+  String get thermoDown;
+
+  /// No description provided for @tempScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermometer'**
+  String get tempScale;
+
+  /// No description provided for @tempScaleF.
+  ///
+  /// In en, this message translates to:
+  /// **'°F (Fahrenheit) instead of °C'**
+  String get tempScaleF;
+
+  /// No description provided for @weatherLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, temperature, season, graph'**
+  String get weatherLevel;
+
+  /// No description provided for @tallyPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a tally mark for each day.'**
+  String get tallyPrompt;
+
+  /// No description provided for @tallyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a mark'**
+  String get tallyAdd;
+
+  /// No description provided for @writeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Write over the word.'**
+  String get writeOver;
+
+  /// No description provided for @howToTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use'**
+  String get howToTitle;
+
+  /// No description provided for @howToLevelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three levels for every part'**
+  String get howToLevelsTitle;
+
+  /// No description provided for @howToLevel1.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 1 – Match: errorless. The answer is shown; the child finds the same card.'**
+  String get howToLevel1;
+
+  /// No description provided for @howToLevel2.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 2 – Choose: the answer spot is empty; 2 or 3 cards, one is right. The right card glows after two tries.'**
+  String get howToLevel2;
+
+  /// No description provided for @howToLevel3.
+  ///
+  /// In en, this message translates to:
+  /// **'Level 3 – Trace & write: numbers are traced along their guide; words are written over the light word with a finger; tally marks for counting.'**
+  String get howToLevel3;
+
+  /// No description provided for @howToStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which level to start with?'**
+  String get howToStartTitle;
+
+  /// No description provided for @howToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'New to matching, or the task is new: Level 1. Matches easily for a week: Level 2. Chooses right most days: try Level 3 for that part. Levels can differ: Level 3 for the weather and Level 1 for the phone number is fine.'**
+  String get howToStart;
+
+  /// No description provided for @howToRoutineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A morning (5 to 15 minutes)'**
+  String get howToRoutineTitle;
+
+  /// No description provided for @howToRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the same order every day; children with autism feel safe when they know what comes next. 1 How do I feel? 2 The date. 3 Yesterday, today, tomorrow. 4 The weather and the graph. 5 What to wear. 6 What do I need? 7 My day.'**
+  String get howToRoutine;
+
+  /// No description provided for @howToWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, birthday, address, phone, lunch number and login: one a day, taking turns (or all every day: switch in the settings).'**
+  String get howToWeek;
+
+  /// No description provided for @howToDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress like the IEP data sheet'**
+  String get howToDataTitle;
+
+  /// No description provided for @howToData.
+  ///
+  /// In en, this message translates to:
+  /// **'The app writes down the level and the help needed each day (\"See the last mornings\" and Learning time progress), so you can see progress without paper.'**
+  String get howToData;
+
+  /// No description provided for @howToLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown-ups: hold the Grown-ups button for 3 seconds (a circle fills), then answer the sum.'**
+  String get howToLock;
 }
 
 class _AppLocalizationsDelegate

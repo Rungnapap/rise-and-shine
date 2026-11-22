@@ -40,6 +40,12 @@ enum MorningPart {
   grade,
   teachers,
   wayHome,
+  // Milestone 13 (full version): the rest of the printed binder.
+  lunch,
+  login,
+  monthSpell,
+  monthsYear,
+  graph,
 }
 
 /// The "about me" and "my school" parts (they take turns, one a day).
@@ -52,6 +58,8 @@ const aboutParts = [
   MorningPart.grade,
   MorningPart.teachers,
   MorningPart.wayHome,
+  MorningPart.lunch,
+  MorningPart.login,
 ];
 
 /// Which parts are on for a new install. A long morning is hard for many
@@ -78,6 +86,8 @@ const defaultParts = {
   MorningPart.grade,
   MorningPart.teachers,
   MorningPart.wayHome,
+  // Only once a lunch number is typed. The computer login starts off (private).
+  MorningPart.lunch,
 };
 
 MorningPart partOf(CalendarPart p) => switch (p) {
@@ -106,7 +116,15 @@ class AppSettings {
     this.learnTopics = const {...Topic.values},
     this.learnLevels = const {},
     this.storyThemes = defaultStoryThemes,
+    this.fahrenheit = false,
+    this.weatherLevel = Level.match,
   });
+
+  /// The thermometer in °F instead of °C (°C is usual in Thailand).
+  final bool fahrenheit;
+
+  /// The level for weather, temperature, season and the weather graph.
+  final Level weatherLevel;
 
   /// null = the tablet's own language.
   final Locale? locale;
@@ -181,6 +199,8 @@ class AppSettings {
     Set<Topic>? learnTopics,
     Map<Topic, Level>? learnLevels,
     Set<StoryTheme>? storyThemes,
+    bool? fahrenheit,
+    Level? weatherLevel,
   }) => AppSettings(
     locale: locale == null ? this.locale : locale(),
     buddhistYear: buddhistYear ?? this.buddhistYear,
@@ -198,6 +218,8 @@ class AppSettings {
     learnTopics: learnTopics ?? this.learnTopics,
     learnLevels: learnLevels ?? this.learnLevels,
     storyThemes: storyThemes ?? this.storyThemes,
+    fahrenheit: fahrenheit ?? this.fahrenheit,
+    weatherLevel: weatherLevel ?? this.weatherLevel,
   );
 
   Map<String, Object?> toJson() => {
@@ -219,6 +241,8 @@ class AppSettings {
     'learnTopics': [for (final t in learnTopics) t.name],
     'learnLevels': {for (final e in learnLevels.entries) e.key.name: e.value.name},
     'storyThemes': [for (final t in storyThemes) t.name],
+    'fahrenheit': fahrenheit,
+    'weatherLevel': weatherLevel.name,
   };
 
   /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
@@ -273,6 +297,8 @@ class AppSettings {
       storyThemes: j.containsKey('storyThemes')
           ? {for (final n in j['storyThemes'] as List) ?byName(StoryTheme.values, n)}
           : defaultStoryThemes,
+      fahrenheit: j['fahrenheit'] as bool? ?? false,
+      weatherLevel: byName(Level.values, j['weatherLevel']) ?? Level.match,
     );
   }
 }
@@ -307,6 +333,8 @@ class SettingsController extends Notifier<AppSettings> {
   void setVoiceOn(bool value) => _set(state.copyWith(voiceOn: value));
   void setAboutLevel(Level value) => _set(state.copyWith(aboutLevel: value));
   void setAboutAll(bool value) => _set(state.copyWith(aboutAll: value));
+  void setFahrenheit(bool value) => _set(state.copyWith(fahrenheit: value));
+  void setWeatherLevel(Level value) => _set(state.copyWith(weatherLevel: value));
   void setLearnLevel(Topic topic, Level level) =>
       _set(state.copyWith(learnLevels: {...state.learnLevels, topic: level}));
 

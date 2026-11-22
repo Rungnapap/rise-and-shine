@@ -455,7 +455,12 @@ class _QuizStageState extends State<_QuizStage> {
         CalendarPart.day,
         q.answer,
         q.cards,
-        widget.level == Level.match ? StepMode.match : StepMode.choose,
+        switch (widget.level) {
+          Level.match => StepMode.match,
+          Level.choose => StepMode.choose,
+          // Level 3: write the answer over the light word.
+          Level.trace => StepMode.write,
+        },
       ),
       prompt: q.prompt,
       placed: _placed,

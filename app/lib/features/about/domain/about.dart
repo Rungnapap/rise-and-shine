@@ -37,6 +37,9 @@ class AboutMe {
     this.teachers = const [],
     this.wayHome,
     this.bus = '',
+    this.lunch = '',
+    this.loginUser = '',
+    this.loginPassword = '',
   });
 
   final String name;
@@ -57,6 +60,16 @@ class AboutMe {
   /// Digits only, up to three.
   final String bus;
 
+  /// The school lunch number (binder LUNCH): digits only, up to six.
+  final String lunch;
+
+  /// The school computer login (binder LOGIN). Shown to the child to learn;
+  /// stays on the tablet. The part is off until a grown-up switches it on.
+  final String loginUser;
+  final String loginPassword;
+
+  bool get hasLogin => loginUser.trim().isNotEmpty || loginPassword.trim().isNotEmpty;
+
   bool get hasAddress => house.isNotEmpty || street.isNotEmpty || district.isNotEmpty;
 
   AboutMe copyWith({
@@ -71,6 +84,9 @@ class AboutMe {
     List<Teacher>? teachers,
     WayHome? Function()? wayHome,
     String? bus,
+    String? lunch,
+    String? loginUser,
+    String? loginPassword,
   }) => AboutMe(
     name: name ?? this.name,
     birthday: birthday == null ? this.birthday : birthday(),
@@ -83,6 +99,9 @@ class AboutMe {
     teachers: teachers ?? this.teachers,
     wayHome: wayHome == null ? this.wayHome : wayHome(),
     bus: bus ?? this.bus,
+    lunch: lunch ?? this.lunch,
+    loginUser: loginUser ?? this.loginUser,
+    loginPassword: loginPassword ?? this.loginPassword,
   );
 
   Map<String, Object?> toJson() => {
@@ -99,6 +118,9 @@ class AboutMe {
     ],
     'wayHome': wayHome?.name,
     'bus': bus,
+    'lunch': lunch,
+    'loginUser': loginUser,
+    'loginPassword': loginPassword,
   };
 
   factory AboutMe.fromJson(Map<String, Object?> j) {
@@ -125,6 +147,9 @@ class AboutMe {
       ],
       wayHome: byName(WayHome.values, j['wayHome']),
       bus: j['bus'] as String? ?? '',
+      lunch: j['lunch'] as String? ?? '',
+      loginUser: j['loginUser'] as String? ?? '',
+      loginPassword: j['loginPassword'] as String? ?? '',
     );
   }
 }

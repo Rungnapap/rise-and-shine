@@ -1388,4 +1388,161 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get lockedDoor => 'ล็อกอยู่ ไปขอให้ผู้ใหญ่ช่วยนะ';
+
+  @override
+  String get partLunch => 'เลขบัตรอาหารกลางวัน';
+
+  @override
+  String get lunchPrompt => 'เลขบัตรอาหารกลางวันของหนูคือ…';
+
+  @override
+  String lunchSentence(String n) {
+    return 'เลขบัตรอาหารกลางวันของหนูคือ $n';
+  }
+
+  @override
+  String get partLogin => 'รหัสเข้าคอมพิวเตอร์';
+
+  @override
+  String get loginUserPrompt => 'ชื่อผู้ใช้ของหนูคือ…';
+
+  @override
+  String get loginPasswordPrompt => 'รหัสผ่านของหนูคือ…';
+
+  @override
+  String get loginDone => 'หนูจำรหัสเข้าคอมพิวเตอร์ได้แล้ว!';
+
+  @override
+  String get fieldLunch => 'เลขบัตรอาหารกลางวัน';
+
+  @override
+  String get loginHeading => 'รหัสเข้าคอมพิวเตอร์ (ของโรงเรียน)';
+
+  @override
+  String get fieldLoginUser => 'ชื่อผู้ใช้';
+
+  @override
+  String get fieldLoginPassword => 'รหัสผ่าน';
+
+  @override
+  String get loginNote =>
+      'ใส่เฉพาะรหัสคอมพิวเตอร์ของโรงเรียนที่เด็กกำลังฝึกจำ เด็กจะเห็นรหัสบนหน้าจอ และรหัสอยู่ในเครื่องนี้เท่านั้น ห้ามใส่รหัสธนาคาร อีเมล หรือรหัสของผู้ใหญ่ เปิดส่วน \"รหัสเข้าคอมพิวเตอร์\" ในการตั้งค่าผู้ใหญ่ก่อนใช้งาน';
+
+  @override
+  String get partMonthSpell => 'สะกดชื่อเดือน';
+
+  @override
+  String get monthSpellPrompt => 'สะกดคำว่า…';
+
+  @override
+  String get partMonthsYear => 'สิบสองเดือน';
+
+  @override
+  String get monthsYearPrompt => 'เรียงเดือนให้ถูกลำดับ';
+
+  @override
+  String get monthsYearDone => 'หนึ่งปีมีสิบสองเดือน!';
+
+  @override
+  String get monthsYearNext => 'เดือนไหนมาต่อ';
+
+  @override
+  String get monthsYearSong => 'ร้องเพลงเดือน';
+
+  @override
+  String get partGraph => 'กราฟอากาศ: วันส่วนใหญ่';
+
+  @override
+  String get graphPrompt => 'เดือนนี้ส่วนใหญ่อากาศ…';
+
+  @override
+  String get thermoPrompt => 'อุณหภูมิวันนี้…';
+
+  @override
+  String thermoSentence(int n, String unit) {
+    return 'อุณหภูมิวันนี้ $n องศา$unit';
+  }
+
+  @override
+  String get celsius => 'เซลเซียส';
+
+  @override
+  String get fahrenheit => 'ฟาเรนไฮต์';
+
+  @override
+  String get thermoSlide => 'เลื่อนสีแดงขึ้นไปถึงอุณหภูมิวันนี้';
+
+  @override
+  String get thermoOk => 'เท่านี้แหละ';
+
+  @override
+  String get thermoUp => 'ร้อนขึ้น';
+
+  @override
+  String get thermoDown => 'เย็นลง';
+
+  @override
+  String get tempScale => 'เทอร์โมมิเตอร์';
+
+  @override
+  String get tempScaleF => 'ใช้ °F (ฟาเรนไฮต์) แทน °C';
+
+  @override
+  String get weatherLevel => 'อากาศ อุณหภูมิ ฤดู และกราฟ';
+
+  @override
+  String get tallyPrompt => 'ขีดหนึ่งขีดต่อหนึ่งวัน';
+
+  @override
+  String get tallyAdd => 'ขีดเพิ่ม';
+
+  @override
+  String get writeOver => 'เขียนทับคำนี้';
+
+  @override
+  String get howToTitle => 'วิธีใช้';
+
+  @override
+  String get howToLevelsTitle => 'ทุกส่วนมี 3 ระดับ';
+
+  @override
+  String get howToLevel1 =>
+      'ระดับ 1 – จับคู่: ไม่มีผิด คำตอบแสดงให้เห็น เด็กหาการ์ดที่เหมือนกัน';
+
+  @override
+  String get howToLevel2 =>
+      'ระดับ 2 – เลือก: ช่องคำตอบว่าง มีการ์ด 2–3 ใบ ถูกหนึ่งใบ ถ้าลองสองครั้งแล้วยังไม่ถูก การ์ดที่ถูกจะเรืองแสง';
+
+  @override
+  String get howToLevel3 =>
+      'ระดับ 3 – ลากเส้นและเขียน: ลากเส้นตัวเลขตามเส้นนำ เขียนทับคำสีจางด้วยนิ้ว และขีดนับวัน';
+
+  @override
+  String get howToStartTitle => 'ควรเริ่มที่ระดับไหน';
+
+  @override
+  String get howToStart =>
+      'ยังไม่คุ้นกับการจับคู่ หรือเป็นงานใหม่: ระดับ 1 จับคู่ได้ง่ายมาหนึ่งสัปดาห์: ระดับ 2 เลือกถูกเกือบทุกวัน: ลองระดับ 3 สำหรับส่วนนั้น แต่ละส่วนใช้ระดับต่างกันได้ เช่น อากาศระดับ 3 และเบอร์โทรระดับ 1';
+
+  @override
+  String get howToRoutineTitle => 'หนึ่งเช้า (5 ถึง 15 นาที)';
+
+  @override
+  String get howToRoutine =>
+      'ทำตามลำดับเดิมทุกวัน เด็กออทิสติกจะรู้สึกปลอดภัยเมื่อรู้ว่าต่อไปคืออะไร 1 วันนี้รู้สึกอย่างไร 2 วันที่ 3 เมื่อวาน วันนี้ พรุ่งนี้ 4 อากาศและกราฟ 5 ใส่อะไรดี 6 วันนี้ต้องเตรียมอะไร 7 ตารางวันนี้';
+
+  @override
+  String get howToWeek =>
+      'ชื่อ วันเกิด ที่อยู่ เบอร์โทร เลขบัตรอาหารกลางวัน และรหัสคอมพิวเตอร์: วันละหนึ่งอย่างผลัดกัน (หรือทุกอย่างทุกวัน: เปิดในการตั้งค่า)';
+
+  @override
+  String get howToDataTitle => 'ความก้าวหน้าแบบแบบบันทึก IEP';
+
+  @override
+  String get howToData =>
+      'แอปบันทึกระดับและความช่วยเหลือที่ใช้ในแต่ละวันให้เอง (\"ดูเช้าที่ผ่านมา\" และความก้าวหน้าของเวลาเรียนรู้) จึงเห็นความก้าวหน้าได้โดยไม่ต้องใช้กระดาษ';
+
+  @override
+  String get howToLock =>
+      'ผู้ใหญ่: กดปุ่ม \"ผู้ใหญ่\" ค้างไว้ 3 วินาที (วงกลมจะเต็ม) แล้วตอบโจทย์บวก';
 }

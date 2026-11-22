@@ -74,6 +74,11 @@ class GrownUpScreen extends ConsumerWidget {
       MorningPart.grade => t.partGrade,
       MorningPart.teachers => t.partTeachers,
       MorningPart.wayHome => t.partWayHome,
+      MorningPart.lunch => t.partLunch,
+      MorningPart.login => t.partLogin,
+      MorningPart.monthSpell => t.partMonthSpell,
+      MorningPart.monthsYear => t.partMonthsYear,
+      MorningPart.graph => t.partGraph,
     };
     final children = ref.watch(childrenProvider);
     final active = ref.watch(activeChildProvider);
@@ -95,6 +100,8 @@ class GrownUpScreen extends ConsumerWidget {
       MorningPart.grade => me.grade == null,
       MorningPart.teachers => me.teachers.isEmpty,
       MorningPart.wayHome => me.wayHome == null,
+      MorningPart.lunch => me.lunch.isEmpty,
+      MorningPart.login => !me.hasLogin,
       _ => false,
     };
 
@@ -116,6 +123,15 @@ class GrownUpScreen extends ConsumerWidget {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => push(const UnlockScreen()),
                 ),
+
+              ListTile(
+                key: const ValueKey('how-to'),
+                minTileHeight: 56,
+                leading: const Icon(Icons.menu_book_outlined),
+                title: Text(t.howToTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => push(const HowToScreen()),
+              ),
 
               heading(t.childrenTitle),
               for (var i = 0; i < children.length; i++)
@@ -197,6 +213,18 @@ class GrownUpScreen extends ConsumerWidget {
                       ),
                     ListTile(
                       minTileHeight: 56,
+                      title: Text(t.weatherLevel),
+                      trailing: DropdownButton<Level>(
+                        key: const ValueKey('level-weather'),
+                        value: s.weatherLevel,
+                        onChanged: (v) {
+                          if (v != null) c.setWeatherLevel(v);
+                        },
+                        items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                      ),
+                    ),
+                    ListTile(
+                      minTileHeight: 56,
                       title: Text(t.aboutLevel),
                       trailing: DropdownButton<Level>(
                         key: const ValueKey('level-about'),
@@ -222,6 +250,14 @@ class GrownUpScreen extends ConsumerWidget {
                       : (missing(p) && s.parts.contains(p)
                             ? Text(t.aboutNeedsDetails, style: const TextStyle(color: RiseColors.muted))
                             : null),
+                ),
+              if (full && s.parts.contains(MorningPart.temperature))
+                SwitchListTile(
+                  key: const ValueKey('fahrenheit'),
+                  value: s.fahrenheit,
+                  onChanged: c.setFahrenheit,
+                  secondary: const Icon(Icons.thermostat_rounded),
+                  title: Text(t.tempScaleF),
                 ),
               if (full)
                 SwitchListTile(
@@ -421,6 +457,47 @@ class GrownUpScreen extends ConsumerWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "How to use" for grown-ups, from the printed binder's pages 2 to 5.
+class HowToScreen extends StatelessWidget {
+  const HowToScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(0, 20, 0, 6),
+      child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: RiseColors.blue)),
+    );
+    Widget para(String text) => Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(text, style: const TextStyle(fontSize: 16, height: 1.4)),
+    );
+    return Scaffold(
+      appBar: AppBar(title: Text(t.howToTitle)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          children: [
+            heading(t.howToLevelsTitle),
+            para(t.howToLevel1),
+            para(t.howToLevel2),
+            para(t.howToLevel3),
+            heading(t.howToStartTitle),
+            para(t.howToStart),
+            heading(t.howToRoutineTitle),
+            para(t.howToRoutine),
+            para(t.howToWeek),
+            heading(t.howToDataTitle),
+            para(t.howToData),
+            heading(t.grownUpsShort),
+            para(t.howToLock),
+          ],
         ),
       ),
     );

@@ -619,6 +619,9 @@ class _CountDaysState extends State<_CountDays> {
   late final int _n = schoolDaysSoFar(widget.today);
   int _shown = 0;
   bool _counting = false;
+
+  /// Level 3: the tally marks made so far (one per school day).
+  int _tally = 0;
   final _waits = Waits();
 
   @override
@@ -723,7 +726,15 @@ class _CountDaysState extends State<_CountDays> {
             child: Wrap(alignment: WrapAlignment.center, children: [for (var f = 0; f < frames; f++) frame(f)]),
           ),
           SizedBox(height: short ? 8 : 16),
-          if (counted && !widget.placed)
+          if (counted && !widget.placed && widget.level == Level.trace && _tally < _n)
+            _TallyMarks(
+              count: _tally,
+              onAdd: () {
+                setState(() => _tally++);
+                widget.onSay('$_tally');
+              },
+            )
+          else if (counted && !widget.placed)
             _ShowOnStart(
               child: Wrap(
                 alignment: WrapAlignment.center,

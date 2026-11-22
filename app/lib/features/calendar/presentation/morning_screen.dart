@@ -40,6 +40,7 @@ import 'words.dart';
 
 part 'stages_about.dart';
 part 'stages_calendar.dart';
+part 'stages_binder.dart';
 part 'stages_today.dart';
 
 /// The kinds of stage in the morning, in order.
@@ -54,12 +55,17 @@ enum StageKind {
   grade,
   teachers,
   wayHome,
+  lunch,
+  login,
   calendar,
+  monthSpell,
+  monthsYear,
   week,
   yesterday,
   grid,
   count,
   weather,
+  graph,
   temperature,
   season,
   clothes,
@@ -74,9 +80,20 @@ enum StageKind {
 /// bear = feelings, puppy = the school day). The finish belongs to Sunny.
 Friend? friendFor(StageKind kind) => switch (kind) {
   StageKind.party || StageKind.name || StageKind.birthday || StageKind.phone || StageKind.address => Friend.bunny,
-  StageKind.school || StageKind.grade || StageKind.teachers || StageKind.wayHome => Friend.puppy,
-  StageKind.calendar || StageKind.week || StageKind.yesterday || StageKind.grid || StageKind.count => Friend.owl,
-  StageKind.weather || StageKind.temperature || StageKind.season || StageKind.clothes => Friend.duck,
+  StageKind.school ||
+  StageKind.grade ||
+  StageKind.teachers ||
+  StageKind.wayHome ||
+  StageKind.lunch ||
+  StageKind.login => Friend.puppy,
+  StageKind.calendar ||
+  StageKind.week ||
+  StageKind.yesterday ||
+  StageKind.grid ||
+  StageKind.count ||
+  StageKind.monthSpell ||
+  StageKind.monthsYear => Friend.owl,
+  StageKind.weather || StageKind.graph || StageKind.temperature || StageKind.season || StageKind.clothes => Friend.duck,
   StageKind.feeling || StageKind.calm || StageKind.needs => Friend.bear,
   StageKind.myDay => Friend.puppy,
   StageKind.finish => null,
@@ -215,6 +232,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         if (_on(MorningPart.grade) && me.grade != null) StageKind.grade,
         if (_on(MorningPart.teachers) && me.teachers.isNotEmpty) StageKind.teachers,
         if (_on(MorningPart.wayHome) && me.wayHome != null) StageKind.wayHome,
+        if (_on(MorningPart.lunch) && me.lunch.isNotEmpty) StageKind.lunch,
+        if (_on(MorningPart.login) && me.hasLogin) StageKind.login,
       ],
       today,
       all: s.aboutAll,
@@ -229,9 +248,14 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       ?cal(CalendarPart.date),
       if (_on(MorningPart.grid)) const _Stage(StageKind.grid),
       ?cal(CalendarPart.month),
+      if (_on(MorningPart.monthSpell)) const _Stage(StageKind.monthSpell),
       ?cal(CalendarPart.year),
+      if (_on(MorningPart.monthsYear)) const _Stage(StageKind.monthsYear),
       if (_on(MorningPart.count)) const _Stage(StageKind.count),
       if (_on(MorningPart.weather)) const _Stage(StageKind.weather),
+      // The month's weather graph: "Most days were…" (with today's weather).
+      if (_on(MorningPart.graph) && (_on(MorningPart.weather) || _pastWeather().values.any((n) => n > 0)))
+        const _Stage(StageKind.graph),
       if (_on(MorningPart.temperature)) const _Stage(StageKind.temperature),
       if (_on(MorningPart.season)) const _Stage(StageKind.season),
       if (_on(MorningPart.clothes)) const _Stage(StageKind.clothes),
@@ -270,6 +294,24 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     }
     return [for (final s in steps) '${_prompt(s.part)} ${s.answer}'].join('. ');
   }
+
+  /// The weather this month before today (finished mornings).
+  Map<Weather, int> _pastWeather() =>
+      weatherThisMonth(ref.read(progressProvider), ref.read(clockProvider)());
+
+  /// The weather graph with today's weather added (today is saved at the finish).
+  Map<Weather, int> _graphCounts() {
+    final today = dayKey(ref.read(clockProvider)());
+    final past = weatherThisMonth(
+      [for (final r in ref.read(progressProvider)) if (r.day != today) r],
+      ref.read(clockProvider)(),
+    );
+    if (_weather != null) past[_weather!] = past[_weather!]! + 1;
+    return past;
+  }
+
+  /// The level for weather, temperature, season and the graph.
+  Level get _weatherLevel => levelAllowed(ref.read(settingsProvider).weatherLevel, full: _full);
 
   /// The level for About me and My school.
   Level get _aboutLevel => levelAllowed(ref.read(settingsProvider).aboutLevel, full: _full);
@@ -529,6 +571,11 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   void _pickSeason(Season x) {
     if (_placed) return;
     setState(() => _season = x);
+    if (_weatherLevel == Level.trace) {
+      // Level 3: write the word over the light word next.
+      _say(_t.seasonSentence(seasonWord(_t, x)));
+      return;
+    }
     _right(_t.seasonSentence(seasonWord(_t, x)));
   }
 
@@ -552,6 +599,13 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
 
   void _pickWeather(Weather w) {
     if (_placed) return;
+    if (_weatherLevel == Level.trace) {
+      // Level 3: write the word over the light word next.
+      setState(() => _weather = w);
+      _say(_t.weatherSentence(weatherWord(_t, w)));
+      _sunny(SunnyMove.cheer);
+      return;
+    }
     setState(() {
       _weather = w;
       _placed = true;
@@ -642,6 +696,11 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       StageKind.grade => t.partGrade,
       StageKind.teachers => t.partTeachers,
       StageKind.wayHome => t.partWayHome,
+      StageKind.lunch => t.partLunch,
+      StageKind.login => t.partLogin,
+      StageKind.monthSpell => t.partMonthSpell,
+      StageKind.monthsYear => t.partMonthsYear,
+      StageKind.graph => t.partGraph,
       StageKind.calendar => switch (st.step!.part) {
         CalendarPart.day => t.partDay,
         CalendarPart.date => t.partDate,
@@ -672,6 +731,11 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       StageKind.grade => Icons.class_rounded,
       StageKind.teachers => Icons.person_rounded,
       StageKind.wayHome => Icons.directions_bus_rounded,
+      StageKind.lunch => Icons.lunch_dining_rounded,
+      StageKind.login => Icons.computer_rounded,
+      StageKind.monthSpell => Icons.spellcheck_rounded,
+      StageKind.monthsYear => Icons.view_module_rounded,
+      StageKind.graph => Icons.bar_chart_rounded,
       StageKind.calendar => switch (st.step!.part) {
         CalendarPart.day => Icons.calendar_today_rounded,
         CalendarPart.date => Icons.looks_one_rounded,
@@ -730,7 +794,93 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                 _right(say, last: last);
               }
 
+              final month = DateFormat.MMMM(_lang).format(today);
+              final monthLevel = _level(CalendarPart.month);
               final Widget content = switch (stage.kind) {
+                StageKind.lunch => _SpellStage(
+                  key: const ValueKey('lunch'),
+                  prompt: t.lunchPrompt,
+                  units: me.lunch.split(''),
+                  tiles: '0123456789'.split(''),
+                  keypad: true,
+                  level: _aboutLevel,
+                  hints: _hints,
+                  onGood: _aboutGood,
+                  onDone: () => _right(t.lunchSentence(me.lunch.split('').join(' '))),
+                  onWrong: (u) => _wrong(u, _aboutLevel),
+                  onSay: _say,
+                ),
+                StageKind.login => _LoginStage(
+                  key: const ValueKey('login'),
+                  parts: [
+                    if (me.loginUser.trim().isNotEmpty) (t.loginUserPrompt, me.loginUser.trim()),
+                    if (me.loginPassword.trim().isNotEmpty) (t.loginPasswordPrompt, me.loginPassword.trim()),
+                  ],
+                  doneSay: t.loginDone,
+                  level: _aboutLevel,
+                  seed: _seed,
+                  hints: _hints,
+                  onGood: _aboutGood,
+                  onRight: quizRight,
+                  onWrong: (u) => _wrong(u, _aboutLevel),
+                  onSay: _say,
+                ),
+                StageKind.monthSpell =>
+                  monthLevel == Level.trace
+                      ? _WriteOver(
+                          key: const ValueKey('month-write'),
+                          prompt: t.monthSpellPrompt,
+                          text: month,
+                          onDone: () => _right('${t.monthPrompt} $month'),
+                          onSay: _say,
+                        )
+                      : _SpellStage(
+                          key: const ValueKey('monthSpell'),
+                          prompt: '${t.monthSpellPrompt} $month',
+                          units: nameTiles(month),
+                          tiles: nameTileSet(month, _lang, monthLevel, _seed),
+                          level: monthLevel,
+                          hints: _hints,
+                          onGood: _aboutGood,
+                          onDone: () => _right('${t.monthPrompt} $month'),
+                          onWrong: (u) => _wrong(u, monthLevel),
+                          onSay: _say,
+                        ),
+                StageKind.monthsYear => _MonthsYear(
+                  key: const ValueKey('monthsYear'),
+                  lang: _lang,
+                  level: monthLevel,
+                  hints: _hints,
+                  onGood: _aboutGood,
+                  onWrong: (m) => _wrong(m, monthLevel),
+                  onDone: (all) => _right('${t.monthsYearDone} $all'),
+                  onSay: _say,
+                ),
+                StageKind.graph => _GraphStage(
+                  key: const ValueKey('graph'),
+                  counts: _graphCounts(),
+                  level: _weatherLevel,
+                  hints: _hints,
+                  placed: _placed,
+                  seed: _seed,
+                  onRight: (w) => _right(t.chartMost(weatherWord(t, w))),
+                  onWrong: (w) => _wrong(weatherWord(t, w), _weatherLevel),
+                  onSay: _say,
+                ),
+                StageKind.weather when _weatherLevel == Level.trace && _weather != null => _WriteOver(
+                  key: const ValueKey('weather-write'),
+                  prompt: t.weatherPrompt,
+                  text: weatherWord(t, _weather!),
+                  onDone: () => _right(t.weatherSentence(weatherWord(t, _weather!))),
+                  onSay: _say,
+                ),
+                StageKind.season when _weatherLevel == Level.trace && _season != null => _WriteOver(
+                  key: const ValueKey('season-write'),
+                  prompt: t.seasonPrompt,
+                  text: seasonWord(t, _season!),
+                  onDone: () => _right(t.seasonSentence(seasonWord(t, _season!))),
+                  onSay: _say,
+                ),
                 StageKind.party => _BirthdayParty(
                   key: const ValueKey('party'),
                   title: t.happyBirthday(_childName(me)),
@@ -856,9 +1006,12 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onPick: _pickCount,
                   onSay: _say,
                 ),
-                StageKind.temperature => _PickStage<Temperature>(
+                StageKind.temperature => _TemperatureStage(
                   key: const ValueKey('temperature'),
                   prompt: t.tempPrompt,
+                  fahrenheit: settings.fahrenheit,
+                  level: _weatherLevel,
+                  still: settings.calm,
                   onSay: _say,
                   grid: PickGrid<Temperature>(
                     items: Temperature.values,
@@ -1277,6 +1430,9 @@ class _CalendarStepView extends StatelessWidget {
     final traceHeight = (MediaQuery.sizeOf(context).height * 0.34).clamp(130.0, 300.0);
     // A phone on its side: smaller boxes and cards, so the cards stay on screen.
     final short = MediaQuery.sizeOf(context).height < 560;
+    if (step.mode == StepMode.write && !placed) {
+      return _WriteOver(prompt: prompt, text: step.answer, onDone: () => onTry(step.answer), onSay: onSay);
+    }
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, short ? 2 : 8, 20, 24),
       child: Column(
@@ -1339,7 +1495,7 @@ class _Slot extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
     final showAnswer = placed || step.mode == StepMode.match || (step.mode == StepMode.choose && hints >= 2);
     return DragTarget<String>(
-      onWillAcceptWithDetails: (_) => !placed && step.mode != StepMode.trace,
+      onWillAcceptWithDetails: (_) => !placed && step.mode != StepMode.trace && step.mode != StepMode.write,
       onAcceptWithDetails: (details) => onDrop(details.data),
       builder: (context, hovering, _) {
         final glow = hints > 0 || hovering.isNotEmpty;

@@ -206,6 +206,17 @@ Future<void> chooseInSettings(WidgetTester tester, List<String> labels) async {
   await closeGrownUps(tester);
 }
 
+/// Level 3 words: writes over the light word with a finger, then "Done".
+Future<void> writeOver(WidgetTester tester) async {
+  final area = find.byKey(const ValueKey('write'));
+  await tester.ensureVisible(area);
+  await tester.pumpAndSettle();
+  final c = tester.getCenter(area);
+  await tester.dragFrom(c - const Offset(80, 0), const Offset(160, 20));
+  await tester.pump();
+  await tapAndNext(tester, find.byKey(const ValueKey('write-done')));
+}
+
 /// Traces [text] along its own guide, as a careful child would.
 Future<void> trace(WidgetTester tester, String text) async {
   final area = find.byKey(const ValueKey('trace'));

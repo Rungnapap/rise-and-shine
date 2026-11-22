@@ -30,6 +30,9 @@ class _AboutChildScreenState extends ConsumerState<AboutChildScreen> {
   late final _district = TextEditingController(text: _start.district);
   late final _school = TextEditingController(text: _start.school);
   late final _bus = TextEditingController(text: _start.bus);
+  late final _lunch = TextEditingController(text: _start.lunch);
+  late final _loginUser = TextEditingController(text: _start.loginUser);
+  late final _loginPassword = TextEditingController(text: _start.loginPassword);
   late final _teachers = [
     for (var i = 0; i < 3; i++) TextEditingController(text: i < _start.teachers.length ? _start.teachers[i].name : ''),
   ];
@@ -39,7 +42,19 @@ class _AboutChildScreenState extends ConsumerState<AboutChildScreen> {
 
   @override
   void dispose() {
-    for (final c in [_name, _phone, _house, _street, _district, _school, _bus, ..._teachers]) {
+    for (final c in [
+      _name,
+      _phone,
+      _house,
+      _street,
+      _district,
+      _school,
+      _bus,
+      _lunch,
+      _loginUser,
+      _loginPassword,
+      ..._teachers,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -297,6 +312,47 @@ class _AboutChildScreenState extends ConsumerState<AboutChildScreen> {
                   max: 3,
                   icon: Icons.directions_bus_outlined,
                 ),
+
+              field(
+                'lunch',
+                _lunch,
+                t.fieldLunch,
+                (v) => _set(_about.copyWith(lunch: digitsOnly(v))),
+                digits: true,
+                max: 6,
+                icon: Icons.lunch_dining_outlined,
+              ),
+
+              heading(t.loginHeading),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.info_outline_rounded, color: RiseColors.muted),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(t.loginNote, key: const ValueKey('login-note'), style: const TextStyle(color: RiseColors.muted)),
+                    ),
+                  ],
+                ),
+              ),
+              field(
+                'login-user',
+                _loginUser,
+                t.fieldLoginUser,
+                (v) => _set(_about.copyWith(loginUser: v.trim())),
+                max: 24,
+                icon: Icons.computer_outlined,
+              ),
+              field(
+                'login-password',
+                _loginPassword,
+                t.fieldLoginPassword,
+                (v) => _set(_about.copyWith(loginPassword: v.trim())),
+                max: 24,
+                icon: Icons.password_rounded,
+              ),
 
               if (children.length > 1)
                 Padding(

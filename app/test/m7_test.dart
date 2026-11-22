@@ -10,7 +10,11 @@ import 'package:rise_and_shine/features/today/domain/today.dart';
 import 'helpers.dart';
 
 /// Every part of the morning, old and new.
-const allParts = {...MorningPart.values};
+/// Every part up to Milestone 12 (Milestone 13's parts have their own tests).
+final allParts = {
+  for (final p in MorningPart.values)
+    if (p.index < MorningPart.lunch.index) p,
+};
 
 Finder car(int i) => find.byKey(ValueKey('car-$i'));
 

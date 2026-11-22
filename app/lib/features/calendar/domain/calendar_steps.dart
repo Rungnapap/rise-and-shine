@@ -16,6 +16,9 @@ enum StepMode {
 
   /// Trace the dotted numbers with a finger (numbers at Level 3).
   trace,
+
+  /// Write over the light word with a finger (words at Level 3, Milestone 13).
+  write,
 }
 
 class CalendarStep {
@@ -35,8 +38,8 @@ String yearNumber(DateTime d, {required bool buddhist}) => '${buddhist ? d.year 
 StepMode modeFor(CalendarPart part, Level level) => switch (level) {
   Level.match => StepMode.match,
   Level.choose => StepMode.choose,
-  // Tracing long words is too much for young children: only numbers are traced.
-  Level.trace => part == CalendarPart.date || part == CalendarPart.year ? StepMode.trace : StepMode.choose,
+  // Numbers are traced along their guide; words are written over the light word.
+  Level.trace => part == CalendarPart.date || part == CalendarPart.year ? StepMode.trace : StepMode.write,
 };
 
 /// The steps for [today] in [lang] ('th' or 'en'). The Buddhist year only
@@ -63,7 +66,7 @@ List<CalendarStep> buildSteps(
       // The right card swaps sides each day, so the child cannot learn "always left".
       StepMode.match => d.isEven ? [right, other] : [other, right],
       StepMode.choose => ([other, other2]..insert(d % 3, right)),
-      StepMode.trace => const [],
+      StepMode.trace || StepMode.write => const [],
     };
     return CalendarStep(part, right, cards, mode);
   }

@@ -146,11 +146,13 @@ void main() {
   });
 
   group('Level 3: Trace & Write', () {
-    testWidgets('words are chosen, numbers are traced', (tester) async {
-      await startApp(tester);
+    testWidgets('words are written over, numbers are traced', (tester) async {
+      final app = await startApp(tester);
       await chooseInSettings(tester, ['Level 3: Trace & Write']);
-      expect(card('Monday'), findsOneWidget, reason: 'the day is still chosen');
-      await tapAndNext(tester, card('Monday'));
+      expect(find.byKey(const ValueKey('write')), findsOneWidget, reason: 'the day is written over the light word');
+      expect(card('Monday'), findsNothing);
+      await writeOver(tester);
+      expect(app.speaker.said.any((s) => s.$1 == 'Today is Monday'), isTrue);
       expect(find.byKey(const ValueKey('trace')), findsOneWidget, reason: 'the date is traced');
       expect(card('23'), findsNothing);
     });
@@ -158,7 +160,7 @@ void main() {
     testWidgets('tracing the number well gives the cheer and moves on', (tester) async {
       final app = await startApp(tester);
       await chooseInSettings(tester, ['Level 3: Trace & Write']);
-      await tapAndNext(tester, card('Monday'));
+      await writeOver(tester);
       await trace(tester, '23');
       expect(app.speaker.said.last.$1, 'The date is 23');
       await next(tester);
@@ -168,7 +170,7 @@ void main() {
     testWidgets('a quick scribble is not enough, but "Done" always works', (tester) async {
       final app = await startApp(tester);
       await chooseInSettings(tester, ['Level 3: Trace & Write']);
-      await tapAndNext(tester, card('Monday'));
+      await writeOver(tester);
       final area = find.byKey(const ValueKey('trace'));
       await tester.dragFrom(tester.getTopLeft(area) + const Offset(20, 20), const Offset(60, 0));
       await tester.pump();
@@ -184,10 +186,10 @@ void main() {
     testWidgets('the whole morning at Level 3', (tester) async {
       await startApp(tester);
       await chooseInSettings(tester, ['Level 3: Trace & Write']);
-      await tapAndNext(tester, card('Monday'));
+      await writeOver(tester);
       await trace(tester, '23');
       await next(tester);
-      await tapAndNext(tester, card('November'));
+      await writeOver(tester);
       await trace(tester, '2026');
       await next(tester);
       await restOfMorning(tester, feeling: 'calm');
@@ -327,7 +329,7 @@ void main() {
     testWidgets('on a phone lying sideways, "Done" is visible while tracing', (tester) async {
       await startApp(tester, size: const Size(914, 411));
       await chooseInSettings(tester, ['Level 3: Trace & Write']);
-      await tapAndNext(tester, card('Monday'));
+      await writeOver(tester);
       expect(tester.getRect(find.text('Done')).bottom, lessThanOrEqualTo(411));
       expect(tester.getRect(find.byKey(const ValueKey('trace'))).bottom, lessThanOrEqualTo(411));
       await trace(tester, '23');
@@ -359,7 +361,7 @@ void main() {
     testWidgets('tracing fits a small phone at 200% text', (tester) async {
       await startApp(tester, size: const Size(360, 740), text: 2);
       await chooseInSettings(tester, ['Level 3: Trace & Write']);
-      await tapAndNext(tester, card('Monday'));
+      await writeOver(tester);
       expect(tester.takeException(), isNull);
       await trace(tester, '23');
       expect(tester.takeException(), isNull);

@@ -53,9 +53,10 @@ void main() {
     }
   });
 
-  test('Level 3 traces the numbers and chooses the words', () {
+  test('Level 3 traces the numbers and writes over the words', () {
     final s = buildSteps(monday, 'en', buddhistYear: true, level: Level.trace);
-    expect(s.map((x) => x.mode), [StepMode.choose, StepMode.trace, StepMode.choose, StepMode.trace]);
+    expect(s.map((x) => x.mode), [StepMode.write, StepMode.trace, StepMode.write, StepMode.trace]);
+    expect(s[0].choices, isEmpty);
     expect(s[1].choices, isEmpty);
   });
 

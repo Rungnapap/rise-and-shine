@@ -1403,4 +1403,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockedDoor => 'Locked. Ask a grown-up';
+
+  @override
+  String get partLunch => 'My lunch number';
+
+  @override
+  String get lunchPrompt => 'My lunch number is…';
+
+  @override
+  String lunchSentence(String n) {
+    return 'My lunch number is $n.';
+  }
+
+  @override
+  String get partLogin => 'My computer login';
+
+  @override
+  String get loginUserPrompt => 'My user name is…';
+
+  @override
+  String get loginPasswordPrompt => 'My password is…';
+
+  @override
+  String get loginDone => 'I know my computer login!';
+
+  @override
+  String get fieldLunch => 'Lunch number';
+
+  @override
+  String get loginHeading => 'Computer login (school)';
+
+  @override
+  String get fieldLoginUser => 'User name';
+
+  @override
+  String get fieldLoginPassword => 'Password';
+
+  @override
+  String get loginNote =>
+      'Only a school computer login the child is learning. The child sees it on the screen, and it stays on this tablet. Never type a bank, email or grown-up\'s password. Switch on \"My computer login\" in the grown-up settings to use it.';
+
+  @override
+  String get partMonthSpell => 'Spell the month';
+
+  @override
+  String get monthSpellPrompt => 'Spell it:';
+
+  @override
+  String get partMonthsYear => 'Months of the year';
+
+  @override
+  String get monthsYearPrompt => 'Put the months in order.';
+
+  @override
+  String get monthsYearDone => 'Twelve months in a year!';
+
+  @override
+  String get monthsYearNext => 'Which month comes next?';
+
+  @override
+  String get monthsYearSong => 'Sing the months';
+
+  @override
+  String get partGraph => 'Weather graph: most days';
+
+  @override
+  String get graphPrompt => 'Most days were…';
+
+  @override
+  String get thermoPrompt => 'The temperature is…';
+
+  @override
+  String thermoSentence(int n, String unit) {
+    return 'The temperature is $n degrees $unit.';
+  }
+
+  @override
+  String get celsius => 'Celsius';
+
+  @override
+  String get fahrenheit => 'Fahrenheit';
+
+  @override
+  String get thermoSlide => 'Slide the red up to the temperature.';
+
+  @override
+  String get thermoOk => 'That\'s it';
+
+  @override
+  String get thermoUp => 'Warmer';
+
+  @override
+  String get thermoDown => 'Colder';
+
+  @override
+  String get tempScale => 'Thermometer';
+
+  @override
+  String get tempScaleF => '°F (Fahrenheit) instead of °C';
+
+  @override
+  String get weatherLevel => 'Weather, temperature, season, graph';
+
+  @override
+  String get tallyPrompt => 'Make a tally mark for each day.';
+
+  @override
+  String get tallyAdd => 'Add a mark';
+
+  @override
+  String get writeOver => 'Write over the word.';
+
+  @override
+  String get howToTitle => 'How to use';
+
+  @override
+  String get howToLevelsTitle => 'Three levels for every part';
+
+  @override
+  String get howToLevel1 =>
+      'Level 1 – Match: errorless. The answer is shown; the child finds the same card.';
+
+  @override
+  String get howToLevel2 =>
+      'Level 2 – Choose: the answer spot is empty; 2 or 3 cards, one is right. The right card glows after two tries.';
+
+  @override
+  String get howToLevel3 =>
+      'Level 3 – Trace & write: numbers are traced along their guide; words are written over the light word with a finger; tally marks for counting.';
+
+  @override
+  String get howToStartTitle => 'Which level to start with?';
+
+  @override
+  String get howToStart =>
+      'New to matching, or the task is new: Level 1. Matches easily for a week: Level 2. Chooses right most days: try Level 3 for that part. Levels can differ: Level 3 for the weather and Level 1 for the phone number is fine.';
+
+  @override
+  String get howToRoutineTitle => 'A morning (5 to 15 minutes)';
+
+  @override
+  String get howToRoutine =>
+      'Use the same order every day; children with autism feel safe when they know what comes next. 1 How do I feel? 2 The date. 3 Yesterday, today, tomorrow. 4 The weather and the graph. 5 What to wear. 6 What do I need? 7 My day.';
+
+  @override
+  String get howToWeek =>
+      'Name, birthday, address, phone, lunch number and login: one a day, taking turns (or all every day: switch in the settings).';
+
+  @override
+  String get howToDataTitle => 'Progress like the IEP data sheet';
+
+  @override
+  String get howToData =>
+      'The app writes down the level and the help needed each day (\"See the last mornings\" and Learning time progress), so you can see progress without paper.';
+
+  @override
+  String get howToLock =>
+      'Grown-ups: hold the Grown-ups button for 3 seconds (a circle fills), then answer the sum.';
 }
