@@ -308,8 +308,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullTitle => 'Full version';
 
   @override
-  String get fullPitch =>
-      'Unlock all 3 levels, feelings, My day and progress with one payment.';
+  String get fullPitch => 'Unlock all 3 levels, feelings, My day and progress with one payment.';
 
   @override
   String get fullFeature1 => 'All 3 levels: Match, Choose, Trace & Write';
@@ -535,4 +534,268 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actChange => 'something new';
+
+  @override
+  String get partWeek => 'Days of the week';
+
+  @override
+  String get partYesterday => 'Yesterday and tomorrow';
+
+  @override
+  String get partGrid => 'Calendar of the month';
+
+  @override
+  String get partCount => 'Counting school days';
+
+  @override
+  String get partTemperature => 'Hot or cold?';
+
+  @override
+  String get partSeason => 'Season';
+
+  @override
+  String get partClothes => 'What should I wear?';
+
+  @override
+  String get partCalm => 'Calm corner (after a hard feeling)';
+
+  @override
+  String get partNeeds => 'What do I need today?';
+
+  @override
+  String get weekPrompt => 'Which day is today?';
+
+  @override
+  String get yesterdayPrompt => 'Yesterday was';
+
+  @override
+  String get tomorrowPrompt => 'Tomorrow will be';
+
+  @override
+  String get gridPrompt => 'Find today on the calendar';
+
+  @override
+  String get countPrompt => 'How many days have we been in school this month?';
+
+  @override
+  String countSentence(int n) {
+    return 'We have been in school $n days this month.';
+  }
+
+  @override
+  String get tempPrompt => 'Is it hot or cold today?';
+
+  @override
+  String tempSentence(String word) {
+    return 'Today it is $word.';
+  }
+
+  @override
+  String get tempHot => 'hot';
+
+  @override
+  String get tempWarm => 'warm';
+
+  @override
+  String get tempCool => 'cool';
+
+  @override
+  String get tempCold => 'cold';
+
+  @override
+  String get seasonPrompt => 'What season is it?';
+
+  @override
+  String seasonSentence(String season) {
+    return 'It is $season.';
+  }
+
+  @override
+  String get seasonSpring => 'spring';
+
+  @override
+  String get seasonSummer => 'summer';
+
+  @override
+  String get seasonFall => 'fall';
+
+  @override
+  String get seasonWinter => 'winter';
+
+  @override
+  String get seasonHot => 'the hot season';
+
+  @override
+  String get seasonRainy => 'the rainy season';
+
+  @override
+  String get seasonCool => 'the cool season';
+
+  @override
+  String get clothesPrompt => 'What should I wear today?';
+
+  @override
+  String get clothesGood => 'Good choice!';
+
+  @override
+  String get clothesHmm => 'Hmm, maybe something else today?';
+
+  @override
+  String clothesSentence(String items) {
+    return 'Today I wear $items.';
+  }
+
+  @override
+  String get clothesAnd => ' and ';
+
+  @override
+  String get clothTShirt => 'T-shirt';
+
+  @override
+  String get clothShorts => 'shorts';
+
+  @override
+  String get clothSandals => 'sandals';
+
+  @override
+  String get clothSunHat => 'sun hat';
+
+  @override
+  String get clothSunglasses => 'sunglasses';
+
+  @override
+  String get clothLongSleeve => 'long-sleeve shirt';
+
+  @override
+  String get clothPants => 'pants';
+
+  @override
+  String get clothSweater => 'sweater';
+
+  @override
+  String get clothJacket => 'jacket';
+
+  @override
+  String get clothRaincoat => 'raincoat';
+
+  @override
+  String get clothUmbrella => 'umbrella';
+
+  @override
+  String get clothRainBoots => 'rain boots';
+
+  @override
+  String get clothWinterCoat => 'winter coat';
+
+  @override
+  String get clothHat => 'warm hat';
+
+  @override
+  String get clothMittens => 'mittens';
+
+  @override
+  String get clothScarf => 'scarf';
+
+  @override
+  String get clothSnowBoots => 'snow boots';
+
+  @override
+  String get calmPrompt => 'What can I do to feel better?';
+
+  @override
+  String calmSentence(String choice) {
+    return 'I can $choice.';
+  }
+
+  @override
+  String get calmBreathe => 'take deep breaths';
+
+  @override
+  String get calmDrinkWater => 'drink water';
+
+  @override
+  String get calmTakeBreak => 'take a break';
+
+  @override
+  String get calmHug => 'ask for a hug';
+
+  @override
+  String get calmQuietCorner => 'go to the quiet corner';
+
+  @override
+  String get breatheIn => 'Breathe in…';
+
+  @override
+  String get breatheOut => 'Breathe out…';
+
+  @override
+  String get calmOk => 'I\'m OK now';
+
+  @override
+  String get needsPrompt => 'What do I need today?';
+
+  @override
+  String get needsAll => 'I have everything!';
+
+  @override
+  String get needsEdit => 'Things to bring';
+
+  @override
+  String get needBackpack => 'backpack';
+
+  @override
+  String get needLunchBox => 'lunch box';
+
+  @override
+  String get needWaterBottle => 'water bottle';
+
+  @override
+  String get needFolder => 'folder';
+
+  @override
+  String get needGlasses => 'glasses';
+
+  @override
+  String get needTalker => 'talker';
+
+  @override
+  String get needSnack => 'snack';
+
+  @override
+  String get needGymShoes => 'gym shoes';
+
+  @override
+  String get needLibraryBook => 'library book';
+
+  @override
+  String get needHearingAid => 'hearing aids';
+
+  @override
+  String get needMedicine => 'medicine';
+
+  @override
+  String get chartTitle => 'My weather this month';
+
+  @override
+  String get chartOpen => 'See my weather';
+
+  @override
+  String chartMost(String weather) {
+    return 'Most days were $weather.';
+  }
+
+  @override
+  String get chartEmpty => 'No weather yet this month.';
+
+  @override
+  String chartDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get newParts => 'New: tap to switch on more parts';
+
+  @override
+  String get next => 'Next';
 }

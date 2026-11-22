@@ -307,8 +307,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fullTitle => 'เวอร์ชันเต็ม';
 
   @override
-  String get fullPitch =>
-      'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
+  String get fullPitch => 'ปลดล็อกครบ 3 ระดับ ความรู้สึก ตารางวันนี้ และความก้าวหน้า จ่ายครั้งเดียว';
 
   @override
   String get fullFeature1 => 'ครบ 3 ระดับ: จับคู่ เลือก ลากเส้นและเขียน';
@@ -534,4 +533,267 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get actChange => 'มีเรื่องใหม่';
+
+  @override
+  String get partWeek => 'วันในสัปดาห์';
+
+  @override
+  String get partYesterday => 'เมื่อวานและพรุ่งนี้';
+
+  @override
+  String get partGrid => 'ปฏิทินเดือนนี้';
+
+  @override
+  String get partCount => 'นับวันไปโรงเรียน';
+
+  @override
+  String get partTemperature => 'ร้อนหรือหนาว';
+
+  @override
+  String get partSeason => 'ฤดู';
+
+  @override
+  String get partClothes => 'วันนี้ใส่อะไรดี';
+
+  @override
+  String get partCalm => 'มุมสงบ (หลังรู้สึกไม่ดี)';
+
+  @override
+  String get partNeeds => 'วันนี้ต้องใช้อะไร';
+
+  @override
+  String get weekPrompt => 'วันนี้คือวันไหน';
+
+  @override
+  String get yesterdayPrompt => 'เมื่อวานคือ';
+
+  @override
+  String get tomorrowPrompt => 'พรุ่งนี้คือ';
+
+  @override
+  String get gridPrompt => 'หาวันนี้ในปฏิทิน';
+
+  @override
+  String get countPrompt => 'เดือนนี้เรามาโรงเรียนกี่วันแล้ว';
+
+  @override
+  String countSentence(int n) {
+    return 'เดือนนี้เรามาโรงเรียน $n วันแล้ว';
+  }
+
+  @override
+  String get tempPrompt => 'วันนี้อากาศร้อนหรือหนาว';
+
+  @override
+  String tempSentence(String word) {
+    return 'วันนี้อากาศ$word';
+  }
+
+  @override
+  String get tempHot => 'ร้อน';
+
+  @override
+  String get tempWarm => 'อุ่น';
+
+  @override
+  String get tempCool => 'เย็นสบาย';
+
+  @override
+  String get tempCold => 'หนาว';
+
+  @override
+  String get seasonPrompt => 'ตอนนี้เป็นฤดูอะไร';
+
+  @override
+  String seasonSentence(String season) {
+    return 'ตอนนี้เป็น$season';
+  }
+
+  @override
+  String get seasonSpring => 'ฤดูใบไม้ผลิ';
+
+  @override
+  String get seasonSummer => 'ฤดูร้อน';
+
+  @override
+  String get seasonFall => 'ฤดูใบไม้ร่วง';
+
+  @override
+  String get seasonWinter => 'ฤดูหนาว';
+
+  @override
+  String get seasonHot => 'ฤดูร้อน';
+
+  @override
+  String get seasonRainy => 'ฤดูฝน';
+
+  @override
+  String get seasonCool => 'ฤดูหนาว';
+
+  @override
+  String get clothesPrompt => 'วันนี้ใส่อะไรดี';
+
+  @override
+  String get clothesGood => 'เลือกได้ดีมาก!';
+
+  @override
+  String get clothesHmm => 'อืม วันนี้ลองเลือกอย่างอื่นดีไหม';
+
+  @override
+  String clothesSentence(String items) {
+    return 'วันนี้หนูใส่$items';
+  }
+
+  @override
+  String get clothesAnd => ' และ';
+
+  @override
+  String get clothTShirt => 'เสื้อยืด';
+
+  @override
+  String get clothShorts => 'กางเกงขาสั้น';
+
+  @override
+  String get clothSandals => 'รองเท้าแตะ';
+
+  @override
+  String get clothSunHat => 'หมวกกันแดด';
+
+  @override
+  String get clothSunglasses => 'แว่นกันแดด';
+
+  @override
+  String get clothLongSleeve => 'เสื้อแขนยาว';
+
+  @override
+  String get clothPants => 'กางเกงขายาว';
+
+  @override
+  String get clothSweater => 'เสื้อไหมพรม';
+
+  @override
+  String get clothJacket => 'เสื้อแจ็กเก็ต';
+
+  @override
+  String get clothRaincoat => 'เสื้อกันฝน';
+
+  @override
+  String get clothUmbrella => 'ร่ม';
+
+  @override
+  String get clothRainBoots => 'รองเท้าบูทกันฝน';
+
+  @override
+  String get clothWinterCoat => 'เสื้อโค้ทกันหนาว';
+
+  @override
+  String get clothHat => 'หมวกไหมพรม';
+
+  @override
+  String get clothMittens => 'ถุงมือ';
+
+  @override
+  String get clothScarf => 'ผ้าพันคอ';
+
+  @override
+  String get clothSnowBoots => 'รองเท้าบูทกันหิมะ';
+
+  @override
+  String get calmPrompt => 'หนูทำอะไรให้รู้สึกดีขึ้นได้บ้าง';
+
+  @override
+  String calmSentence(String choice) {
+    return 'หนู$choiceได้';
+  }
+
+  @override
+  String get calmBreathe => 'หายใจลึก ๆ';
+
+  @override
+  String get calmDrinkWater => 'ดื่มน้ำ';
+
+  @override
+  String get calmTakeBreak => 'พักสักครู่';
+
+  @override
+  String get calmHug => 'ขอกอด';
+
+  @override
+  String get calmQuietCorner => 'ไปมุมเงียบ';
+
+  @override
+  String get breatheIn => 'หายใจเข้า…';
+
+  @override
+  String get breatheOut => 'หายใจออก…';
+
+  @override
+  String get calmOk => 'หนูโอเคแล้ว';
+
+  @override
+  String get needsPrompt => 'วันนี้หนูต้องใช้อะไรบ้าง';
+
+  @override
+  String get needsAll => 'หนูมีครบแล้ว!';
+
+  @override
+  String get needsEdit => 'ของที่ต้องเตรียม';
+
+  @override
+  String get needBackpack => 'กระเป๋านักเรียน';
+
+  @override
+  String get needLunchBox => 'กล่องข้าว';
+
+  @override
+  String get needWaterBottle => 'กระติกน้ำ';
+
+  @override
+  String get needFolder => 'แฟ้ม';
+
+  @override
+  String get needGlasses => 'แว่นตา';
+
+  @override
+  String get needTalker => 'เครื่องช่วยพูด';
+
+  @override
+  String get needSnack => 'ขนม';
+
+  @override
+  String get needGymShoes => 'รองเท้าพละ';
+
+  @override
+  String get needLibraryBook => 'หนังสือห้องสมุด';
+
+  @override
+  String get needHearingAid => 'เครื่องช่วยฟัง';
+
+  @override
+  String get needMedicine => 'ยา';
+
+  @override
+  String get chartTitle => 'อากาศเดือนนี้ของหนู';
+
+  @override
+  String get chartOpen => 'ดูอากาศของหนู';
+
+  @override
+  String chartMost(String weather) {
+    return 'เดือนนี้ส่วนใหญ่$weather';
+  }
+
+  @override
+  String get chartEmpty => 'เดือนนี้ยังไม่มีข้อมูลอากาศ';
+
+  @override
+  String chartDays(int count) {
+    return '$count วัน';
+  }
+
+  @override
+  String get newParts => 'ใหม่: แตะเพื่อเปิดส่วนอื่น ๆ เพิ่ม';
+
+  @override
+  String get next => 'ต่อไป';
 }

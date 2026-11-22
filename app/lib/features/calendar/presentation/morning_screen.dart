@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/cute.dart';
 import '../../../app/l10n/app_localizations.dart';
@@ -20,6 +21,9 @@ import '../../myday/domain/activities.dart';
 import '../../myday/presentation/activity_words.dart';
 import '../../myday/presentation/my_day_screen.dart';
 import '../../progress/progress.dart';
+import '../../progress/weather_chart.dart';
+import '../../today/domain/today.dart';
+import '../../today/presentation/today_words.dart';
 import '../../unlock/store.dart';
 import '../domain/calendar_steps.dart';
 import '../domain/weather_feelings.dart';
@@ -28,15 +32,33 @@ import 'sunny.dart';
 import 'trace_view.dart';
 import 'words.dart';
 
+part 'stages_calendar.dart';
+part 'stages_today.dart';
+
 /// The kinds of stage in the morning, in order.
-enum StageKind { calendar, weather, feeling, myDay, finish }
+enum StageKind {
+  calendar,
+  week,
+  yesterday,
+  grid,
+  count,
+  weather,
+  temperature,
+  season,
+  clothes,
+  feeling,
+  calm,
+  needs,
+  myDay,
+  finish,
+}
 
 /// The binder's animal friend for each part (owl = calendar, duck = weather,
 /// bear = feelings, puppy = the school day). The finish belongs to Sunny.
 Friend? friendFor(StageKind kind) => switch (kind) {
-  StageKind.calendar => Friend.owl,
-  StageKind.weather => Friend.duck,
-  StageKind.feeling => Friend.bear,
+  StageKind.calendar || StageKind.week || StageKind.yesterday || StageKind.grid || StageKind.count => Friend.owl,
+  StageKind.weather || StageKind.temperature || StageKind.season || StageKind.clothes => Friend.duck,
+  StageKind.feeling || StageKind.calm || StageKind.needs => Friend.bear,
   StageKind.myDay => Friend.puppy,
   StageKind.finish => null,
 };
@@ -68,6 +90,9 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   int _totalHints = 0;
   Weather? _weather;
   Feeling? _feeling;
+  Temperature? _temperature;
+  Season? _season;
+  List<Clothing> _clothes = const [];
   Timer? _next;
 
   SunnyMood _mood = SunnyMood.happy;
@@ -144,11 +169,24 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       buddhistYear: s.buddhistYear,
       levelFor: (p) => levelAllowed(s.levelFor(p), full: _full),
     );
+    _Stage? cal(CalendarPart p) => _on(partOf(p)) ? _Stage(StageKind.calendar, steps[p.index]) : null;
     return [
-      for (final step in steps)
-        if (_on(partOf(step.part))) _Stage(StageKind.calendar, step),
+      if (_on(MorningPart.week)) const _Stage(StageKind.week),
+      ?cal(CalendarPart.day),
+      if (_on(MorningPart.yesterday)) const _Stage(StageKind.yesterday),
+      ?cal(CalendarPart.date),
+      if (_on(MorningPart.grid)) const _Stage(StageKind.grid),
+      ?cal(CalendarPart.month),
+      ?cal(CalendarPart.year),
+      if (_on(MorningPart.count)) const _Stage(StageKind.count),
       if (_on(MorningPart.weather)) const _Stage(StageKind.weather),
+      if (_on(MorningPart.temperature)) const _Stage(StageKind.temperature),
+      if (_on(MorningPart.season)) const _Stage(StageKind.season),
+      if (_on(MorningPart.clothes)) const _Stage(StageKind.clothes),
       if (_on(MorningPart.feeling)) const _Stage(StageKind.feeling),
+      // The calm corner only comes after a hard feeling.
+      if (_on(MorningPart.calm) && _feeling != null && hardFeelings.contains(_feeling)) const _Stage(StageKind.calm),
+      if (_on(MorningPart.needs) && s.needs.isNotEmpty) const _Stage(StageKind.needs),
       if (_on(MorningPart.myDay) && s.schedule.isNotEmpty) const _Stage(StageKind.myDay),
       const _Stage(StageKind.finish),
     ];
@@ -181,8 +219,14 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     return [for (final s in steps) '${_prompt(s.part)} ${s.answer}'].join('. ');
   }
 
+  /// The level for a part, as the grown-ups set it (Level 1 in the free version).
+  Level _level(CalendarPart p) => levelAllowed(ref.read(settingsProvider).levelFor(p), full: _full);
+
   String _dayReport() => [
     if (_weather != null) _t.weatherSentence(weatherWord(_t, _weather!)),
+    if (_temperature != null) _t.tempSentence(temperatureWord(_t, _temperature!)),
+    if (_season != null) _t.seasonSentence(seasonWord(_t, _season!)),
+    if (_clothes.isNotEmpty) _t.clothesSentence(listWords(_t, [for (final c in _clothes) clothingWord(_t, c)])),
     if (_feeling != null) _t.feelSentence(feelingWord(_t, _feeling!)),
   ].join(' ');
 
@@ -200,6 +244,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
             hints: _totalHints,
             weather: _weather,
             feeling: _feeling,
+            temperature: _temperature,
+            season: _season,
           ),
         );
   }
@@ -240,6 +286,85 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     _say('${_prompt(step.part)} ${step.answer}');
     _sunny(SunnyMove.cheer);
     _advanceSoon();
+  }
+
+  /// A right answer: Sunny and the friend cheer. With [last], the part is done.
+  void _right(String say, {bool last = true}) {
+    if (_placed) return;
+    if (last) setState(() => _placed = true);
+    _say(say);
+    _sunny(SunnyMove.cheer);
+    if (last) _advanceSoon();
+  }
+
+  /// Not quite: gently. Level 1 says the answer at once; Level 2 first says
+  /// "try again", and the answer after two tries.
+  void _wrong(String answer, Level level) {
+    if (_placed) return;
+    setState(() {
+      _hints++;
+      _totalHints++;
+    });
+    _sunny(SunnyMove.hmm);
+    _say(level == Level.match || _hints >= 2 ? answer : _t.tryAgain);
+  }
+
+  void _tapCar(int i) {
+    final today = ref.read(clockProvider)();
+    final right = sundayIndex(today);
+    if (i == right) {
+      _right('${_t.dayPrompt} ${dayName(_lang, right)}');
+    } else {
+      _wrong(dayName(_lang, right), _level(CalendarPart.day));
+    }
+  }
+
+  void _tapGridDay(int d) {
+    final today = ref.read(clockProvider)().day;
+    if (d == today) {
+      _right('${_t.datePrompt} $today');
+    } else {
+      _wrong('$today', _level(CalendarPart.date));
+    }
+  }
+
+  void _pickCount(int n) {
+    final right = schoolDaysSoFar(ref.read(clockProvider)());
+    if (n == right) {
+      _right(_t.countSentence(right));
+    } else {
+      _wrong('$right', _level(CalendarPart.date));
+    }
+  }
+
+  void _pickTemperature(Temperature x) {
+    if (_placed) return;
+    setState(() => _temperature = x);
+    _right(_t.tempSentence(temperatureWord(_t, x)));
+  }
+
+  void _pickSeason(Season x) {
+    if (_placed) return;
+    setState(() => _season = x);
+    _right(_t.seasonSentence(seasonWord(_t, x)));
+  }
+
+  void _clothesRight(List<Clothing> picked, {required bool last}) {
+    setState(() => _clothes = picked);
+    _right(
+      last ? _t.clothesSentence(listWords(_t, [for (final c in picked) clothingWord(_t, c)])) : _t.clothesGood,
+      last: last,
+    );
+  }
+
+  void _clothesWrong() {
+    if (_placed) return;
+    setState(() {
+      _hints++;
+      _totalHints++;
+    });
+    _sunny(SunnyMove.hmm);
+    _say(_t.clothesHmm);
   }
 
   void _pickWeather(Weather w) {
@@ -283,6 +408,9 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       _totalHints = 0;
       _weather = null;
       _feeling = null;
+      _temperature = null;
+      _season = null;
+      _clothes = const [];
       _mood = SunnyMood.happy;
     });
     _greet();
@@ -295,6 +423,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     if (mounted && _shape() != before) _restart();
   }
 
+  void _openChart() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WeatherChartScreen()));
+
   void _openMyDay() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyDayScreen()));
 
   @override
@@ -306,6 +436,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     final stages = _stages();
     final stage = stages[_stage.clamp(0, stages.length - 1)];
     final hasMyDay = stages.any((s) => s.kind == StageKind.myDay);
+    final today = ref.read(clockProvider)();
 
     String name(_Stage st) => switch (st.kind) {
       StageKind.calendar => switch (st.step!.part) {
@@ -314,8 +445,17 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         CalendarPart.month => t.partMonth,
         CalendarPart.year => t.partYear,
       },
+      StageKind.week => t.partWeek,
+      StageKind.yesterday => t.partYesterday,
+      StageKind.grid => t.partGrid,
+      StageKind.count => t.partCount,
       StageKind.weather => t.partWeather,
+      StageKind.temperature => t.partTemperature,
+      StageKind.season => t.partSeason,
+      StageKind.clothes => t.partClothes,
       StageKind.feeling => t.partFeeling,
+      StageKind.calm => t.partCalm,
+      StageKind.needs => t.partNeeds,
       StageKind.myDay => t.partMyDay,
       StageKind.finish => t.partFinish,
     };
@@ -326,8 +466,17 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         CalendarPart.month => Icons.date_range_rounded,
         CalendarPart.year => Icons.event_rounded,
       },
+      StageKind.week => Icons.train_rounded,
+      StageKind.yesterday => Icons.swap_horiz_rounded,
+      StageKind.grid => Icons.calendar_month_rounded,
+      StageKind.count => Icons.grid_on_rounded,
       StageKind.weather => Icons.wb_sunny_rounded,
+      StageKind.temperature => Icons.thermostat_rounded,
+      StageKind.season => Icons.eco_rounded,
+      StageKind.clothes => Icons.checkroom_rounded,
       StageKind.feeling => Icons.emoji_emotions_rounded,
+      StageKind.calm => Icons.spa_rounded,
+      StageKind.needs => Icons.backpack_rounded,
       StageKind.myDay => Icons.view_agenda_rounded,
       StageKind.finish => Icons.star_rounded,
     };
@@ -374,6 +523,97 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onTry: (card) => _tryCard(card, stage.step!),
                   onSay: _say,
                 ),
+                StageKind.week => _WeekTrain(
+                  key: const ValueKey('week'),
+                  today: today,
+                  level: _level(CalendarPart.day),
+                  hints: _hints,
+                  placed: _placed,
+                  still: settings.calm,
+                  onTap: _tapCar,
+                  onSay: _say,
+                ),
+                StageKind.yesterday => _YesterdayTomorrow(
+                  key: const ValueKey('yesterday'),
+                  today: today,
+                  level: _level(CalendarPart.day),
+                  hints: _hints,
+                  onRight: (say, {required last}) {
+                    // Each half starts its hints again.
+                    if (!last) setState(() => _hints = 0);
+                    _right(say, last: last);
+                  },
+                  onWrong: (answer) => _wrong(answer, _level(CalendarPart.day)),
+                  onSay: _say,
+                ),
+                StageKind.grid => _CalendarGrid(
+                  key: const ValueKey('grid'),
+                  today: today,
+                  level: _level(CalendarPart.date),
+                  hints: _hints,
+                  placed: _placed,
+                  onTap: _tapGridDay,
+                  onSay: _say,
+                ),
+                StageKind.count => _CountDays(
+                  key: const ValueKey('count'),
+                  today: today,
+                  level: _level(CalendarPart.date),
+                  hints: _hints,
+                  placed: _placed,
+                  still: settings.calm,
+                  onPick: _pickCount,
+                  onSay: _say,
+                ),
+                StageKind.temperature => _PickStage<Temperature>(
+                  key: const ValueKey('temperature'),
+                  prompt: t.tempPrompt,
+                  onSay: _say,
+                  grid: PickGrid<Temperature>(
+                    items: Temperature.values,
+                    word: (x) => temperatureWord(t, x),
+                    picture: temperaturePicture,
+                    selected: _temperature,
+                    onPick: _pickTemperature,
+                  ),
+                ),
+                StageKind.season => _PickStage<Season>(
+                  key: const ValueKey('season'),
+                  prompt: t.seasonPrompt,
+                  onSay: _say,
+                  grid: PickGrid<Season>(
+                    items: seasonsFor(_lang),
+                    word: (x) => seasonWord(t, x),
+                    picture: seasonPicture,
+                    selected: _season,
+                    onPick: _pickSeason,
+                  ),
+                ),
+                StageKind.clothes => _ClothesStage(
+                  key: const ValueKey('clothes'),
+                  choices: clothesToChoose(today, temperature: _temperature, weather: _weather),
+                  isGood: (c) => suits(c, temperature: _temperature, weather: _weather),
+                  onRight: _clothesRight,
+                  onWrong: _clothesWrong,
+                  onSay: _say,
+                ),
+                StageKind.calm => _CalmCorner(
+                  key: const ValueKey('calm'),
+                  still: settings.calm,
+                  onSay: _say,
+                  onPick: (c) {
+                    _sfx(Sfx.pop);
+                    _say(t.calmSentence(calmWord(t, c)));
+                  },
+                  onOk: () => _right(t.calmOk),
+                ),
+                StageKind.needs => _NeedsStage(
+                  key: const ValueKey('needs'),
+                  needs: settings.needs,
+                  onTick: (_) => _sfx(Sfx.pop),
+                  onAll: () => _right(t.needsAll),
+                  onSay: _say,
+                ),
                 StageKind.weather => _PickStage<Weather>(
                   key: const ValueKey('weather'),
                   prompt: t.weatherPrompt,
@@ -414,6 +654,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onSay: _say,
                   onRestart: _restart,
                   onMyDay: hasMyDay ? _openMyDay : null,
+                  onChart: _weather != null ? _openChart : null,
                 ),
               };
               return Column(
@@ -864,11 +1105,14 @@ class _Slot extends StatelessWidget {
 
 /// A word card. Drag it to the box, or tap it (easier for some hands).
 class _Card extends StatelessWidget {
-  const _Card({super.key, required this.word, required this.hint, required this.onTap});
+  const _Card({super.key, required this.word, required this.hint, required this.onTap, this.glow = false});
 
   final String word;
   final String hint;
   final VoidCallback onTap;
+
+  /// A soft yellow glow: the hint for the right card.
+  final bool glow;
 
   Widget _face({bool lifted = false}) => Container(
     constraints: const BoxConstraints(minWidth: 150, minHeight: RiseSizes.card),
@@ -876,7 +1120,10 @@ class _Card extends StatelessWidget {
     decoration: BoxDecoration(
       color: RiseColors.paper,
       borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: lifted ? RiseColors.blue : RiseColors.line, width: 3),
+      border: Border.all(
+        color: lifted ? RiseColors.blue : (glow ? RiseColors.sun : RiseColors.line),
+        width: glow ? 5 : 3,
+      ),
       boxShadow: [
         BoxShadow(
           color: lifted ? RiseColors.ink.withValues(alpha: 0.18) : RiseColors.line,
@@ -982,6 +1229,7 @@ class _FinishView extends StatelessWidget {
     required this.onSay,
     required this.onRestart,
     required this.onMyDay,
+    this.onChart,
   });
 
   final String calendar;
@@ -999,6 +1247,9 @@ class _FinishView extends StatelessWidget {
 
   /// Opens My day; null when My day is off.
   final VoidCallback? onMyDay;
+
+  /// Opens the month's weather chart; null when there was no weather today.
+  final VoidCallback? onChart;
 
   @override
   Widget build(BuildContext context) {
@@ -1077,6 +1328,20 @@ class _FinishView extends StatelessWidget {
                       ExcludeSemantics(child: movingWeatherPicture(weather!, short ? 34 : 52)),
                       const SizedBox(width: 10),
                       Flexible(child: Text(report.first, style: sentenceStyle)),
+                      // The month's weather chart (not on short screens: no room).
+                      if (onChart != null && !short) ...[
+                        const SizedBox(width: 8),
+                        SizedBox.square(
+                          dimension: RiseSizes.childTouch,
+                          child: IconButton.filledTonal(
+                            key: const ValueKey('finish-chart'),
+                            tooltip: t.chartOpen,
+                            iconSize: 32,
+                            onPressed: onChart,
+                            icon: const Icon(Icons.bar_chart_rounded),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 if (feeling != null)

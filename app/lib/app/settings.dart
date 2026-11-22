@@ -6,10 +6,46 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/storage.dart';
 import '../features/calendar/domain/calendar_steps.dart';
 import '../features/myday/domain/activities.dart';
+import '../features/today/domain/today.dart';
 import 'voices.dart';
 
 /// The parts of the morning a grown-up can switch on or off (ST-2).
-enum MorningPart { day, date, month, year, weather, feeling, myDay }
+enum MorningPart {
+  day,
+  date,
+  month,
+  year,
+  weather,
+  feeling,
+  myDay,
+  // Milestone 7 (full version): new parts go at the end.
+  week,
+  yesterday,
+  grid,
+  count,
+  temperature,
+  season,
+  clothes,
+  calm,
+  needs,
+}
+
+/// Which parts are on for a new install. A long morning is hard for many
+/// children, so some extra parts start off (the grown-ups can switch them on).
+const defaultParts = {
+  MorningPart.day,
+  MorningPart.date,
+  MorningPart.month,
+  MorningPart.year,
+  MorningPart.weather,
+  MorningPart.feeling,
+  MorningPart.myDay,
+  MorningPart.week,
+  MorningPart.yesterday,
+  MorningPart.temperature,
+  MorningPart.clothes,
+  MorningPart.calm,
+};
 
 MorningPart partOf(CalendarPart p) => switch (p) {
   CalendarPart.day => MorningPart.day,
@@ -24,13 +60,14 @@ class AppSettings {
     this.locale,
     this.buddhistYear = true,
     this.levels = const {},
-    this.parts = const {...MorningPart.values},
+    this.parts = defaultParts,
     this.calm = false,
     this.voiceStyle = VoiceStyle.sunny,
     this.animalVoices = true,
     this.sounds = true,
     this.voiceOn = true,
     this.schedule = defaultSchedule,
+    this.needs = defaultNeeds,
   });
 
   /// null = the tablet's own language.
@@ -63,6 +100,9 @@ class AppSettings {
   /// Today's picture schedule (DAY-1).
   final List<Activity> schedule;
 
+  /// Things to bring, for "What do I need today?" (ME-2).
+  final List<Need> needs;
+
   Level levelFor(CalendarPart part) => levels[part] ?? Level.match;
 
   /// The level shown as "all parts", or null when the parts differ.
@@ -82,6 +122,7 @@ class AppSettings {
     bool? sounds,
     bool? voiceOn,
     List<Activity>? schedule,
+    List<Need>? needs,
   }) => AppSettings(
     locale: locale == null ? this.locale : locale(),
     buddhistYear: buddhistYear ?? this.buddhistYear,
@@ -93,6 +134,7 @@ class AppSettings {
     sounds: sounds ?? this.sounds,
     voiceOn: voiceOn ?? this.voiceOn,
     schedule: schedule ?? this.schedule,
+    needs: needs ?? this.needs,
   );
 
   Map<String, Object?> toJson() => {
@@ -100,12 +142,15 @@ class AppSettings {
     'buddhistYear': buddhistYear,
     'levels': {for (final e in levels.entries) e.key.name: e.value.name},
     'parts': [for (final p in parts) p.name],
+    // The parts this app knew about, so parts added later can start on.
+    'partsKnown': [for (final p in MorningPart.values) p.name],
     'calm': calm,
     'voiceStyle': voiceStyle.name,
     'animalVoices': animalVoices,
     'sounds': sounds,
     'voiceOn': voiceOn,
     'schedule': [for (final a in schedule) a.name],
+    'needs': [for (final n in needs) n.name],
   };
 
   /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
@@ -117,14 +162,24 @@ class AppSettings {
       final level = byName(Level.values, e.value);
       if (part != null && level != null) levels[part] = level;
     }
-    final parts = {for (final n in (j['parts'] as List? ?? const [])) ?byName(MorningPart.values, n)};
+    final saved = {for (final n in (j['parts'] as List? ?? const [])) ?byName(MorningPart.values, n)};
+    // Settings from before Milestone 7 only knew the first seven parts.
+    final known = j.containsKey('partsKnown')
+        ? {for (final n in j['partsKnown'] as List) ?byName(MorningPart.values, n)}
+        : MorningPart.values.take(7).toSet();
+    // New parts that start on for everyone also start on after an update.
+    final parts = {
+      ...saved,
+      for (final p in defaultParts)
+        if (!known.contains(p)) p,
+    };
     final schedule = [for (final n in (j['schedule'] as List? ?? const [])) ?byName(Activity.values, n)];
     final lang = j['locale'] as String?;
     return AppSettings(
       locale: lang == null ? null : Locale(lang),
       buddhistYear: j['buddhistYear'] as bool? ?? true,
       levels: levels,
-      parts: parts.isEmpty ? const {...MorningPart.values} : parts,
+      parts: saved.isEmpty ? defaultParts : parts,
       calm: j['calm'] as bool? ?? false,
       // Older apps saved only childVoice: off meant the normal voice.
       voiceStyle:
@@ -134,6 +189,7 @@ class AppSettings {
       sounds: j['sounds'] as bool? ?? true,
       voiceOn: j['voiceOn'] as bool? ?? true,
       schedule: j.containsKey('schedule') ? schedule : defaultSchedule,
+      needs: j.containsKey('needs') ? [for (final n in j['needs'] as List) ?byName(Need.values, n)] : defaultNeeds,
     );
   }
 }
@@ -165,6 +221,16 @@ class SettingsController extends Notifier<AppSettings> {
   void setSounds(bool value) => _set(state.copyWith(sounds: value));
   void setVoiceOn(bool value) => _set(state.copyWith(voiceOn: value));
   void setSchedule(List<Activity> value) => _set(state.copyWith(schedule: List.unmodifiable(value)));
+
+  /// Adds or removes one thing from "What do I need today?".
+  void setNeed(Need need, bool on) => _set(
+    state.copyWith(
+      needs: [
+        for (final n in Need.values)
+          if (n == need ? on : state.needs.contains(n)) n,
+      ],
+    ),
+  );
 
   /// The same level for every calendar part.
   void setAllLevels(Level level) => _set(state.copyWith(levels: {for (final p in CalendarPart.values) p: level}));

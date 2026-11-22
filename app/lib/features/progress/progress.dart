@@ -5,10 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/storage.dart';
 import '../calendar/domain/calendar_steps.dart';
 import '../calendar/domain/weather_feelings.dart';
+import '../today/domain/today.dart';
 
 /// One finished morning, for the grown-ups' progress view (RW-2).
 class MorningRecord {
-  const MorningRecord({required this.day, required this.levels, required this.hints, this.weather, this.feeling});
+  const MorningRecord({
+    required this.day,
+    required this.levels,
+    required this.hints,
+    this.weather,
+    this.feeling,
+    this.temperature,
+    this.season,
+  });
 
   /// "2026-11-23"
   final String day;
@@ -20,6 +29,8 @@ class MorningRecord {
   final int hints;
   final Weather? weather;
   final Feeling? feeling;
+  final Temperature? temperature;
+  final Season? season;
 
   Map<String, Object?> toJson() => {
     'day': day,
@@ -27,6 +38,8 @@ class MorningRecord {
     'hints': hints,
     'weather': weather?.name,
     'feeling': feeling?.name,
+    'temperature': temperature?.name,
+    'season': season?.name,
   };
 
   static MorningRecord? fromJson(Object? raw) {
@@ -46,6 +59,8 @@ class MorningRecord {
       hints: raw['hints'] as int? ?? 0,
       weather: byName(Weather.values, raw['weather']),
       feeling: byName(Feeling.values, raw['feeling']),
+      temperature: byName(Temperature.values, raw['temperature']),
+      season: byName(Season.values, raw['season']),
     );
   }
 }

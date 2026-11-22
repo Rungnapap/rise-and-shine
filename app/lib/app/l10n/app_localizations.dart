@@ -62,8 +62,7 @@ import 'app_localizations_th.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('th'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('th')];
 
   /// No description provided for @appTitle.
   ///
@@ -1075,10 +1069,507 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'something new'**
   String get actChange;
+
+  /// No description provided for @partWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of the week'**
+  String get partWeek;
+
+  /// No description provided for @partYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday and tomorrow'**
+  String get partYesterday;
+
+  /// No description provided for @partGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar of the month'**
+  String get partGrid;
+
+  /// No description provided for @partCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting school days'**
+  String get partCount;
+
+  /// No description provided for @partTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot or cold?'**
+  String get partTemperature;
+
+  /// No description provided for @partSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get partSeason;
+
+  /// No description provided for @partClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I wear?'**
+  String get partClothes;
+
+  /// No description provided for @partCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm corner (after a hard feeling)'**
+  String get partCalm;
+
+  /// No description provided for @partNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I need today?'**
+  String get partNeeds;
+
+  /// No description provided for @weekPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day is today?'**
+  String get weekPrompt;
+
+  /// No description provided for @yesterdayPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday was'**
+  String get yesterdayPrompt;
+
+  /// No description provided for @tomorrowPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow will be'**
+  String get tomorrowPrompt;
+
+  /// No description provided for @gridPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Find today on the calendar'**
+  String get gridPrompt;
+
+  /// No description provided for @countPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How many days have we been in school this month?'**
+  String get countPrompt;
+
+  /// No description provided for @countSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'We have been in school {n} days this month.'**
+  String countSentence(int n);
+
+  /// No description provided for @tempPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it hot or cold today?'**
+  String get tempPrompt;
+
+  /// No description provided for @tempSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Today it is {word}.'**
+  String tempSentence(String word);
+
+  /// No description provided for @tempHot.
+  ///
+  /// In en, this message translates to:
+  /// **'hot'**
+  String get tempHot;
+
+  /// No description provided for @tempWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'warm'**
+  String get tempWarm;
+
+  /// No description provided for @tempCool.
+  ///
+  /// In en, this message translates to:
+  /// **'cool'**
+  String get tempCool;
+
+  /// No description provided for @tempCold.
+  ///
+  /// In en, this message translates to:
+  /// **'cold'**
+  String get tempCold;
+
+  /// No description provided for @seasonPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What season is it?'**
+  String get seasonPrompt;
+
+  /// No description provided for @seasonSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'It is {season}.'**
+  String seasonSentence(String season);
+
+  /// No description provided for @seasonSpring.
+  ///
+  /// In en, this message translates to:
+  /// **'spring'**
+  String get seasonSpring;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'summer'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonFall.
+  ///
+  /// In en, this message translates to:
+  /// **'fall'**
+  String get seasonFall;
+
+  /// No description provided for @seasonWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'winter'**
+  String get seasonWinter;
+
+  /// No description provided for @seasonHot.
+  ///
+  /// In en, this message translates to:
+  /// **'the hot season'**
+  String get seasonHot;
+
+  /// No description provided for @seasonRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'the rainy season'**
+  String get seasonRainy;
+
+  /// No description provided for @seasonCool.
+  ///
+  /// In en, this message translates to:
+  /// **'the cool season'**
+  String get seasonCool;
+
+  /// No description provided for @clothesPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I wear today?'**
+  String get clothesPrompt;
+
+  /// No description provided for @clothesGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good choice!'**
+  String get clothesGood;
+
+  /// No description provided for @clothesHmm.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, maybe something else today?'**
+  String get clothesHmm;
+
+  /// No description provided for @clothesSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Today I wear {items}.'**
+  String clothesSentence(String items);
+
+  /// No description provided for @clothesAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get clothesAnd;
+
+  /// No description provided for @clothTShirt.
+  ///
+  /// In en, this message translates to:
+  /// **'T-shirt'**
+  String get clothTShirt;
+
+  /// No description provided for @clothShorts.
+  ///
+  /// In en, this message translates to:
+  /// **'shorts'**
+  String get clothShorts;
+
+  /// No description provided for @clothSandals.
+  ///
+  /// In en, this message translates to:
+  /// **'sandals'**
+  String get clothSandals;
+
+  /// No description provided for @clothSunHat.
+  ///
+  /// In en, this message translates to:
+  /// **'sun hat'**
+  String get clothSunHat;
+
+  /// No description provided for @clothSunglasses.
+  ///
+  /// In en, this message translates to:
+  /// **'sunglasses'**
+  String get clothSunglasses;
+
+  /// No description provided for @clothLongSleeve.
+  ///
+  /// In en, this message translates to:
+  /// **'long-sleeve shirt'**
+  String get clothLongSleeve;
+
+  /// No description provided for @clothPants.
+  ///
+  /// In en, this message translates to:
+  /// **'pants'**
+  String get clothPants;
+
+  /// No description provided for @clothSweater.
+  ///
+  /// In en, this message translates to:
+  /// **'sweater'**
+  String get clothSweater;
+
+  /// No description provided for @clothJacket.
+  ///
+  /// In en, this message translates to:
+  /// **'jacket'**
+  String get clothJacket;
+
+  /// No description provided for @clothRaincoat.
+  ///
+  /// In en, this message translates to:
+  /// **'raincoat'**
+  String get clothRaincoat;
+
+  /// No description provided for @clothUmbrella.
+  ///
+  /// In en, this message translates to:
+  /// **'umbrella'**
+  String get clothUmbrella;
+
+  /// No description provided for @clothRainBoots.
+  ///
+  /// In en, this message translates to:
+  /// **'rain boots'**
+  String get clothRainBoots;
+
+  /// No description provided for @clothWinterCoat.
+  ///
+  /// In en, this message translates to:
+  /// **'winter coat'**
+  String get clothWinterCoat;
+
+  /// No description provided for @clothHat.
+  ///
+  /// In en, this message translates to:
+  /// **'warm hat'**
+  String get clothHat;
+
+  /// No description provided for @clothMittens.
+  ///
+  /// In en, this message translates to:
+  /// **'mittens'**
+  String get clothMittens;
+
+  /// No description provided for @clothScarf.
+  ///
+  /// In en, this message translates to:
+  /// **'scarf'**
+  String get clothScarf;
+
+  /// No description provided for @clothSnowBoots.
+  ///
+  /// In en, this message translates to:
+  /// **'snow boots'**
+  String get clothSnowBoots;
+
+  /// No description provided for @calmPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I do to feel better?'**
+  String get calmPrompt;
+
+  /// No description provided for @calmSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'I can {choice}.'**
+  String calmSentence(String choice);
+
+  /// No description provided for @calmBreathe.
+  ///
+  /// In en, this message translates to:
+  /// **'take deep breaths'**
+  String get calmBreathe;
+
+  /// No description provided for @calmDrinkWater.
+  ///
+  /// In en, this message translates to:
+  /// **'drink water'**
+  String get calmDrinkWater;
+
+  /// No description provided for @calmTakeBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'take a break'**
+  String get calmTakeBreak;
+
+  /// No description provided for @calmHug.
+  ///
+  /// In en, this message translates to:
+  /// **'ask for a hug'**
+  String get calmHug;
+
+  /// No description provided for @calmQuietCorner.
+  ///
+  /// In en, this message translates to:
+  /// **'go to the quiet corner'**
+  String get calmQuietCorner;
+
+  /// No description provided for @breatheIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in…'**
+  String get breatheIn;
+
+  /// No description provided for @breatheOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out…'**
+  String get breatheOut;
+
+  /// No description provided for @calmOk.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m OK now'**
+  String get calmOk;
+
+  /// No description provided for @needsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I need today?'**
+  String get needsPrompt;
+
+  /// No description provided for @needsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'I have everything!'**
+  String get needsAll;
+
+  /// No description provided for @needsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to bring'**
+  String get needsEdit;
+
+  /// No description provided for @needBackpack.
+  ///
+  /// In en, this message translates to:
+  /// **'backpack'**
+  String get needBackpack;
+
+  /// No description provided for @needLunchBox.
+  ///
+  /// In en, this message translates to:
+  /// **'lunch box'**
+  String get needLunchBox;
+
+  /// No description provided for @needWaterBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'water bottle'**
+  String get needWaterBottle;
+
+  /// No description provided for @needFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'folder'**
+  String get needFolder;
+
+  /// No description provided for @needGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'glasses'**
+  String get needGlasses;
+
+  /// No description provided for @needTalker.
+  ///
+  /// In en, this message translates to:
+  /// **'talker'**
+  String get needTalker;
+
+  /// No description provided for @needSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'snack'**
+  String get needSnack;
+
+  /// No description provided for @needGymShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'gym shoes'**
+  String get needGymShoes;
+
+  /// No description provided for @needLibraryBook.
+  ///
+  /// In en, this message translates to:
+  /// **'library book'**
+  String get needLibraryBook;
+
+  /// No description provided for @needHearingAid.
+  ///
+  /// In en, this message translates to:
+  /// **'hearing aids'**
+  String get needHearingAid;
+
+  /// No description provided for @needMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'medicine'**
+  String get needMedicine;
+
+  /// No description provided for @chartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My weather this month'**
+  String get chartTitle;
+
+  /// No description provided for @chartOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See my weather'**
+  String get chartOpen;
+
+  /// No description provided for @chartMost.
+  ///
+  /// In en, this message translates to:
+  /// **'Most days were {weather}.'**
+  String chartMost(String weather);
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No weather yet this month.'**
+  String get chartEmpty;
+
+  /// No description provided for @chartDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String chartDays(int count);
+
+  /// No description provided for @newParts.
+  ///
+  /// In en, this message translates to:
+  /// **'New: tap to switch on more parts'**
+  String get newParts;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1087,8 +1578,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'th'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'th'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

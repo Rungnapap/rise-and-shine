@@ -9,6 +9,8 @@ import '../../core/speaker.dart';
 import '../calendar/domain/calendar_steps.dart';
 import '../friends/friends.dart';
 import '../myday/presentation/schedule_editor.dart';
+import '../today/domain/today.dart';
+import '../today/presentation/today_words.dart';
 import '../progress/progress_screen.dart';
 import '../unlock/store.dart';
 import '../unlock/unlock_screen.dart';
@@ -46,6 +48,15 @@ class GrownUpScreen extends ConsumerWidget {
       MorningPart.weather => t.partWeather,
       MorningPart.feeling => t.partFeeling,
       MorningPart.myDay => t.partMyDay,
+      MorningPart.week => t.partWeek,
+      MorningPart.yesterday => t.partYesterday,
+      MorningPart.grid => t.partGrid,
+      MorningPart.count => t.partCount,
+      MorningPart.temperature => t.partTemperature,
+      MorningPart.season => t.partSeason,
+      MorningPart.clothes => t.partClothes,
+      MorningPart.calm => t.partCalm,
+      MorningPart.needs => t.partNeeds,
     };
 
     return Scaffold(
@@ -113,6 +124,22 @@ class GrownUpScreen extends ConsumerWidget {
                   onChanged: partAllowed(p, full: full) ? (v) => c.setPart(p, v) : null,
                   title: Text(partName(p)),
                   subtitle: partAllowed(p, full: full) ? null : locked,
+                ),
+              if (full && s.parts.contains(MorningPart.needs))
+                ExpansionTile(
+                  key: const ValueKey('needs-edit'),
+                  leading: const Icon(Icons.backpack_outlined),
+                  title: Text(t.needsEdit),
+                  children: [
+                    for (final n in Need.values)
+                      CheckboxListTile(
+                        key: ValueKey('needs-${n.name}'),
+                        value: s.needs.contains(n),
+                        onChanged: (v) => c.setNeed(n, v ?? false),
+                        secondary: needPicture(n, 36),
+                        title: Text(needWord(t, n)),
+                      ),
+                  ],
                 ),
               ListTile(
                 minTileHeight: 56,

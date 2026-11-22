@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rise_and_shine/app/app.dart';
+import 'package:rise_and_shine/app/settings.dart';
 import 'package:rise_and_shine/core/sounds.dart';
 import 'package:rise_and_shine/core/speaker.dart';
 import 'package:rise_and_shine/core/storage.dart';
@@ -25,6 +28,17 @@ class RecordingSpeaker implements Speaker {
 
 final monday = DateTime(2026, 11, 23, 8, 30);
 
+/// The morning before Milestone 7: most tests use it, so they stay short.
+const classicParts = {
+  MorningPart.day,
+  MorningPart.date,
+  MorningPart.month,
+  MorningPart.year,
+  MorningPart.weather,
+  MorningPart.feeling,
+  MorningPart.myDay,
+};
+
 /// Starts the app like a fresh install (unless [prefs] is given), with the
 /// full version unless [full] is false. The grown-up sum is always 3 + 4.
 Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer sounds})> startApp(
@@ -37,11 +51,18 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
   DateTime? today,
   SharedPreferences? prefs,
   PurchaseStore? store,
+  Set<MorningPart> parts = classicParts,
 }) async {
   final speaker = RecordingSpeaker();
   final sounds = SilentSoundPlayer();
   if (prefs == null) {
-    SharedPreferences.setMockInitialValues({'full': full});
+    SharedPreferences.setMockInitialValues({
+      'full': full,
+      'settings': jsonEncode({
+        'parts': [for (final p in parts) p.name],
+        'partsKnown': [for (final p in MorningPart.values) p.name],
+      }),
+    });
     prefs = await SharedPreferences.getInstance();
   }
   tester.platformDispatcher.localesTestValue = [Locale(lang)];
