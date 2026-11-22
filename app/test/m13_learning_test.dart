@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:rise_and_shine/core/speaker.dart';
 import 'package:rise_and_shine/features/calendar/domain/calendar_steps.dart';
 import 'package:rise_and_shine/features/learning/domain/learn_bank.dart';
 import 'package:rise_and_shine/features/learning/domain/learn_cards.dart';
@@ -10,6 +11,12 @@ import 'm10_test.dart' show answer;
 
 void main() {
   setUpAll(initializeDateFormatting);
+
+  test('a house number 12/3 is read "12 ทับ 3" in Thai and "12 slash 3" in English', () {
+    expect(spoken('บ้านเลขที่ 12/3', 'th'), 'บ้านเลขที่ 12 ทับ 3');
+    expect(spoken('I live at 45 / 7', 'en'), 'I live at 45 slash 7');
+    expect(spoken('ทับ / ไม่มีเลข', 'th'), 'ทับ / ไม่มีเลข');
+  });
 
   testWidgets('the phone back button in the morning goes back to the doors, not out of the app', (tester) async {
     await startApp(tester);

@@ -75,6 +75,11 @@ class SilentSpeaker implements Speaker {
 
 final speakerProvider = Provider<Speaker>((ref) => SilentSpeaker());
 
+/// How a text is read aloud. A house number like 12/3 is read "12 ทับ 3" in
+/// Thai and "12 slash 3" in English (the voice said it wrong; owner's test).
+String spoken(String text, String languageCode) =>
+    text.replaceAllMapped(RegExp(r'(\d)\s*/\s*(\d)'), (m) => '${m[1]} ${languageCode == 'th' ? 'ทับ' : 'slash'} ${m[2]}');
+
 /// The app's voice, remembering the latest sentence, so a screen can wait
 /// until the voice has finished before it moves on (owner's phone test
 /// 2026-11-22: Thai at the slow child voice was cut off by the next page).
@@ -87,7 +92,7 @@ class Speech {
   static const pauseAfter = Duration(milliseconds: 500);
 
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
-    final f = _speaker.say(text, languageCode, voice: voice).catchError((Object _) {});
+    final f = _speaker.say(spoken(text, languageCode), languageCode, voice: voice).catchError((Object _) {});
     _last = f;
     return f;
   }
