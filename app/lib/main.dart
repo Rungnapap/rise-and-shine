@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 import 'app/pics.dart';
+import 'core/demo_seed.dart';
 import 'core/sounds.dart';
 import 'core/speaker.dart';
 import 'core/storage.dart';
@@ -18,6 +19,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
   final prefs = await SharedPreferences.getInstance();
+  await seedDemo(prefs);
   runApp(
     ProviderScope(
       overrides: [
