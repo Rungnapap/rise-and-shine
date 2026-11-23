@@ -4,12 +4,12 @@ The web page version (Thai and English) is `docs/store/privacy.html`. Change bot
 
 > **Draft written by Claude on 2026-11-22 (Milestone 14: the app is sold in all countries, so also the US
 > children's privacy law COPPA). Not legal advice.** Have it checked (Thai PDPA, EU GDPR, US COPPA,
-> Google Play Families policy) before publishing. Replace everything in [square brackets].
+> Google Play Families policy) before publishing. Filled in 2026-11-23 (owner: name "RPro IT" only).
 
-**Last updated:** [date]
+**Last updated:** 23 November 2026
 
-LEM Rise & Shine Morning ("the app") is made by [RPro IT, owner's full name], [address in Sweden]
-("we"). Contact: [email address].
+LEM Rise & Shine Morning ("the app") is made by RPro IT, Sweden ("we").
+Contact: rproit.apps@gmail.com.
 
 ## The short version
 
@@ -38,7 +38,8 @@ the grown-up area ("Remove this child"). Everything is deleted when the app is u
 
 ## Speech
 
-The app reads words aloud using the text-to-speech engine that is already installed on the device
+Most English sentences are played from voice recordings that are part of the app itself. Other words
+are read aloud using the text-to-speech engine that is already installed on the device
 (for example Google's speech engine). The app gives it the words to say on the device; the app itself
 sends nothing over the internet. The speech engine is made by another company and has its own privacy
 terms.
@@ -62,7 +63,7 @@ answer a sum).
 Because we do not collect or hold any personal data, there is nothing for us to give access to,
 correct or delete. A grown-up can change or remove a child's details at any time in the grown-up
 area, and all data on the device can be removed by uninstalling the app.
-Questions: [email address]. You can also complain to your data protection authority
+Questions: rproit.apps@gmail.com. You can also complain to your data protection authority
 (in Sweden: IMY; in Thailand: the PDPC).
 
 ## Changes
