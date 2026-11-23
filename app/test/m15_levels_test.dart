@@ -50,6 +50,39 @@ void main() {
     expect(card('Monday'), findsOneWidget, reason: 'Mia matches cards (Level 1)');
   });
 
+  testWidgets('Learning time: a Level 3 child gets other cards than a Level 1 child', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'full': true,
+      'children': jsonEncode([
+        {'id': 'c1', 'animal': 'bunny', 'color': 0},
+        {'id': 'c2', 'animal': 'cat', 'color': 1},
+      ]),
+      'about': jsonEncode({'name': 'Emmy'}),
+      'about@c2': jsonEncode({'name': 'Cat'}),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await startApp(tester, prefs: prefs, thai: false);
+    // Cat: Level 3 in the grown-up area (Cat is selected after "Whose turn").
+    await tapVisible(tester, find.byKey(const ValueKey('child-c2')));
+    await openGrownUps(tester);
+    expect(find.text('The settings below are for Cat.'), findsOneWidget);
+    await tapVisible(tester, find.text('Level 3: Trace & Write'));
+    await closeGrownUps(tester);
+    await openDoor(tester, 'learning');
+    await tapVisible(tester, find.byKey(const ValueKey('topic-counting')));
+    expect(find.text('Count. Tap the number.'), findsOneWidget, reason: 'Cat: Level 3 card');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    // Emmy: still Level 1.
+    await tapVisible(tester, find.byKey(const ValueKey('menu-whose-turn')));
+    await tapVisible(tester, find.byKey(const ValueKey('child-c1')));
+    await openDoor(tester, 'learning');
+    await tapVisible(tester, find.byKey(const ValueKey('topic-counting')));
+    expect(find.text('Find the same number of dots.'), findsOneWidget, reason: 'Emmy: Level 1 card');
+  });
+
   test('"Level" for all sets the whole morning: calendar, About me and weather', () {
     final s = const AppSettings().copyWith(
       levels: {for (final p in CalendarPart.values) p: Level.trace},
