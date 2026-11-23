@@ -36,7 +36,7 @@ today's calendar, weather, feelings, visual schedule, in 3 levels (Match, Choose
 - Flutter SDK: `C:\src\flutter`. In `app\`: `flutter pub get`, `flutter analyze`, `flutter test`.
 - Test install file with a pretend store (unlock without paying): `flutter build apk --release --dart-define=FAKE_STORE=true`
 - Sunny's faces as a picture: `flutter test tool/sunny_preview_test.dart --update-goldens`
-- App icon: `flutter test tool/icon_test.dart --update-goldens`, then `powershell -File tool/make_icons.ps1`
+- App icon (flat Sunny on cream, HukTalk style, owner's choice 2026-11-23): `python tool/make_app_icon.py cream`, render `tool/screens/icon-cream.svg` to `tool/screens/icon.png` (1024 px, e.g. PyMuPDF), then `powershell -ExecutionPolicy Bypass -File tool/make_icons.ps1`
 - Binder pictures into the app (after changes in the binder project): `node tool/export_binder_pics.js "C:\Live Product\App\morning-binder"`
 - All pictures / animal friends as a sheet: `flutter test tool/pics_preview_test.dart --update-goldens`, `flutter test tool/friends_preview_test.dart --update-goldens`
 - Moving pictures (after changing a picture that moves): `node tool/split_moving_pics.js`, then `flutter test tool/moving_pics_preview_test.dart --update-goldens`
