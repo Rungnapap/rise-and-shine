@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/big_screen.dart';
 import '../../app/cute.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/settings.dart';
@@ -109,6 +110,10 @@ class MainMenuScreen extends ConsumerWidget {
               final perRow = (wide || box.maxWidth > box.maxHeight) ? 4 : 2;
               final gap = short ? 10.0 : 16.0;
               final doorWidth = ((box.maxWidth - 32 - gap * (perRow - 1)) / perRow).clamp(140.0, 260.0);
+              // Big tablets: the doors' friends grow into the free room below
+              // (one row of four; the top bar, prompt and name take ~200).
+              final big = BigScreenScale.isBig(context) && perRow == 4;
+              final bigFriend = big ? (box.maxHeight - 200 - 90).clamp(140.0, doorWidth * 0.85) : null;
               return SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(16, 8, 16, short ? 8 : 24),
                 child: Column(
@@ -191,6 +196,7 @@ class MainMenuScreen extends ConsumerWidget {
                             locked: e.value,
                             width: doorWidth,
                             short: short,
+                            friendSize: bigFriend,
                             still: calm,
                             onTap: () async {
                               final f = doorFriend(e.key);
@@ -223,6 +229,7 @@ class _DoorCard extends StatelessWidget {
     required this.short,
     required this.still,
     required this.onTap,
+    this.friendSize,
   });
 
   final Door door;
@@ -232,12 +239,15 @@ class _DoorCard extends StatelessWidget {
   final bool still;
   final VoidCallback onTap;
 
+  /// Big tablets only: a bigger friend than the usual size.
+  final double? friendSize;
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final name = doorName(t, door);
     final color = _doorColor(door);
-    final friendSize = (width * 0.55).clamp(72.0, short ? 96.0 : 140.0);
+    final friendSize = this.friendSize ?? (width * 0.55).clamp(72.0, short ? 96.0 : 140.0);
     return Semantics(
       button: true,
       label: locked ? '$name. ${t.lockedDoor}' : name,

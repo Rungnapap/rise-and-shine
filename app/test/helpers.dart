@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rise_and_shine/app/app.dart';
+import 'package:rise_and_shine/app/big_screen.dart';
 import 'package:rise_and_shine/app/region.dart';
 import 'package:rise_and_shine/app/settings.dart';
 import 'package:rise_and_shine/core/sounds.dart';
@@ -100,7 +101,10 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
   bool menu = false,
   bool thai = true,
   String? country,
+  bool bigScreen = false,
 }) async {
+  BigScreenScale.enabled = bigScreen;
+  addTearDown(() => BigScreenScale.enabled = true);
   final speaker = voice ?? RecordingSpeaker();
   final sounds = SilentSoundPlayer();
   if (prefs == null) {

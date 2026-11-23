@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/children/whose_turn.dart';
+import 'big_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'region.dart';
 import 'settings.dart';
@@ -23,7 +24,9 @@ class RiseApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       home: const HomeScreen(),
       // The child's Stop button for the voice, on every screen while talking.
-      builder: (context, child) => StopVoiceLayer(child: child ?? const SizedBox.shrink()),
+      // On big tablets everything is drawn bigger (BigScreenScale).
+      builder: (context, child) =>
+          BigScreenScale(child: StopVoiceLayer(child: child ?? const SizedBox.shrink())),
     );
   }
 }
