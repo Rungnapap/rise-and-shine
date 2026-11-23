@@ -1,0 +1,34 @@
+# Where the app stands and what is next (2026-11-23)
+
+Written so the work can go on later, in a new session or a new day. Start a new session in this folder
+and say: "Read docs/NEXT_STEPS.md and continue."
+
+## Done and tested (on the owner's Huawei and in 198 tests)
+
+- Milestones 1 to 15: the morning routine (all binder parts), My day, Learning time (192 cards, matching
+  the printed cards), 60 picture stories, several children, grown-up area, free and full version.
+- Main menu with 4 doors; grown-up button that works on the Huawei.
+- English first, sold internationally (Thai switched off, kept for later). US dates and °F on US phones.
+- Recorded voice "Heart" (free Kokoro af_heart, cartoon) as the default; phone voices kept as choices.
+- Today's morning goes on after the app is closed (also inside a part); a new day starts fresh.
+
+## Files on the computer
+
+- Test app with a pretend store: `Rise-and-Shine-test.apk`. Everything switched on (demo): `Rise-and-Shine-demo-all.apk`.
+- Kokoro voice tool: `C:\Users\pongs\kokoro-tts` (free). Remaking the recordings: see the top of
+  `app/tool/make_heart_voice.py`.
+
+## Next, in this order
+
+1. **The owner tests the whole app on the phone** and writes down what looks or sounds wrong (page + what).
+2. **The owner reads** `docs/ENGLISH_STORIES_NEW.md` (stories 37 to 60, written by Claude).
+3. Fix what the owner found.
+4. New English store screenshots (menu, Learning time, stories), then the tester pack.
+5. Google Play closed test: 12 testers for 14 days (`docs/LAUNCH_CHECKLIST.md`).
+6. Later: Thai version, Swedish version (own menus and content), iPad.
+
+## Not checked yet
+
+- Every new page on a real phone by eye (most are checked by tests).
+- The Heart voice by ear on every page (the owner is listening).
+- Real children.
