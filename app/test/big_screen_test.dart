@@ -65,4 +65,12 @@ void main() {
     await tapVisible(tester, find.byKey(const ValueKey('door-morning')));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a 10-inch tablet: all six story topics fit, no scrolling needed', (tester) async {
+    await startApp(tester, menu: true, bigScreen: true);
+    await openDoor(tester, 'stories');
+    final sc = tester.state<ScrollableState>(find.byType(Scrollable).last);
+    expect(sc.position.maxScrollExtent, 0);
+    expect(tester.getRect(find.byKey(const ValueKey('theme-mistakes'))).bottom, lessThanOrEqualTo(800));
+  });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/big_screen.dart';
 import '../../../app/cute.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/pics.dart';
@@ -87,7 +88,8 @@ class _StoriesScreenState extends ConsumerState<StoriesScreen> {
     final full = ref.watch(fullProvider);
     final done = ref.watch(storyProgressProvider).done;
     final short = MediaQuery.sizeOf(context).height < 560;
-    final tile = short ? 190.0 : 240.0;
+    // Big tablets: all six topics on one screen, no scrolling needed.
+    final tile = short || BigScreenScale.isBig(context) ? 190.0 : 240.0;
     return Scaffold(
       body: MorningSky(
         still: s.calm,
