@@ -3,7 +3,7 @@
 Written so the work can go on later, in a new session or a new day. Start a new session in this folder
 and say: "Read docs/NEXT_STEPS.md and continue."
 
-## Done and tested (on the owner's Huawei and in 198 tests)
+## Done and tested (on the owner's Huawei and in 201 tests)
 
 - Milestones 1 to 15: the morning routine (all binder parts), My day, Learning time (192 cards, matching
   the printed cards), 60 picture stories, several children, grown-up area, free and full version.
@@ -11,6 +11,8 @@ and say: "Read docs/NEXT_STEPS.md and continue."
 - English first, sold internationally (Thai switched off, kept for later). US dates and °F on US phones.
 - Recorded voice "Heart" (free Kokoro af_heart, cartoon) as the default; phone voices kept as choices.
 - Today's morning goes on after the app is closed (also inside a part); a new day starts fresh.
+- Learning sets and story themes go on where each child stopped; a red Stop button stops the voice.
+- The owner likes the app (2026-11-23).
 
 ## Files on the computer
 
