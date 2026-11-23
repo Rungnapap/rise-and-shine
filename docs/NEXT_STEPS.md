@@ -18,7 +18,9 @@ and say: "Read docs/NEXT_STEPS.md and continue."
   Checked on the Tab A8 by eye: doors, morning (lunch number), Learning topics and a card, My day,
   Stories topics and a story, grown-up settings (scrolling works).
 - Store: 9 tablet screenshots in `docs/store/screens/tablet10-en/`, silent demo video `docs/store/demo-tablet.mp4`
-  (for YouTube, see `docs/PLAY_CONSOLE_GUIDE.md`).
+  (for YouTube, see `docs/PLAY_CONSOLE_GUIDE.md`); phone screenshot 8 = grown-up settings.
+- **Before uploading to Play:** make the signed store file again (`docs/STORE_BUILD.md`); the one in
+  `store-upload/` was made before the big-tablet change.
 
 ## Files on the computer
 
