@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:rise_and_shine/core/speaker.dart';
 import 'package:rise_and_shine/app/settings.dart';
 import 'package:rise_and_shine/app/voices.dart';
 import 'package:rise_and_shine/core/sounds.dart';
@@ -99,12 +100,12 @@ void main() {
       final app = await startApp(tester);
       await tester.tap(card('Monday'));
       await tester.pump();
-      expect(app.speaker.voices.last, friendVoice(Friend.owl));
+      expect(app.speaker.voices.last, gentleVoice(friendVoice(Friend.owl), 'en'));
       await next(tester);
       await calendarLevel1(tester, from: 1);
       await tester.tap(pick('sunny'));
       await tester.pump();
-      expect(app.speaker.voices.last, friendVoice(Friend.duck));
+      expect(app.speaker.voices.last, gentleVoice(friendVoice(Friend.duck), 'en'));
       await next(tester);
     });
 
@@ -114,12 +115,12 @@ void main() {
       await tapVisible(tester, find.byKey(const ValueKey('animal-voices')));
       await tapVisible(tester, find.byKey(const ValueKey('voice-littleOne')));
       expect(app.speaker.said.last.$1, 'Good morning!', reason: 'the adult hears the new voice at once');
-      expect(app.speaker.voices.last, voiceOf(VoiceStyle.littleOne));
+      expect(app.speaker.voices.last, gentleVoice(voiceOf(VoiceStyle.littleOne), 'en'));
       await closeGrownUps(tester);
 
       await tester.tap(card('Monday'));
       await tester.pump();
-      expect(app.speaker.voices.last, voiceOf(VoiceStyle.littleOne));
+      expect(app.speaker.voices.last, gentleVoice(voiceOf(VoiceStyle.littleOne), 'en'));
       await next(tester);
     });
 

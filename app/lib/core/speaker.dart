@@ -33,6 +33,18 @@ abstract class Speaker {
 class TtsSpeaker implements Speaker {
   final _tts = FlutterTts();
   String? _language;
+
+  /// Uses the voice called [name] if this phone has it (free, offline).
+  Future<void> _preferVoice(String name, String locale) async {
+    try {
+      final voices = (await _tts.getVoices as List?) ?? const [];
+      if (voices.any((v) => v is Map && v['name'] == name)) {
+        await _tts.setVoice({'name': name, 'locale': locale});
+      }
+    } catch (_) {
+      // Keep the phone's own voice.
+    }
+  }
   Voice? _voice;
   bool _awaitSet = false;
 
@@ -47,6 +59,9 @@ class TtsSpeaker implements Speaker {
     try {
       if (_language != languageCode) {
         await _tts.setLanguage(languageCode == 'th' ? 'th-TH' : 'en-US');
+        // The owner's choice for English (2026-11-23): Google's offline voice
+        // "en-us-x-tpf" when the phone has it, otherwise the phone's own voice.
+        if (languageCode == 'en') await _preferVoice(englishVoice, 'en-US');
         _language = languageCode;
       }
       await _tts.stop();
@@ -83,8 +98,20 @@ String spoken(String text, String languageCode) =>
 /// Thai is never raised above the normal pitch: the tablet's Thai voice sounds
 /// hoarse when it is made higher (owner chose "Thai voice 1, pitch 1.0",
 /// 2026-11-22). Lower voices (the bear) and the speeds stay as they are.
-Voice thaiVoice(Voice v, String languageCode) =>
-    languageCode == 'th' && v.pitch > 1.0 ? Voice(1.0, v.rate) : v;
+Voice thaiVoice(Voice v, String languageCode) => gentleVoice(v, languageCode);
+
+/// The English voice the owner chose from the phone's voices (sample 8).
+const englishVoice = 'en-us-x-tpf-local';
+
+/// How high the voice goes. A much higher voice sounds hoarse and unnatural
+/// (owner's phone test 2026-11-23), so: Thai at the normal pitch; English only a
+/// little higher (Sunny about 1.1); the animal friends keep small differences
+/// (the bear a little lower). The speeds stay as they are.
+Voice gentleVoice(Voice v, String languageCode) {
+  if (languageCode == 'th') return v.pitch > 1.0 ? Voice(1.0, v.rate) : v;
+  final pitch = 1.0 + (v.pitch - 1.0) * 0.22;
+  return Voice(double.parse(pitch.toStringAsFixed(2)), v.rate);
+}
 
 /// The app's voice, remembering the latest sentence, so a screen can wait
 /// until the voice has finished before it moves on (owner's phone test
@@ -99,7 +126,7 @@ class Speech {
 
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
     final f = _speaker
-        .say(spoken(text, languageCode), languageCode, voice: thaiVoice(voice, languageCode))
+        .say(spoken(text, languageCode), languageCode, voice: gentleVoice(voice, languageCode))
         .catchError((Object _) {});
     _last = f;
     return f;

@@ -21,7 +21,10 @@ void main() {
   test('Thai is spoken at the normal pitch (owner: the higher Thai voice sounded hoarse)', () {
     expect(thaiVoice(const Voice(1.45, 0.45), 'th'), const Voice(1.0, 0.45));
     expect(thaiVoice(const Voice(0.8, 0.4), 'th'), const Voice(0.8, 0.4), reason: 'the bear stays low');
-    expect(thaiVoice(const Voice(1.45, 0.45), 'en'), const Voice(1.45, 0.45), reason: 'English unchanged');
+    // English: only a little higher (owner: a high voice did not sound good).
+    expect(gentleVoice(const Voice(1.45, 0.45), 'en'), const Voice(1.1, 0.45));
+    expect(gentleVoice(const Voice(1.9, 0.5), 'en').pitch, lessThan(1.25), reason: 'even the duck is not high');
+    expect(gentleVoice(const Voice(0.8, 0.4), 'en').pitch, lessThan(1.0), reason: 'the bear a little lower');
   });
 
   testWidgets('the phone back button in the morning goes back to the doors, not out of the app', (tester) async {
