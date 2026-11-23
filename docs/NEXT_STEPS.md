@@ -19,8 +19,6 @@ and say: "Read docs/NEXT_STEPS.md and continue."
   Stories topics and a story, grown-up settings (scrolling works).
 - Store: 9 tablet screenshots in `docs/store/screens/tablet10-en/`, silent demo video `docs/store/demo-tablet.mp4`
   (for YouTube, see `docs/PLAY_CONSOLE_GUIDE.md`); phone screenshot 8 = grown-up settings.
-- **Before uploading to Play:** make the signed store file again (`docs/STORE_BUILD.md`); the one in
-  `store-upload/` was made before the big-tablet change.
 
 ## Files on the computer
 
@@ -28,14 +26,33 @@ and say: "Read docs/NEXT_STEPS.md and continue."
 - Kokoro voice tool: `C:\Users\pongs\kokoro-tts` (free). Remaking the recordings: see the top of
   `app/tool/make_heart_voice.py`.
 
+## Google Play status (2026-11-23, paused until Google approves the bank check)
+
+Done in Play Console: app created (`app.lem.rise_and_shine`); build 1 (1.0.0+1) on **Internal testing**
+(tester list "me", license testing on); merchant profile (individual, "RPro IT", support
+rproit.apps@gmail.com, card statement "LEM RISESHINE"); bank account added, **waiting for Google's small
+test deposit** (about 3 days); account group made for the 15% fee (terms not accepted yet: the button
+should appear after the bank check); privacy page online
+(https://sites.google.com/view/lem-rise-and-shine-privacy); content rating done (Everyone / PEGI 3).
+Price decided: **฿199** (owner, 2026-11-23).
+
+Build 2 (1.0.0+2) is in the code but **not built or uploaded yet**: it adds the **reviewer code**
+("I have a code" on the Full version page) that Google's reviewers need. The code is in
+`app/review_code.txt` (git-ignored). Tests pass (215); not yet seen on a real screen.
+
 ## Next, in this order
 
-1. **The owner tests the whole app on the phone** and writes down what looks or sounds wrong (page + what).
-2. **The owner reads** `docs/ENGLISH_STORIES_NEW.md` (stories 37 to 60, written by Claude).
-3. Fix what the owner found.
-4. New English store screenshots (menu, Learning time, stories), then the tester pack.
-5. Google Play closed test: 12 testers for 14 days (`docs/LAUNCH_CHECKLIST.md`).
-6. Later: Thai version, Swedish version (own menus and content), iPad.
+1. Bank check: type the small GOOGLE deposit amount (Payments profile → Verify). Then accept the 15%
+   service fee terms (Payments profile → Enroll).
+2. Build 2: `cd app; .	ooluild_store.ps1` (it should say "Reviewer code: on"), upload to Internal
+   testing. Check "I have a code" on the phone.
+3. Play Console → Sign in details: text and tick in `docs/PLAY_CONSOLE_GUIDE.md` (with the code).
+   Then Target audience (5 and under, 6-8), Ads (no), Data safety (no data), Government / Financial /
+   Health (no), Trader status (yes), category Education + e-mail, store listing (all files in `docs/store/`).
+4. Create the product `full_version` at ฿199 and **test a real purchase** (license tester = free) on the
+   Huawei installed from the Internal testing link; also restore after reinstall.
+5. Closed test: 12+ testers for 14 days (`docs/LAUNCH_CHECKLIST.md`), then apply for production.
+6. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
 
 ## Not checked yet
 
