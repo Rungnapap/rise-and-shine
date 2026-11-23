@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:rise_and_shine/app/settings.dart';
 import 'package:rise_and_shine/features/calendar/domain/calendar_steps.dart';
+import 'package:rise_and_shine/features/learning/domain/learn_cards.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -54,8 +55,10 @@ void main() {
       levels: {for (final p in CalendarPart.values) p: Level.trace},
       aboutLevel: Level.trace,
       weatherLevel: Level.trace,
+      learnLevels: {for (final t in Topic.values) t: Level.trace},
     );
     expect(s.commonLevel, Level.trace);
+    expect(s.copyWith(learnLevels: {Topic.counting: Level.match}).commonLevel, isNull);
     expect(s.copyWith(aboutLevel: Level.match).commonLevel, isNull, reason: 'mixed levels');
   });
 }
