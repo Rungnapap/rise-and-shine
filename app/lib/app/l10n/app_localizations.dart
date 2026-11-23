@@ -3049,6 +3049,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the dry season'**
   String get seasonDry;
+
+  /// No description provided for @voiceHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart: recorded voice (English)'**
+  String get voiceHeart;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -25,7 +26,16 @@ class RecordingSpeaker implements Speaker {
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) async {
     said.add((text, languageCode));
     voices.add(voice);
+    _harvest(text, languageCode);
   }
+}
+
+/// With `VOICE_HARVEST=folder`, every English sentence the tests make the app
+/// say is written down, for the recorded voice (tool/make_heart_voice.py).
+void _harvest(String text, String languageCode) {
+  final dir = Platform.environment['VOICE_HARVEST'];
+  if (dir == null || languageCode != 'en') return;
+  File('$dir/said-$pid.txt').writeAsStringSync('${text.replaceAll('\n', ' ')}\n', mode: FileMode.append, flush: true);
 }
 
 /// A voice that takes its time, like Thai at the slow child voice: each

@@ -1616,4 +1616,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seasonDry => 'the dry season';
+
+  @override
+  String get voiceHeart => 'Heart: recorded voice (English)';
 }

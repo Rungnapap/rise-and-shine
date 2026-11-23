@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'app/pics.dart';
 import 'core/demo_seed.dart';
+import 'core/recorded_voice.dart';
 import 'core/sounds.dart';
 import 'core/speaker.dart';
 import 'core/storage.dart';
@@ -24,7 +25,8 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
-        speakerProvider.overrideWithValue(TtsSpeaker()),
+        // The recorded voice where there is a recording, the phone's voice for the rest.
+        speakerProvider.overrideWithValue(HeartSpeaker(TtsSpeaker())),
         soundProvider.overrideWithValue(AudioSoundPlayer()),
         storeProvider.overrideWithValue(_fakeStore ? FakeStore() : PlayStore()),
       ],

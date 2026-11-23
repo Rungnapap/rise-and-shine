@@ -73,6 +73,7 @@ flutter:
     - assets/pics/
     - assets/pics/parts/
     - assets/sounds/
+    - assets/voice/heart/
 
   # The binder's font (SIL OFL 1.1, assets/fonts/OFL.txt), used by pictures with words.
   fonts:

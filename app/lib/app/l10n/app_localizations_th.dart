@@ -1600,4 +1600,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get seasonDry => 'หน้าแล้ง';
+
+  @override
+  String get voiceHeart => 'Heart: เสียงที่อัดไว้ (ภาษาอังกฤษ)';
 }

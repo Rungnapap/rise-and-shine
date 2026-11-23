@@ -106,7 +106,7 @@ class AppSettings {
     this.levels = const {},
     this.parts = defaultParts,
     this.calm = false,
-    this.voiceStyle = VoiceStyle.sunny,
+    this.voiceStyle = VoiceStyle.heart,
     this.animalVoices = true,
     this.sounds = true,
     this.voiceOn = true,
@@ -232,6 +232,7 @@ class AppSettings {
     'partsKnown': [for (final p in MorningPart.values) p.name],
     'calm': calm,
     'voiceStyle': voiceStyle.name,
+    'voiceVersion': 2,
     'animalVoices': animalVoices,
     'sounds': sounds,
     'voiceOn': voiceOn,
@@ -281,9 +282,12 @@ class AppSettings {
       parts: saved.isEmpty ? defaultParts : parts,
       calm: j['calm'] as bool? ?? false,
       // Older apps saved only childVoice: off meant the normal voice.
-      voiceStyle:
-          byName(VoiceStyle.values, j['voiceStyle']) ??
-          (j['childVoice'] == false ? VoiceStyle.teacher : VoiceStyle.sunny),
+      // Milestone 15: the recorded voice becomes the default once, also for
+      // settings saved before it existed (voiceVersion 2).
+      voiceStyle: j['voiceVersion'] != 2
+          ? VoiceStyle.heart
+          : (byName(VoiceStyle.values, j['voiceStyle']) ??
+                (j['childVoice'] == false ? VoiceStyle.teacher : VoiceStyle.sunny)),
       animalVoices: j['animalVoices'] as bool? ?? true,
       sounds: j['sounds'] as bool? ?? true,
       voiceOn: j['voiceOn'] as bool? ?? true,

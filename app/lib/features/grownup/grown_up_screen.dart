@@ -429,6 +429,7 @@ class GrownUpScreen extends ConsumerWidget {
                           VoiceStyle.sunny => t.voiceSunny,
                           VoiceStyle.littleOne => t.voiceLittleOne,
                           VoiceStyle.teacher => t.voiceTeacher,
+                          VoiceStyle.heart => t.voiceHeart,
                         }),
                       ),
                   ],

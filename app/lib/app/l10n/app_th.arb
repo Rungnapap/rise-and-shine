@@ -524,5 +524,7 @@
   "learnByDayLine": "{topic} · ระดับ {level} · {cards} ใบ · ถูกตั้งแต่ครั้งแรก {first} ใบ",
 
   "fullSentenceUs": "วันนี้{day}ที่ {date} {month} {year}",
-  "seasonDry": "หน้าแล้ง"
+  "seasonDry": "หน้าแล้ง",
+
+  "voiceHeart": "Heart: เสียงที่อัดไว้ (ภาษาอังกฤษ)"
 }

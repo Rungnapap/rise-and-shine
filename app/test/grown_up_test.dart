@@ -96,8 +96,20 @@ void main() {
       await next(tester);
     });
 
-    testWidgets('each animal friend speaks in its own voice', (tester) async {
+    testWidgets('the recorded voice Heart is the default; everyone speaks with it', (tester) async {
       final app = await startApp(tester);
+      await tester.tap(card('Monday'));
+      await tester.pump();
+      expect(app.speaker.voices.last, gentleVoice(voiceOf(VoiceStyle.heart), 'en'));
+      expect(app.speaker.voices.last.recorded, isTrue);
+      await next(tester);
+    });
+
+    testWidgets('with a phone voice, each animal friend speaks in its own voice', (tester) async {
+      final app = await startApp(tester);
+      await openGrownUps(tester);
+      await tapVisible(tester, find.byKey(const ValueKey('voice-sunny')));
+      await closeGrownUps(tester);
       await tester.tap(card('Monday'));
       await tester.pump();
       expect(app.speaker.voices.last, gentleVoice(friendVoice(Friend.owl), 'en'));
@@ -153,8 +165,11 @@ void main() {
     });
 
     test('an older app\'s "child voice off" becomes the teacher voice', () {
-      expect(AppSettings.fromJson({'childVoice': false}).voiceStyle, VoiceStyle.teacher);
-      expect(AppSettings.fromJson({}).voiceStyle, VoiceStyle.sunny);
+      expect(AppSettings.fromJson({'childVoice': false, 'voiceVersion': 2}).voiceStyle, VoiceStyle.teacher);
+      expect(AppSettings.fromJson({'voiceVersion': 2}).voiceStyle, VoiceStyle.sunny);
+      // Milestone 15: settings saved before the recorded voice switch to it once.
+      expect(AppSettings.fromJson({'voiceStyle': 'sunny'}).voiceStyle, VoiceStyle.heart);
+      expect(AppSettings.fromJson({'voiceStyle': 'sunny', 'voiceVersion': 2}).voiceStyle, VoiceStyle.sunny);
     });
 
     testWidgets('a grown-up can switch to Thai and to the common-era year', (tester) async {

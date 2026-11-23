@@ -7,18 +7,23 @@ import 'package:flutter_tts/flutter_tts.dart';
 /// How a voice sounds: [pitch] 1.0 = the tablet's normal voice; [rate] is the
 /// speed (0.5 = normal on Android, lower = slower).
 class Voice {
-  const Voice(this.pitch, this.rate);
+  const Voice(this.pitch, this.rate, {this.recorded = false});
   final double pitch;
   final double rate;
 
-  @override
-  bool operator ==(Object other) => other is Voice && other.pitch == pitch && other.rate == rate;
+  /// Play the recorded voice (af_heart, Milestone 15) where a recording exists;
+  /// [pitch] and [rate] are then used for the phone's voice for the rest.
+  final bool recorded;
 
   @override
-  int get hashCode => Object.hash(pitch, rate);
+  bool operator ==(Object other) =>
+      other is Voice && other.pitch == pitch && other.rate == rate && other.recorded == recorded;
 
   @override
-  String toString() => 'Voice($pitch, $rate)';
+  int get hashCode => Object.hash(pitch, rate, recorded);
+
+  @override
+  String toString() => 'Voice($pitch, $rate${recorded ? ', recorded' : ''})';
 }
 
 /// Says words aloud. Every word a child sees can be heard.
@@ -108,9 +113,9 @@ const englishVoice = 'en-us-x-tpf-local';
 /// little higher (Sunny about 1.1); the animal friends keep small differences
 /// (the bear a little lower). The speeds stay as they are.
 Voice gentleVoice(Voice v, String languageCode) {
-  if (languageCode == 'th') return v.pitch > 1.0 ? Voice(1.0, v.rate) : v;
+  if (languageCode == 'th') return v.pitch > 1.0 ? Voice(1.0, v.rate, recorded: v.recorded) : v;
   final pitch = 1.0 + (v.pitch - 1.0) * 0.22;
-  return Voice(double.parse(pitch.toStringAsFixed(2)), v.rate);
+  return Voice(double.parse(pitch.toStringAsFixed(2)), v.rate, recorded: v.recorded);
 }
 
 /// The app's voice, remembering the latest sentence, so a screen can wait

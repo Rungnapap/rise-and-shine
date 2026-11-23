@@ -569,5 +569,7 @@
 
   "fullSentenceUs": "Today is {day}, {month} {date}, {year}.",
   "@fullSentenceUs": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}, "month": {"type": "String"}, "year": {"type": "String"}}},
-  "seasonDry": "the dry season"
+  "seasonDry": "the dry season",
+
+  "voiceHeart": "Heart: recorded voice (English)"
 }
