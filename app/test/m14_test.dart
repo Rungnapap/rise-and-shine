@@ -45,6 +45,30 @@ void main() {
     expect(app.speaker.said.any((s) => s.$1.contains('Today is Monday, 23 November 2026.')), isTrue);
   });
 
+  testWidgets('closing the app and opening it again the same day goes on where the child was', (tester) async {
+    final app = await startApp(tester, thai: false);
+    await tapAndNext(tester, card('Monday'));
+    await tapAndNext(tester, card('23'));
+    expect(find.text('The month is'), findsOneWidget);
+    // The app is closed and opened again, the same day.
+    await startApp(tester, thai: false, prefs: app.prefs);
+    expect(find.text('The month is'), findsOneWidget, reason: 'goes on with the month');
+    // The next day: a new morning.
+    await startApp(tester, thai: false, prefs: app.prefs, today: DateTime(2026, 11, 24, 8));
+    expect(find.text('Today is'), findsOneWidget);
+  });
+
+  testWidgets('yesterday and tomorrow: the question is read and the row being asked is clear', (tester) async {
+    final app = await startApp(tester, thai: false, parts: {MorningPart.yesterday});
+    expect(app.speaker.said.last.$1, 'Today is Monday. Yesterday was…');
+    await tester.tap(card('Sunday'));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(app.speaker.said.map((s) => s.$1), contains('Tomorrow will be…'));
+    await tapAndNext(tester, card('Tuesday'));
+    expect(find.text('Well done!'), findsOneWidget);
+  });
+
   test('which countries use °F and US dates', () {
     expect(usesFahrenheit('US'), isTrue);
     expect(usesFahrenheit('SE'), isFalse);

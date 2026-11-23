@@ -302,11 +302,34 @@ class _YesterdayTomorrow extends StatefulWidget {
 class _YesterdayTomorrowState extends State<_YesterdayTomorrow> {
   bool _yesterdayDone = false;
   bool _tomorrowDone = false;
+  final _waits = Waits();
+
+  @override
+  void initState() {
+    super.initState();
+    // Say what is asked when the page opens: "Today is Monday. Yesterday was…"
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onSay(_question(AppLocalizations.of(context)!));
+    });
+  }
+
+  @override
+  void dispose() {
+    _waits.cancel();
+    super.dispose();
+  }
+
+  String get _lang => Localizations.localeOf(context).languageCode;
+
+  String _question(AppLocalizations t) {
+    final today = dayName(_lang, sundayIndex(widget.today));
+    return _yesterdayDone ? '${t.tomorrowPrompt}…' : '${t.dayPrompt} $today. ${t.yesterdayPrompt}…';
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final lang = Localizations.localeOf(context).languageCode;
+    final lang = _lang;
     final i = sundayIndex(widget.today);
     final yesterday = dayName(lang, (i + 6) % 7);
     final today = dayName(lang, i);
@@ -322,100 +345,130 @@ class _YesterdayTomorrowState extends State<_YesterdayTomorrow> {
         : ([today, other]..insert(widget.today.day % 3, asking));
     final hint = _showHint(widget.level, widget.hints);
 
-    Widget column(String label, Widget box, {Color? color}) => Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        GestureDetector(
-          onTap: () => widget.onSay(label),
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: RiseColors.muted),
-          ),
+    // One row: "Yesterday was [  ]". The row being asked now is yellow with a
+    // pointer; the others are quiet (owner's phone test: the page was confusing).
+    Widget row(String label, Widget box, {required bool now, required bool done}) => AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: short ? 6 : 10),
+      decoration: BoxDecoration(
+        color: now ? RiseColors.sunSoft : RiseColors.paper.withValues(alpha: done ? 1 : 0.6),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: now ? RiseColors.sun : RiseColors.line, width: now ? 4 : 2),
+      ),
+      child: Opacity(
+        opacity: now || done ? 1 : 0.55,
+        child: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 6,
+          children: [
+            SizedBox(
+              width: 36,
+              child: now
+                  ? const ExcludeSemantics(child: Icon(Icons.play_arrow_rounded, size: 36, color: RiseColors.orange))
+                  : (done ? const ExcludeSemantics(child: Icon(Icons.check_rounded, size: 32, color: RiseColors.green)) : null),
+            ),
+            GestureDetector(
+              onTap: () => widget.onSay(label),
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: now ? RiseColors.ink : RiseColors.muted,
+                ),
+              ),
+            ),
+            box,
+          ],
         ),
-        const SizedBox(height: 6),
-        box,
-      ],
+      ),
     );
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, short ? 2 : 8, 20, 24),
-      child: Column(
-        children: [
-          Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.end,
-            spacing: 10,
-            runSpacing: 12,
-            children: [
-              column(
-                t.yesterdayPrompt,
-                _AnswerBox(
-                  key: const ValueKey('box-yesterday'),
-                  answer: yesterday,
-                  filled: _yesterdayDone,
-                  hint: !_yesterdayDone && hint,
-                  glow: !_yesterdayDone,
-                ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: Column(
+          children: [
+            row(
+              t.yesterdayPrompt,
+              _AnswerBox(
+                key: const ValueKey('box-yesterday'),
+                answer: yesterday,
+                filled: _yesterdayDone,
+                hint: !_yesterdayDone && hint,
+                glow: !_yesterdayDone,
               ),
-              const ExcludeSemantics(child: Icon(Icons.arrow_back_rounded, size: 36, color: RiseColors.muted)),
-              column(
-                t.dayPrompt,
-                Container(
-                  constraints: const BoxConstraints(minWidth: 150, minHeight: 72),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: colors[i],
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: RiseColors.ink, width: 3),
-                  ),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(
-                      today,
-                      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: RiseColors.ink),
-                    ),
-                  ),
-                ),
-              ),
-              const ExcludeSemantics(child: Icon(Icons.arrow_forward_rounded, size: 36, color: RiseColors.muted)),
-              column(
-                t.tomorrowPrompt,
-                _AnswerBox(
-                  key: const ValueKey('box-tomorrow'),
-                  answer: tomorrow,
-                  filled: _tomorrowDone,
-                  hint: _yesterdayDone && !_tomorrowDone && hint,
-                  glow: _yesterdayDone && !_tomorrowDone,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: short ? 12 : 28),
-          if (!_tomorrowDone)
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 20,
-              runSpacing: 16,
-              children: [
-                for (final c in cards)
-                  _Card(
-                    key: ValueKey('card-$c'),
-                    word: c,
-                    hint: t.cardHint,
-                    onTap: () {
-                      widget.onSay(c);
-                      if (c != asking) {
-                        widget.onWrong(asking);
-                        return;
-                      }
-                      final first = !_yesterdayDone;
-                      setState(() => first ? _yesterdayDone = true : _tomorrowDone = true);
-                      widget.onRight('${first ? t.yesterdayPrompt : t.tomorrowPrompt} $asking', last: !first);
-                    },
-                  ),
-              ],
+              now: !_yesterdayDone,
+              done: _yesterdayDone,
             ),
-        ],
+            SizedBox(height: short ? 6 : 10),
+            row(
+              t.dayPrompt,
+              Container(
+                constraints: const BoxConstraints(minWidth: 150, minHeight: 72),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                decoration: BoxDecoration(
+                  color: colors[i],
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: RiseColors.ink, width: 3),
+                ),
+                child: Center(
+                  widthFactor: 1,
+                  child: Text(
+                    today,
+                    style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: RiseColors.ink),
+                  ),
+                ),
+              ),
+              now: false,
+              done: true,
+            ),
+            SizedBox(height: short ? 6 : 10),
+            row(
+              t.tomorrowPrompt,
+              _AnswerBox(
+                key: const ValueKey('box-tomorrow'),
+                answer: tomorrow,
+                filled: _tomorrowDone,
+                hint: _yesterdayDone && !_tomorrowDone && hint,
+                glow: _yesterdayDone && !_tomorrowDone,
+              ),
+              now: _yesterdayDone && !_tomorrowDone,
+              done: _tomorrowDone,
+            ),
+            SizedBox(height: short ? 12 : 24),
+            if (!_tomorrowDone)
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 20,
+                runSpacing: 16,
+                children: [
+                  for (final c in cards)
+                    _Card(
+                      key: ValueKey('card-$c'),
+                      word: c,
+                      hint: t.cardHint,
+                      glow: hint && c == asking,
+                      onTap: () {
+                        widget.onSay(c);
+                        if (c != asking) {
+                          widget.onWrong(asking);
+                          return;
+                        }
+                        final first = !_yesterdayDone;
+                        setState(() => first ? _yesterdayDone = true : _tomorrowDone = true);
+                        widget.onRight('${first ? t.yesterdayPrompt : t.tomorrowPrompt} $asking.', last: !first);
+                        // Then the next question is read out.
+                        if (first) afterVoice(context, _waits, () => widget.onSay(_question(t)));
+                      },
+                    ),
+                ],
+              ),
+          ],
+        ),
       ),
     );
   }

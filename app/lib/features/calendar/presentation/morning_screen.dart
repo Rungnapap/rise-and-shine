@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:math';
 
@@ -150,7 +151,62 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _greet());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _restore();
+      _greet();
+    });
+  }
+
+  /// Where today's morning was, so it goes on after the app is closed
+  /// (owner's phone test 2026-11-23). A new day starts a new morning. Saved
+  /// for each child.
+  String get _saveKey => childKey(ref.read(activeChildProvider), 'morningToday');
+
+  void _save() {
+    final st = _stages();
+    ref.read(prefsProvider).setString(
+      _saveKey,
+      jsonEncode({
+        'day': dayKey(ref.read(clockProvider)()),
+        'shape': _shape(),
+        'stage': _stage,
+        'kind': st[_stage.clamp(0, st.length - 1)].kind.name,
+        'hints': _totalHints,
+        'weather': _weather?.name,
+        'feeling': _feeling?.name,
+        'temperature': _temperature?.name,
+        'season': _season?.name,
+        'clothes': [for (final c in _clothes) c.name],
+      }),
+    );
+  }
+
+  void _restore() {
+    if (!mounted) return;
+    final raw = ref.read(prefsProvider).getString(_saveKey);
+    if (raw == null) return;
+    try {
+      final j = jsonDecode(raw) as Map<String, Object?>;
+      if (j['day'] != dayKey(ref.read(clockProvider)())) return;
+      T? byName<T extends Enum>(List<T> values, Object? n) => values.where((v) => v.name == n).firstOrNull;
+      setState(() {
+        _weather = byName(Weather.values, j['weather']);
+        _feeling = byName(Feeling.values, j['feeling']);
+        _temperature = byName(Temperature.values, j['temperature']);
+        _season = byName(Season.values, j['season']);
+        _clothes = [for (final c in (j['clothes'] as List? ?? const [])) ?byName(Clothing.values, c)];
+        _totalHints = j['hints'] as int? ?? 0;
+        if (_feeling != null) _mood = moodFor(_feeling!);
+      });
+      // Only when the grown-ups did not change the parts in between.
+      if (j['shape'] != _shape()) return;
+      final stages = _stages();
+      final stage = (j['stage'] as int? ?? 0).clamp(0, stages.length - 1);
+      if (stages[stage].kind.name != j['kind']) return;
+      setState(() => _stage = stage);
+    } catch (_) {
+      // Start the morning from the beginning.
+    }
   }
 
   @override
@@ -487,6 +543,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         _placed = false;
         _hints = 0;
       });
+      _save();
       if (stages[_stage].kind == StageKind.finish) {
         setState(() => _mood = SunnyMood.happy);
         _record(stages);
@@ -641,6 +698,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
   void _restart() {
     _gen++;
     _waits.cancel();
+    ref.read(prefsProvider).remove(_saveKey);
     setState(() {
       _stage = 0;
       _placed = false;
