@@ -11,6 +11,8 @@ Google changes button names now and then; if one is missing, look for the neares
 | Icon 512 × 512 | `docs\store\icon-512.png` |
 | Feature graphic 1024 × 500 | `docs\store\feature-graphic.png` |
 | 7 phone screenshots | `docs\store\screens\phone-en\` |
+| 9 tablet screenshots (10-inch) | `docs\store\screens	ablet10-en\` (08 and 09: the grown-up settings) |
+| Demo video (silent, 1 min 45 s) | `docs\store\demo-tablet.mp4`: put it on YouTube first (step 2) |
 | Store text | `docs\STORE_LISTING.md` (English only for now) |
 | Privacy policy | `docs\store\privacy.html`: must be **online** first (see step 3) |
 
@@ -23,6 +25,14 @@ Google changes button names now and then; if one is missing, look for the neares
 
 **Grow users → Store presence → Main store listing**: paste the short and full description from
 `docs\STORE_LISTING.md`, upload the icon, the feature graphic and the 7 screenshots. **Save**.
+
+- **10-inch tablet screenshots**: further down the same page, under **10-inch tablet screenshots**, upload
+  the 9 pictures from `docs\store\screens	ablet10-en\` (in number order).
+- **Video**: on **youtube.com** → your channel → **Create → Upload video** → choose
+  `docs\store\demo-tablet.mp4`. Visibility **Public** or **Unlisted** (not Private, or Play cannot show it);
+  when YouTube asks, choose **"Yes, it's made for kids"**. Turn **ads off** for this video (no ads in a
+  children's app listing). Copy the video's link (e.g. `https://www.youtube.com/watch?v=...`), paste it in the
+  **Video** box on the store listing page, then **Save**.
 
 ## 3. Privacy policy (needed for children's apps)
 

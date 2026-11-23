@@ -13,6 +13,12 @@ and say: "Read docs/NEXT_STEPS.md and continue."
 - Today's morning goes on after the app is closed (also inside a part); a new day starts fresh.
 - Learning sets and story themes go on where each child stopped; a red Stop button stops the voice.
 - The owner likes the app (2026-11-23).
+- Big tablets (10-inch, e.g. Galaxy Tab A8): every screen is drawn about 1.4x bigger, so doors, cards and
+  pictures fill the screen; all six story topics fit without scrolling. Phones and small tablets unchanged.
+  Checked on the Tab A8 by eye: doors, morning (lunch number), Learning topics and a card, My day,
+  Stories topics and a story, grown-up settings (scrolling works).
+- Store: 9 tablet screenshots in `docs/store/screens/tablet10-en/`, silent demo video `docs/store/demo-tablet.mp4`
+  (for YouTube, see `docs/PLAY_CONSOLE_GUIDE.md`).
 
 ## Files on the computer
 
