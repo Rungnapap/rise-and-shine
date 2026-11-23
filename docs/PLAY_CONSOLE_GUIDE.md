@@ -1,0 +1,79 @@
+# Google Play: closed test, click by click (2026-11-23)
+
+Everything below is in **https://play.google.com/console** (sign in with the RPro IT developer account).
+Google changes button names now and then; if one is missing, look for the nearest match.
+
+## What you need (all ready)
+
+| Thing | Where |
+|---|---|
+| The app file | `store-upload\rise-and-shine-1.0.0-build1.aab` (signed with your upload key) |
+| Icon 512 × 512 | `docs\store\icon-512.png` |
+| Feature graphic 1024 × 500 | `docs\store\feature-graphic.png` (old drawing; fine for the test) |
+| 7 phone screenshots | `docs\store\screens\phone-en\` |
+| Store text | `docs\STORE_LISTING.md` (English only for now) |
+| Privacy policy | `docs\store\privacy.html`: must be **online** first (see step 3) |
+
+## 1. Create the app
+
+1. **Create app** → App name `LEM Rise & Shine Morning` → Default language **English (United States)** →
+   **App** → **Free** → tick the declarations → **Create app**.
+
+## 2. Store listing
+
+**Grow users → Store presence → Main store listing**: paste the short and full description from
+`docs\STORE_LISTING.md`, upload the icon, the feature graphic and the 7 screenshots. **Save**.
+
+## 3. Privacy policy (needed for children's apps)
+
+The page `docs\store\privacy.html` must be on the internet. Easiest free way: Google Sites or GitHub
+Pages (ask Claude for help). Fill in the [square brackets] first (company address, e-mail).
+Then **Policy and programs → App content → Privacy policy** → paste the web address.
+
+## 4. App content (forms)
+
+Under **Policy and programs → App content**, answer each:
+- **Ads:** No ads.
+- **App access:** All functions available without special access (the grown-up lock is a sum anyone
+  can answer: write that in the note).
+- **Target audience:** ages **5 and under** and **6–8**. This puts the app in the Families program.
+- **Data safety:** the app collects **no data** and shares **no data** (everything stays on the device).
+- **Content rating:** fill in the questionnaire (no violence, no chat, no purchases of real goods
+  except the in-app unlock).
+- **Government apps / News / Health:** No.
+
+## 5. The in-app product (the full version)
+
+**Monetize → Products → In-app products → Create product**: Product ID **`full_version`** (exactly),
+name "Full version", price **฿149** (let Google fill the other countries). **Activate**.
+(Google may only allow this after the first upload in step 6; then come back.)
+
+## 6. Closed test
+
+1. **Test and release → Testing → Closed testing → Create track** (or open "Alpha").
+2. **Testers → Create email list** → add your testers' Gmail addresses (15–20 people) → **Save**.
+3. **Create new release** → upload `rise-and-shine-1.0.0-build1.aab` → release name `1.0.0 (1)` →
+   release notes: "First test version." → **Next** → **Save** → **Send for review**.
+4. When Google has approved it (usually 1–7 days), copy the **opt-in link** on the Testers tab and
+   send it with the message below.
+5. After **12 testers have been opted in for 14 days in a row**, the Dashboard shows **Apply for
+   production**.
+
+## 7. Next uploads
+
+Each new version: ask Claude to raise the version number and run `app\tool\build_store.ps1`, then
+**Create new release** in the same closed test track.
+
+---
+
+## Message to testers (copy and send)
+
+> Hi! I made a calm morning-routine app for children (calendar, weather, feelings, picture schedule,
+> learning cards and picture stories), from my printable LEM binder. Could you help me test it on an
+> **Android phone or tablet** for **14 days**? Google needs 12 testers before it can go public.
+>
+> 1. Open this link on your Android device and tap **Become a tester**: [OPT-IN LINK]
+> 2. Install **LEM Rise & Shine Morning** from Google Play.
+> 3. Please keep it installed for 14 days and open it now and then. The full version is free for testers.
+>
+> Tell me anything that looks wrong or confusing. Thank you so much!
