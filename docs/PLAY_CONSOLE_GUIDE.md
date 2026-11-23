@@ -9,7 +9,7 @@ Google changes button names now and then; if one is missing, look for the neares
 |---|---|
 | The app file | `store-upload\rise-and-shine-1.0.0-build1.aab` (signed with your upload key) |
 | Icon 512 × 512 | `docs\store\icon-512.png` |
-| Feature graphic 1024 × 500 | `docs\store\feature-graphic.png` (old drawing; fine for the test) |
+| Feature graphic 1024 × 500 | `docs\store\feature-graphic.png` |
 | 7 phone screenshots | `docs\store\screens\phone-en\` |
 | Store text | `docs\STORE_LISTING.md` (English only for now) |
 | Privacy policy | `docs\store\privacy.html`: must be **online** first (see step 3) |
