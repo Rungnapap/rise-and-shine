@@ -8,6 +8,7 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart' show Googl
 import '../../app/settings.dart';
 import '../../core/storage.dart';
 import '../calendar/domain/calendar_steps.dart';
+import 'review_code.dart';
 
 /// How a purchase ended.
 enum BuyResult {
@@ -252,6 +253,13 @@ class FullController extends Notifier<bool> {
     final ok = await ref.read(storeProvider).restore();
     if (ok) _unlock();
     return ok;
+  }
+
+  /// The reviewer code (review_code.dart). true = right code, now unlocked.
+  bool unlockWithCode(String input, {String hash = reviewCodeHash}) {
+    if (!reviewCodeMatches(input, hash: hash)) return false;
+    _unlock();
+    return true;
   }
 }
 

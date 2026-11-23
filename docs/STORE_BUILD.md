@@ -45,6 +45,14 @@ same **upload key**. If the key is lost, Google can reset it, but it takes days,
 The first time, Play Console asks about **Play App Signing**: choose the recommended option (Google
 keeps the final key; you keep only the upload key).
 
+## The reviewer code (from build 2, 2026-11-23)
+
+Google's reviewers may not buy, so the Full version page has an **"I have a code"** link that unlocks
+everything on that device. The code is in `appeview_code.txt` (git-ignored, never in the project
+history); `build_store.ps1` reads it and puts only a scrambled form (SHA-256) into the app. Give the
+code to Google only, in Play Console → Sign in details. To change it: write a new code in that file,
+build, upload, and update Sign in details. Without the file the link is not shown.
+
 ## Test files (.apk) for your own phone
 
 These use a test key and the pretend store ("Buy" unlocks for free). Google Play does not accept them.

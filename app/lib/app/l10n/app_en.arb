@@ -128,6 +128,11 @@
   "fullThanks": "Thank you! Everything is unlocked.",
   "fullFailed": "The purchase did not finish. Please try again.",
   "fullNothingToRestore": "No earlier purchase was found.",
+  "reviewCodeLink": "I have a code",
+  "reviewCodeTitle": "Enter your code",
+  "reviewCodeLabel": "Code",
+  "reviewCodeOk": "Unlock",
+  "reviewCodeWrong": "That code is not right. Please check it and try again.",
   "fullOwned": "You have the full version. Thank you!",
 
   "myDayTitle": "My day",

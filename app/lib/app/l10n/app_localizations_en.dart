@@ -352,6 +352,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullNothingToRestore => 'No earlier purchase was found.';
 
   @override
+  String get reviewCodeLink => 'I have a code';
+
+  @override
+  String get reviewCodeTitle => 'Enter your code';
+
+  @override
+  String get reviewCodeLabel => 'Code';
+
+  @override
+  String get reviewCodeOk => 'Unlock';
+
+  @override
+  String get reviewCodeWrong =>
+      'That code is not right. Please check it and try again.';
+
+  @override
   String get fullOwned => 'You have the full version. Thank you!';
 
   @override

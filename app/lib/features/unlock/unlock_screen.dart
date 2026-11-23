@@ -3,12 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/l10n/app_localizations.dart';
 import '../../app/tokens.dart';
+import 'review_code.dart';
 import 'store.dart';
 
 /// For grown-ups only (it is inside the locked grown-up area, PAY-3):
 /// what the full version adds, and one payment to unlock it.
 class UnlockScreen extends ConsumerStatefulWidget {
-  const UnlockScreen({super.key});
+  const UnlockScreen({super.key, this.reviewHash = reviewCodeHash});
+
+  /// The reviewer code's SHA-256 (review_code.dart); empty = no code link.
+  final String reviewHash;
 
   @override
   ConsumerState<UnlockScreen> createState() => _UnlockScreenState();
@@ -47,6 +51,15 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
 
   Future<String?> _restore(AppLocalizations t) async =>
       await ref.read(fullProvider.notifier).restore() ? t.fullThanks : t.fullNothingToRestore;
+
+  /// "I have a code": for Google's reviewers (review_code.dart).
+  Future<void> _enterCode() async {
+    final t = AppLocalizations.of(context)!;
+    final code = await showDialog<String>(context: context, builder: (_) => const _CodeDialog());
+    if (code == null || !mounted) return;
+    final ok = ref.read(fullProvider.notifier).unlockWithCode(code, hash: widget.reviewHash);
+    setState(() => _message = ok ? t.fullThanks : t.reviewCodeWrong);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +110,13 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
                 onPressed: _busy ? null : () => _run(_restore),
                 child: Text(t.fullRestore),
               ),
+              if (widget.reviewHash.isNotEmpty)
+                TextButton(
+                  key: const ValueKey('review-code'),
+                  style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  onPressed: _busy ? null : _enterCode,
+                  child: Text(t.reviewCodeLink),
+                ),
             ],
             if (_message != null) ...[
               const SizedBox(height: 12),
@@ -105,6 +125,53 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The box for the reviewer code; it owns its text field.
+class _CodeDialog extends StatefulWidget {
+  const _CodeDialog();
+
+  @override
+  State<_CodeDialog> createState() => _CodeDialogState();
+}
+
+class _CodeDialogState extends State<_CodeDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(t.reviewCodeTitle),
+      content: TextField(
+        key: const ValueKey('review-code-field'),
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.characters,
+        decoration: InputDecoration(labelText: t.reviewCodeLabel),
+        onSubmitted: (v) => Navigator.of(context).pop(v),
+      ),
+      actions: [
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(t.cancel),
+        ),
+        FilledButton(
+          key: const ValueKey('review-code-ok'),
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => Navigator.of(context).pop(_controller.text),
+          child: Text(t.reviewCodeOk),
+        ),
+      ],
     );
   }
 }

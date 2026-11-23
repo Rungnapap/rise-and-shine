@@ -710,6 +710,36 @@ abstract class AppLocalizations {
   /// **'No earlier purchase was found.'**
   String get fullNothingToRestore;
 
+  /// No description provided for @reviewCodeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a code'**
+  String get reviewCodeLink;
+
+  /// No description provided for @reviewCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your code'**
+  String get reviewCodeTitle;
+
+  /// No description provided for @reviewCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get reviewCodeLabel;
+
+  /// No description provided for @reviewCodeOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get reviewCodeOk;
+
+  /// No description provided for @reviewCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right. Please check it and try again.'**
+  String get reviewCodeWrong;
+
   /// No description provided for @fullOwned.
   ///
   /// In en, this message translates to:

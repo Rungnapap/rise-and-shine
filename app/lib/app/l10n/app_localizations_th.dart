@@ -352,6 +352,21 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fullNothingToRestore => 'ไม่พบการซื้อก่อนหน้านี้';
 
   @override
+  String get reviewCodeLink => 'ฉันมีรหัส';
+
+  @override
+  String get reviewCodeTitle => 'ใส่รหัสของคุณ';
+
+  @override
+  String get reviewCodeLabel => 'รหัส';
+
+  @override
+  String get reviewCodeOk => 'ปลดล็อก';
+
+  @override
+  String get reviewCodeWrong => 'รหัสไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่';
+
+  @override
   String get fullOwned => 'คุณมีเวอร์ชันเต็มแล้ว ขอบคุณ!';
 
   @override

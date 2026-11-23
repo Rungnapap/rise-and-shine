@@ -36,16 +36,23 @@ Google changes button names now and then; if one is missing, look for the neares
 
 ## 3. Privacy policy (needed for children's apps)
 
-The page `docs\store\privacy.html` must be on the internet. Easiest free way: Google Sites or GitHub
-Pages (ask Claude for help). Fill in the [square brackets] first (company address, e-mail).
-Then **Policy and programs → App content → Privacy policy** → paste the web address.
+Online since 2026-11-23: **https://sites.google.com/view/lem-rise-and-shine-privacy** (Google Sites,
+pasted from `docs\store\privacy-for-google-sites.html`; change both if the policy changes).
+In Play Console: **Dashboard → Finish setting up your app → Set privacy policy**.
 
 ## 4. App content (forms)
 
 Under **Policy and programs → App content**, answer each:
 - **Ads:** No ads.
-- **App access:** All functions available without special access (the grown-up lock is a sum anyone
-  can answer: write that in the note).
+- **Sign in details** (was "App access"): **Yes**, part is restricted (the full version is paid).
+  **Add details**: name `How to use the app (no sign in)`, no username or password, and in "Any other
+  information" (max 500 characters):
+  `No account or sign in; works offline. Free: today's calendar and weather (Level 1). To open
+  everything: hold "Grown-ups" (top right) 3 seconds, answer the sum, tap "Full version", tap
+  "I have a code" and enter: <the code from appeview_code.txt>. The full version is otherwise the
+  one-time in-app product "full_version".`
+  Tick **"Sign in details … provide full access … including paid content"**. Google needs this
+  before **Target audience** opens. The reviewer code needs build 2 or later.
 - **Target audience:** ages **5 and under** and **6–8**. This puts the app in the Families program.
 - **Data safety:** the app collects **no data** and shares **no data** (everything stays on the device).
 - **Content rating:** fill in the questionnaire (no violence, no chat, no purchases of real goods

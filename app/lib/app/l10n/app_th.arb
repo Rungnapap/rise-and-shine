@@ -115,6 +115,11 @@
   "fullThanks": "ขอบคุณ! ปลดล็อกทุกอย่างแล้ว",
   "fullFailed": "การซื้อยังไม่สำเร็จ กรุณาลองใหม่",
   "fullNothingToRestore": "ไม่พบการซื้อก่อนหน้านี้",
+  "reviewCodeLink": "ฉันมีรหัส",
+  "reviewCodeTitle": "ใส่รหัสของคุณ",
+  "reviewCodeLabel": "รหัส",
+  "reviewCodeOk": "ปลดล็อก",
+  "reviewCodeWrong": "รหัสไม่ถูกต้อง กรุณาตรวจสอบแล้วลองใหม่",
   "fullOwned": "คุณมีเวอร์ชันเต็มแล้ว ขอบคุณ!",
 
   "myDayTitle": "ตารางวันนี้",

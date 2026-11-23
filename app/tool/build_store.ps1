@@ -14,8 +14,21 @@ Push-Location $app
 try {
     $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(.+)$').Matches[0].Groups[1].Value
     Write-Host "Building version $version for Google Play..."
+    # The reviewer code for Google's app review (lib/features/unlock/review_code.dart).
+    # The code lives only in the git-ignored file review_code.txt; the app gets its SHA-256.
+    $defines = @()
+    $codeFile = Join-Path $app 'review_code.txt'
+    if (Test-Path $codeFile) {
+        $code = ((Get-Content $codeFile -Raw) -replace '\s', '').ToUpperInvariant()
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($code)
+        $hash = -join ([System.Security.Cryptography.SHA256]::Create().ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') })
+        $defines += "--dart-define=REVIEW_CODE_SHA256=$hash"
+        Write-Host 'Reviewer code: on (from review_code.txt).'
+    } else {
+        Write-Host 'Reviewer code: off (no review_code.txt).' -ForegroundColor Yellow
+    }
     # No FAKE_STORE here: the store build uses the real Google Play payment.
-    & C:\src\flutter\bin\flutter.bat build appbundle --release
+    & C:\src\flutter\bin\flutter.bat build appbundle --release @defines
     # Flutter can report "failed to strip debug symbols" when Android's
     # command-line tools are missing, even though the file is fine. Check the file instead.
     $aab = Join-Path $app 'build\app\outputs\bundle\release\app-release.aab'
