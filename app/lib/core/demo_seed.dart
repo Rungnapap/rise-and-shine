@@ -14,7 +14,7 @@ import '../features/stories/domain/stories.dart';
 const demoAll = bool.fromEnvironment('DEMO_ALL');
 
 Future<void> seedDemo(SharedPreferences prefs) async {
-  if (!demoAll || prefs.getBool('demoSeeded') == true) return;
+  if (!demoAll || prefs.getBool('demoSeededEn') == true) return;
   await prefs.setBool('full', true);
   final settings = AppSettings(
     parts: MorningPart.values.toSet(),
@@ -22,22 +22,23 @@ Future<void> seedDemo(SharedPreferences prefs) async {
     storyThemes: StoryTheme.values.toSet(),
   );
   await prefs.setString('settings', jsonEncode(settings.toJson()));
-  final mali = AboutMe(
-    name: 'มะลิ',
+  // English pretend child (Milestone 14: English first).
+  final mia = AboutMe(
+    name: 'Mia',
     birthday: DateTime(2020, 3, 14),
     phone: '0812345678',
     house: '12/3',
-    street: 'ซอยสุขใจ',
-    district: 'บางรัก',
-    school: 'โรงเรียนดาวน้อย',
+    street: 'Rose Street',
+    district: 'Greenfield',
+    school: 'Little Stars School',
     grade: Grade.g1,
-    teachers: const [Teacher('ครูแอน', TeacherRole.teacher), Teacher('ครูบี', TeacherRole.helper)],
+    teachers: const [Teacher('Ms. Ann', TeacherRole.teacher), Teacher('Mr. Bo', TeacherRole.helper)],
     wayHome: WayHome.bus,
     bus: '12',
     lunch: '427',
-    loginUser: 'mali7',
+    loginUser: 'mia7',
     loginPassword: 'sun12',
   );
-  await prefs.setString('about', jsonEncode(mali.toJson()));
-  await prefs.setBool('demoSeeded', true);
+  await prefs.setString('about', jsonEncode(mia.toJson()));
+  await prefs.setBool('demoSeededEn', true);
 }
