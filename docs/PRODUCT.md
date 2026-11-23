@@ -244,3 +244,10 @@ book; the app's own interface text stays in the l10n files.
 | LV-3 | Writing words | Level 3: words written over the light word; numbers traced; tally marks for counting days |
 | LRN-5 | I Finished Early! | The task cards' five steps at the start of Learning time; progress by day like the IEP sheet |
 | STO-5 | 10 stories per theme | Stories 37 to 60, scenes built from the existing drawings |
+
+## Decision log
+
+| Date | Decision |
+|---|---|
+| 2026-11-23 | English first, sold internationally; Thai later as its own version (switched off, kept in the code). US: American dates and °F |
+| 2026-11-22 | Thai speech at the normal pitch (owner listened to samples; higher sounded hoarse) |

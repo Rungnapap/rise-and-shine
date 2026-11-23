@@ -262,6 +262,22 @@ device; the new scenes for every story on a real phone (looked at as pictures on
 children; the Thai wording of the new stories and cards (please read `docs/THAI_STORIES.md`, stories 37
 to 60).
 
+## Milestone 14 — English first, sold internationally (owner's decision 2026-11-23)
+
+After testing on the phone the owner found Thai and English mixed (Thai menus with content from the
+English printed products, English words in pictures, Thai text written by Claude). Decision: one
+language at a time, **English version and English content first**, Thai later as its own version.
+
+- The app is English on every phone. All Thai text and content stay in the app, switched off
+  (`--dart-define=THAI=true` turns them on; the Thai tests keep them working).
+- No language or Buddhist-year choice in the grown-up area while Thai is off.
+- Sold in all countries: US phones say "Today is Monday, November 23, 2026." and use °F; other
+  countries "Today is Monday, 23 November 2026." and °C (a grown-up can change °C/°F).
+- English seasons: the binder's six cards (spring, summer, fall, winter, rainy season, dry season).
+- Stories 37 to 60 were written by Claude: `docs/ENGLISH_STORIES_NEW.md` for the owner to check.
+- Store listing English only; privacy draft also mentions the US COPPA law (not legal advice).
+- Left for later: a Swedish version (like Thai: own menus and content), a choice of English voice.
+
 ## After launch
 
 Yesterday/tomorrow (CAL-5), what to wear (WX-2), first/then (DAY-3), several children (RW-3),

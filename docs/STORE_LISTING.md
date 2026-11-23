@@ -1,7 +1,10 @@
 # Google Play listing (ready to paste)
 
-Text for Play Console → Grow users → Store presence → Main store listing. English is the default
-language; add Thai as a translation (Store listing → Manage translations → Thai).
+Text for Play Console → Grow users → Store presence → Main store listing.
+
+**Milestone 14 (owner's decision 2026-11-23): English only, sold in all countries.** The app is English
+on every phone; Thai comes later as its own version (the Thai text below is kept for then: do not add
+the Thai translation yet). Countries: all that Google Play allows for apps for children.
 
 ## App name (max 30 characters)
 
@@ -25,12 +28,16 @@ Every morning, Sunny the smiling sun and the animal friends help the child throu
 • How do I feel? Choose a face, with a calm corner for big feelings
 • My day: a picture schedule to tick off, with First / Then cards
 • About me: spell my name, my birthday (with a candle party on the day), my phone number
-• My school: my school, my grade, my teachers and how I get home
+• My school: my school, my grade, my teachers, how I get home, my lunch number
+• Learning time: 192 task cards in 8 topics (letters, shapes, counting, first sounds, sight words,
+  simple words, patterns, sorting) from LEM's Early Finisher Task Cards
+• Picture stories: 60 "What would you do?" stories about sharing, friendship, honesty, staying safe,
+  kindness and mistakes
 
 Three levels grow with the child: Match, Choose, and Trace & Write.
 
 Made for every child:
-• Every word is read aloud, in Thai or English
+• Every word is read aloud
 • Big buttons, drag or tap
 • Gentle hints, never a "wrong" sound
 • Calm mode for children who need less movement
@@ -45,7 +52,7 @@ Full version, one payment (no subscription): everything above, for up to 10 chil
 
 From LEM (Library of Educational Materials), makers of the printable Rise & Shine Morning Work Binder.
 
-## Full description (Thai)
+## Full description (Thai): for the Thai version later, not now
 
 LEM Rise & Shine Morning เปลี่ยนแฟ้มกิจวัตรยามเช้าให้เป็นแอปที่อบอุ่นและเป็นมิตร สำหรับเด็กการศึกษาพิเศษและเด็กปฐมวัย
 
@@ -81,7 +88,8 @@ LEM Rise & Shine Morning เปลี่ยนแฟ้มกิจวัตร�
 - Free or paid: **Free** (with an in-app product)
 - Target audience (Play Console): ages **5 and under** and **6–8**
 - Contains ads: **No**
-- In-app product: ID `full_version`, one-time, ฿149 (Sweden 49 kr; let Google fill the other countries)
+- In-app product: ID `full_version`, one-time, ฿149 (Sweden 49 kr; let Google fill the other countries,
+  for example about US$3.99 / €3.99 / £3.49; check them in Play Console)
 - Contact e-mail: [your support e-mail]
 - Privacy policy URL: [the web address of `docs/store/privacy.html` once it is online]
 
@@ -91,4 +99,5 @@ LEM Rise & Shine Morning เปลี่ยนแฟ้มกิจวัตร�
 - Feature graphic (1024×500): `docs/store/feature-graphic.png`
 - Phone screenshots: `docs/store/screens/phone/`
 - 10-inch tablet screenshots: `docs/store/screens/tablet10/`
-- Thai screenshots: `docs/store/screens/*-th/` (upload under the Thai translation)
+- Thai screenshots: `docs/store/screens/*-th/` (for the Thai version later). The English screenshots
+  must be taken again after Milestone 14 (new menu, Learning time, stories).

@@ -2,7 +2,8 @@
 
 The web page version (Thai and English) is `docs/store/privacy.html`. Change both if you change one.
 
-> **Draft written by Claude on 2026-11-22. Not legal advice.** Have it checked (Thai PDPA, EU GDPR,
+> **Draft written by Claude on 2026-11-22 (Milestone 14: the app is sold in all countries, so also the US
+> children's privacy law COPPA). Not legal advice.** Have it checked (Thai PDPA, EU GDPR, US COPPA,
 > Google Play Families policy) before publishing. Replace everything in [square brackets].
 
 **Last updated:** [date]
