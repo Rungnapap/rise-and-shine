@@ -7,6 +7,8 @@ part of 'morning_screen.dart';
 class _LoginStage extends StatefulWidget {
   const _LoginStage({
     super.key,
+    this.step = 0,
+    this.onStep,
     required this.parts,
     required this.doneSay,
     required this.level,
@@ -29,12 +31,16 @@ class _LoginStage extends StatefulWidget {
   final ValueChanged<String> onWrong;
   final ValueChanged<String> onSay;
 
+  /// Where the child was inside this part, to go on after the app was closed.
+  final int step;
+  final ValueChanged<int>? onStep;
+
   @override
   State<_LoginStage> createState() => _LoginStageState();
 }
 
 class _LoginStageState extends State<_LoginStage> {
-  int _i = 0;
+  late int _i = widget.step.clamp(0, widget.parts.length - 1);
   final _waits = Waits();
 
   @override
@@ -47,7 +53,12 @@ class _LoginStageState extends State<_LoginStage> {
     final (prompt, text) = widget.parts[_i];
     final last = _i == widget.parts.length - 1;
     widget.onRight(last ? '$prompt $text. ${widget.doneSay}' : '$prompt $text', last: last);
-    if (!last) afterVoice(context, _waits, () => setState(() => _i++));
+    if (!last) {
+      afterVoice(context, _waits, () {
+        setState(() => _i++);
+        widget.onStep?.call(_i);
+      });
+    }
   }
 
   @override
@@ -78,6 +89,8 @@ class _LoginStageState extends State<_LoginStage> {
 class _MonthsYear extends StatefulWidget {
   const _MonthsYear({
     super.key,
+    this.step = 0,
+    this.onStep,
     required this.lang,
     required this.level,
     required this.hints,
@@ -97,6 +110,10 @@ class _MonthsYear extends StatefulWidget {
   final ValueChanged<String> onDone;
   final ValueChanged<String> onSay;
 
+  /// Where the child was inside this part, to go on after the app was closed.
+  final int step;
+  final ValueChanged<int>? onStep;
+
   @override
   State<_MonthsYear> createState() => _MonthsYearState();
 }
@@ -106,7 +123,7 @@ class _MonthsYearState extends State<_MonthsYear> {
 
   /// The cards in a mixed-up order (the same each time, so it is predictable).
   late final _order = [for (var m = 0; m < 12; m++) m]..shuffle(Random(12));
-  int _filled = 0;
+  late int _filled = widget.step.clamp(0, 12);
 
   bool get _glow => widget.hints >= (widget.level == Level.match ? 1 : 2);
 
@@ -117,6 +134,7 @@ class _MonthsYearState extends State<_MonthsYear> {
       return;
     }
     setState(() => _filled++);
+    widget.onStep?.call(_filled);
     widget.onGood(_names[m]);
     if (_filled == 12) widget.onDone(_names.join(', '));
   }

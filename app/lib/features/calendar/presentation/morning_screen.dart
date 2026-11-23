@@ -157,6 +157,17 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     });
   }
 
+  /// The step inside a part (a question of the birthday, a letter of a name).
+  int _inner = 0;
+
+  /// Goes up after restoring, so the part is built again at its saved step.
+  int _restoreId = 0;
+
+  void _step(int n) {
+    _inner = n;
+    _save();
+  }
+
   /// Where today's morning was, so it goes on after the app is closed
   /// (owner's phone test 2026-11-23). A new day starts a new morning. Saved
   /// for each child.
@@ -170,6 +181,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         'day': dayKey(ref.read(clockProvider)()),
         'shape': _shape(),
         'stage': _stage,
+        'inner': _inner,
         'kind': st[_stage.clamp(0, st.length - 1)].kind.name,
         'hints': _totalHints,
         'weather': _weather?.name,
@@ -203,7 +215,11 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
       final stages = _stages();
       final stage = (j['stage'] as int? ?? 0).clamp(0, stages.length - 1);
       if (stages[stage].kind.name != j['kind']) return;
-      setState(() => _stage = stage);
+      setState(() {
+        _stage = stage;
+        _inner = j['inner'] as int? ?? 0;
+        _restoreId++;
+      });
     } catch (_) {
       // Start the morning from the beginning.
     }
@@ -542,6 +558,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
         _stage = (_stage + 1).clamp(0, stages.length - 1);
         _placed = false;
         _hints = 0;
+        _inner = 0;
       });
       _save();
       if (stages[_stage].kind == StageKind.finish) {
@@ -701,6 +718,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     ref.read(prefsProvider).remove(_saveKey);
     setState(() {
       _stage = 0;
+      _inner = 0;
       _placed = false;
       _hints = 0;
       _totalHints = 0;
@@ -856,8 +874,10 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
 
               final month = DateFormat.MMMM(_lang).format(today);
               final monthLevel = _level(CalendarPart.month);
-              final Widget content = switch (stage.kind) {
+              final Widget part = switch (stage.kind) {
                 StageKind.lunch => _SpellStage(
+                  step: _inner,
+                  onStep: _step,
                   key: const ValueKey('lunch'),
                   prompt: t.lunchPrompt,
                   units: me.lunch.split(''),
@@ -871,6 +891,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onSay: _say,
                 ),
                 StageKind.login => _LoginStage(
+                  step: _inner,
+                  onStep: _step,
                   key: const ValueKey('login'),
                   parts: [
                     if (me.loginUser.trim().isNotEmpty) (t.loginUserPrompt, me.loginUser.trim()),
@@ -895,6 +917,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                           onSay: _say,
                         )
                       : _SpellStage(
+                          step: _inner,
+                          onStep: _step,
                           key: const ValueKey('monthSpell'),
                           prompt: '${t.monthSpellPrompt} $month',
                           units: nameTiles(month),
@@ -907,6 +931,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                           onSay: _say,
                         ),
                 StageKind.monthsYear => _MonthsYear(
+                  step: _inner,
+                  onStep: _step,
                   key: const ValueKey('monthsYear'),
                   lang: _lang,
                   level: monthLevel,
@@ -960,6 +986,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                           onSay: _say,
                         )
                       : _SpellStage(
+                          step: _inner,
+                          onStep: _step,
                           key: const ValueKey('name'),
                           prompt: t.namePrompt,
                           units: nameTiles(me.name),
@@ -972,6 +1000,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                           onSay: _say,
                         ),
                 StageKind.phone => _SpellStage(
+                  step: _inner,
+                  onStep: _step,
                   key: const ValueKey('phone'),
                   prompt: t.phonePrompt,
                   units: me.phone.split(''),
@@ -990,6 +1020,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                 StageKind.school ||
                 StageKind.grade ||
                 StageKind.teachers => _QuizStage(
+                  step: _inner,
+                  onStep: _step,
                   key: ValueKey('quiz-${stage.kind.name}'),
                   questions: _quiz(stage.kind, me),
                   level: _aboutLevel,
@@ -1005,6 +1037,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onSay: _say,
                 ),
                 StageKind.wayHome => _WayHomeStage(
+                  step: _inner,
+                  onStep: _step,
                   key: const ValueKey('wayHome'),
                   way: me.wayHome!,
                   bus: me.bus,
@@ -1035,6 +1069,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   onSay: _say,
                 ),
                 StageKind.yesterday => _YesterdayTomorrow(
+                  step: _inner,
+                  onStep: _step,
                   key: const ValueKey('yesterday'),
                   today: today,
                   level: _level(CalendarPart.day),
@@ -1165,6 +1201,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   bunny: stages.any((st) => friendFor(st.kind) == Friend.bunny),
                 ),
               };
+              // Built again after going on from a saved morning (at its saved step).
+              final Widget content = KeyedSubtree(key: ValueKey('restored-$_restoreId'), child: part);
               return Column(
                 children: [
                   _TopBar(

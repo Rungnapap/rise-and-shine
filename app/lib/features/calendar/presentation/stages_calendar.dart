@@ -278,6 +278,8 @@ class _AnswerBox extends StatelessWidget {
 class _YesterdayTomorrow extends StatefulWidget {
   const _YesterdayTomorrow({
     super.key,
+    this.step = 0,
+    this.onStep,
     required this.today,
     required this.level,
     required this.hints,
@@ -295,12 +297,16 @@ class _YesterdayTomorrow extends StatefulWidget {
   final void Function(String answer) onWrong;
   final ValueChanged<String> onSay;
 
+  /// Where the child was inside this part, to go on after the app was closed.
+  final int step;
+  final ValueChanged<int>? onStep;
+
   @override
   State<_YesterdayTomorrow> createState() => _YesterdayTomorrowState();
 }
 
 class _YesterdayTomorrowState extends State<_YesterdayTomorrow> {
-  bool _yesterdayDone = false;
+  late bool _yesterdayDone = widget.step >= 1;
   bool _tomorrowDone = false;
   final _waits = Waits();
 
@@ -460,6 +466,7 @@ class _YesterdayTomorrowState extends State<_YesterdayTomorrow> {
                         }
                         final first = !_yesterdayDone;
                         setState(() => first ? _yesterdayDone = true : _tomorrowDone = true);
+                        if (first) widget.onStep?.call(1);
                         widget.onRight('${first ? t.yesterdayPrompt : t.tomorrowPrompt} $asking.', last: !first);
                         // Then the next question is read out.
                         if (first) afterVoice(context, _waits, () => widget.onSay(_question(t)));

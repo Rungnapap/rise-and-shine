@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:rise_and_shine/app/region.dart';
 import 'package:rise_and_shine/app/settings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
 
@@ -56,6 +59,38 @@ void main() {
     // The next day: a new morning.
     await startApp(tester, thai: false, prefs: app.prefs, today: DateTime(2026, 11, 24, 8));
     expect(find.text('Today is'), findsOneWidget);
+  });
+
+  testWidgets('closing in the middle of a part goes on at the same question (birthday, yesterday)', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'full': true,
+      'settings': jsonEncode({
+        'parts': ['aboutBirthday', 'yesterday'],
+        'partsKnown': [for (final p in MorningPart.values) p.name],
+        'aboutAll': true,
+      }),
+      'about': jsonEncode({'name': 'Mia', 'birthday': '2020-3-14'}),
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await startApp(tester, thai: false, prefs: prefs);
+    await tester.tap(card('March'));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('My birthday date is…'), findsOneWidget);
+    // Closed and opened again: still the date question, not the month.
+    await startApp(tester, thai: false, prefs: prefs);
+    expect(find.text('My birthday date is…'), findsOneWidget);
+    await tester.tap(card('14'));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    await tapAndNext(tester, card('6'));
+    // Yesterday done, then closed: tomorrow is asked.
+    await tester.tap(card('Sunday'));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    final app = await startApp(tester, thai: false, prefs: prefs);
+    expect(find.byKey(const ValueKey('card-Tuesday')), findsOneWidget);
+    expect(app.speaker.said.last.$1, 'Tomorrow will be…');
   });
 
   testWidgets('yesterday and tomorrow: the question is read and the row being asked is clear', (tester) async {

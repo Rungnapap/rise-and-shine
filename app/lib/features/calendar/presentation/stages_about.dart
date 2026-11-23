@@ -7,6 +7,8 @@ part of 'morning_screen.dart';
 class _SpellStage extends StatefulWidget {
   const _SpellStage({
     super.key,
+    this.step = 0,
+    this.onStep,
     required this.prompt,
     required this.units,
     required this.tiles,
@@ -38,6 +40,10 @@ class _SpellStage extends StatefulWidget {
   final ValueChanged<String> onWrong;
   final ValueChanged<String> onSay;
 
+  /// Where the child was inside this part, to go on after the app was closed.
+  final int step;
+  final ValueChanged<int>? onStep;
+
   @override
   State<_SpellStage> createState() => _SpellStageState();
 }
@@ -45,6 +51,23 @@ class _SpellStage extends StatefulWidget {
 class _SpellStageState extends State<_SpellStage> {
   int _filled = 0;
   final _used = <int>{};
+
+  @override
+  void initState() {
+    super.initState();
+    // Going on after the app was closed: the pieces already placed.
+    _filled = widget.step.clamp(0, widget.units.length);
+    if (!widget.keypad) {
+      for (var i = 0; i < _filled; i++) {
+        for (var k = 0; k < widget.tiles.length; k++) {
+          if (!_used.contains(k) && widget.tiles[k] == widget.units[i]) {
+            _used.add(k);
+            break;
+          }
+        }
+      }
+    }
+  }
 
   bool get _done => _filled >= widget.units.length;
 
@@ -62,6 +85,7 @@ class _SpellStageState extends State<_SpellStage> {
       _filled++;
       if (!widget.keypad) _used.add(k);
     });
+    widget.onStep?.call(_filled);
     widget.onGood(want);
     if (_done) widget.onDone();
   }
@@ -391,6 +415,8 @@ class _Quiz {
 class _QuizStage extends StatefulWidget {
   const _QuizStage({
     super.key,
+    this.step = 0,
+    this.onStep,
     required this.questions,
     required this.level,
     required this.hints,
@@ -410,12 +436,16 @@ class _QuizStage extends StatefulWidget {
   final ValueChanged<String> onWrong;
   final ValueChanged<String> onSay;
 
+  /// Where the child was inside this part, to go on after the app was closed.
+  final int step;
+  final ValueChanged<int>? onStep;
+
   @override
   State<_QuizStage> createState() => _QuizStageState();
 }
 
 class _QuizStageState extends State<_QuizStage> {
-  int _i = 0;
+  late int _i = widget.step.clamp(0, widget.questions.length - 1);
   bool _placed = false;
   final _waits = Waits();
 
@@ -442,6 +472,7 @@ class _QuizStageState extends State<_QuizStage> {
           _i++;
           _placed = false;
         });
+        widget.onStep?.call(_i);
       });
     }
   }
@@ -476,6 +507,8 @@ class _QuizStageState extends State<_QuizStage> {
 class _WayHomeStage extends StatefulWidget {
   const _WayHomeStage({
     super.key,
+    this.step = 0,
+    this.onStep,
     required this.way,
     required this.bus,
     required this.level,
@@ -495,13 +528,17 @@ class _WayHomeStage extends StatefulWidget {
   final ValueChanged<String> onGood;
   final ValueChanged<String> onSay;
 
+  /// Where the child was inside this part, to go on after the app was closed.
+  final int step;
+  final ValueChanged<int>? onStep;
+
   @override
   State<_WayHomeStage> createState() => _WayHomeStageState();
 }
 
 class _WayHomeStageState extends State<_WayHomeStage> {
-  bool _wayDone = false;
-  bool _busNow = false;
+  late bool _wayDone = widget.step >= 1;
+  late bool _busNow = widget.step >= 1 && _withBus;
   final _waits = Waits();
 
   @override
@@ -547,7 +584,10 @@ class _WayHomeStageState extends State<_WayHomeStage> {
           setState(() => _wayDone = true);
           widget.onRight(homeSentence(t, w), last: !_withBus);
           if (_withBus) {
-            afterVoice(context, _waits, () => setState(() => _busNow = true));
+            afterVoice(context, _waits, () {
+              setState(() => _busNow = true);
+              widget.onStep?.call(1);
+            });
           }
         },
       ),
