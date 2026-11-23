@@ -23,12 +23,12 @@ try {
         Write-Host 'The build did not make a new file.' -ForegroundColor Red
         exit 1
     }
-    $signer = (& 'C:\Program Files\Android\Android Studio\jbr\bin\jarsigner.exe' -verify -certs $aab 2>&1 | Select-String 'CN=' | Select-Object -First 1)
+    $signer = (& 'C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe' -printcert -jarfile $aab 2>&1 | Select-String 'Owner:' | Select-Object -First 1)
     $out = Join-Path (Split-Path $app -Parent) "store-upload\rise-and-shine-$($version.Replace('+', '-build')).aab"
     New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null
     Copy-Item $aab $out -Force
     Write-Host "Done: $out" -ForegroundColor Green
-    Write-Host "Signed by: $($signer.Line.Trim())"
+    if ($signer) { Write-Host "Signed by: $($signer.Line.Trim())" }
 } finally {
     Pop-Location
 }
