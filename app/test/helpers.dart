@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rise_and_shine/app/app.dart';
+import 'package:rise_and_shine/app/region.dart';
 import 'package:rise_and_shine/app/settings.dart';
 import 'package:rise_and_shine/core/sounds.dart';
 import 'package:rise_and_shine/core/speaker.dart';
@@ -77,6 +78,8 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
   Set<MorningPart> parts = classicParts,
   RecordingSpeaker? voice,
   bool menu = false,
+  bool thai = true,
+  String? country,
 }) async {
   final speaker = voice ?? RecordingSpeaker();
   final sounds = SilentSoundPlayer();
@@ -112,6 +115,9 @@ Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer so
         soundProvider.overrideWithValue(sounds),
         clockProvider.overrideWithValue(() => today ?? monday),
         lockSumProvider.overrideWithValue(() => (3, 4)),
+        // The Thai version is off in the app for now, but its tests keep it working.
+        thaiEnabledProvider.overrideWithValue(thai),
+        countryProvider.overrideWithValue(country),
         if (store != null) storeProvider.overrideWithValue(store),
       ],
       child: const RiseApp(),

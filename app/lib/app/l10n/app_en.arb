@@ -565,5 +565,9 @@
   "feGo": "Let's start!",
   "learnByDayTitle": "Learning time by day (like the IEP data sheet)",
   "learnByDayLine": "{topic} · Level {level} · {cards} cards · {first} right the first time",
-  "@learnByDayLine": {"placeholders": {"topic": {"type": "String"}, "level": {"type": "int"}, "cards": {"type": "int"}, "first": {"type": "int"}}}
+  "@learnByDayLine": {"placeholders": {"topic": {"type": "String"}, "level": {"type": "int"}, "cards": {"type": "int"}, "first": {"type": "int"}}},
+
+  "fullSentenceUs": "Today is {day}, {month} {date}, {year}.",
+  "@fullSentenceUs": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}, "month": {"type": "String"}, "year": {"type": "String"}}},
+  "seasonDry": "the dry season"
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/children/whose_turn.dart';
 import 'l10n/app_localizations.dart';
+import 'region.dart';
 import 'settings.dart';
 import 'tokens.dart';
 
@@ -15,7 +16,8 @@ class RiseApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      locale: ref.watch(settingsProvider).locale,
+      // English only until the Thai version is switched on (Milestone 14).
+      locale: ref.watch(thaiEnabledProvider) ? ref.watch(settingsProvider).locale : const Locale('en'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const HomeScreen(),

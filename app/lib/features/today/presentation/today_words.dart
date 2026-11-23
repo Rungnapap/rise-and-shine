@@ -24,12 +24,14 @@ String seasonWord(AppLocalizations t, Season s) => switch (s) {
   Season.hotSeason => t.seasonHot,
   Season.rainySeason => t.seasonRainy,
   Season.coolSeason => t.seasonCool,
+  Season.drySeason => t.seasonDry,
 };
 
 Widget seasonPicture(Season s, double size) => Pic(switch (s) {
   Season.hotSeason => 'dry-season',
   Season.rainySeason => 'rainy-season',
   Season.coolSeason => 'winter',
+  Season.drySeason => 'dry-season',
   _ => s.name,
 }, size: size);
 

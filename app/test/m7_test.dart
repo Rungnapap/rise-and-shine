@@ -55,9 +55,9 @@ void main() {
       expect(choices.toSet().length, 8, reason: 'no clothes twice');
     });
 
-    test('Thai has three seasons, English four', () {
+    test('Thai has three seasons; English the four seasons plus rainy and dry seasons (binder)', () {
       expect(seasonsFor('th'), [Season.hotSeason, Season.rainySeason, Season.coolSeason]);
-      expect(seasonsFor('en').length, 4);
+      expect(seasonsFor('en').length, 6);
     });
 
     test('after an update, the new parts that start on are on, the others stay off', () {

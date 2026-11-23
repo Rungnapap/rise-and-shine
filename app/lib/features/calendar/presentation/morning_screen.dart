@@ -9,6 +9,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import '../../../app/cute.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/pics.dart';
+import '../../../app/region.dart';
 import '../../../app/settings.dart';
 import '../../../app/tokens.dart';
 import '../../../app/voices.dart';
@@ -285,7 +286,8 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
     final steps = [for (final st in stages) ?st.step];
     if (steps.length == 4) {
       final year = steps[3].answer;
-      return _t.fullSentence(
+      final us = _lang == 'en' && usesUsDates(ref.read(countryProvider));
+      return (us ? _t.fullSentenceUs : _t.fullSentence)(
         steps[0].answer,
         steps[1].answer,
         steps[2].answer,
@@ -936,7 +938,7 @@ class _MorningScreenState extends ConsumerState<MorningScreen> {
                   hints: _hints,
                   finalSay: switch (stage.kind) {
                     StageKind.birthday =>
-                      '${t.birthdaySentence(_lang == 'th' ? '${me.birthday!.day} ${DateFormat.MMMM(_lang).format(me.birthday!)}' : DateFormat.MMMMd(_lang).format(me.birthday!))} ${t.ageSentence(ageOn(me.birthday!, today))}',
+                      '${t.birthdaySentence(_lang == 'th' ? '${me.birthday!.day} ${DateFormat.MMMM(_lang).format(me.birthday!)}' : DateFormat.MMMMd(dateLocale(_lang, ref.read(countryProvider))).format(me.birthday!))} ${t.ageSentence(ageOn(me.birthday!, today))}',
                     StageKind.address => t.addressSentence(_addressWords(me)),
                     _ => _quiz(stage.kind, me).last.say,
                   },

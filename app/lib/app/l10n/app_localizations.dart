@@ -3037,6 +3037,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{topic} · Level {level} · {cards} cards · {first} right the first time'**
   String learnByDayLine(String topic, int level, int cards, int first);
+
+  /// No description provided for @fullSentenceUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is {day}, {month} {date}, {year}.'**
+  String fullSentenceUs(String day, String date, String month, String year);
+
+  /// No description provided for @seasonDry.
+  ///
+  /// In en, this message translates to:
+  /// **'the dry season'**
+  String get seasonDry;
 }
 
 class _AppLocalizationsDelegate

@@ -521,5 +521,8 @@
   "fe5b": "หยิบการ์ดใบต่อไป!",
   "feGo": "เริ่มกันเลย!",
   "learnByDayTitle": "เวลาเรียนรู้รายวัน (แบบแบบบันทึก IEP)",
-  "learnByDayLine": "{topic} · ระดับ {level} · {cards} ใบ · ถูกตั้งแต่ครั้งแรก {first} ใบ"
+  "learnByDayLine": "{topic} · ระดับ {level} · {cards} ใบ · ถูกตั้งแต่ครั้งแรก {first} ใบ",
+
+  "fullSentenceUs": "วันนี้{day}ที่ {date} {month} {year}",
+  "seasonDry": "หน้าแล้ง"
 }

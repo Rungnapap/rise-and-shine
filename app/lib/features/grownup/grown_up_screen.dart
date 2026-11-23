@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/l10n/app_localizations.dart';
+import '../../app/region.dart';
 import '../../app/settings.dart';
 import '../../app/tokens.dart';
 import '../../app/voices.dart';
@@ -35,15 +36,24 @@ class GrownUpScreen extends ConsumerWidget {
     final c = ref.read(settingsProvider.notifier);
     final c2 = ref.read(childrenProvider.notifier);
     final full = ref.watch(fullProvider);
-    void push(Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+    void push(Widget page) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => page));
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: RiseColors.blue),
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: RiseColors.blue,
+        ),
       ),
     );
-    final locked = Text(t.lockedHint, style: const TextStyle(color: RiseColors.muted));
+    final locked = Text(
+      t.lockedHint,
+      style: const TextStyle(color: RiseColors.muted),
+    );
     String levelName(Level l) => switch (l) {
       Level.match => t.level1,
       Level.choose => t.level2,
@@ -143,7 +153,9 @@ class GrownUpScreen extends ConsumerWidget {
                   leading: ChildAvatar(child: children[i], size: 48),
                   title: Text(childName(i)),
                   // Tap a child: the settings below become theirs.
-                  onTap: () => ref.read(activeChildProvider.notifier).choose(children[i].id),
+                  onTap: () => ref
+                      .read(activeChildProvider.notifier)
+                      .choose(children[i].id),
                   trailing: IconButton(
                     key: ValueKey('edit-child-${children[i].id}'),
                     tooltip: t.aboutEdit,
@@ -172,7 +184,10 @@ class GrownUpScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: Text(
                     t.settingsFor(childName(activeIndex)),
-                    style: const TextStyle(fontWeight: FontWeight.w700, color: RiseColors.ink),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: RiseColors.ink,
+                    ),
                   ),
                 ),
 
@@ -208,7 +223,13 @@ class GrownUpScreen extends ConsumerWidget {
                           onChanged: (v) {
                             if (v != null) c.setLevel(p, v);
                           },
-                          items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                          items: [
+                            for (final l in Level.values)
+                              DropdownMenuItem(
+                                value: l,
+                                child: Text(levelName(l)),
+                              ),
+                          ],
                         ),
                       ),
                     ListTile(
@@ -220,7 +241,13 @@ class GrownUpScreen extends ConsumerWidget {
                         onChanged: (v) {
                           if (v != null) c.setWeatherLevel(v);
                         },
-                        items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                        items: [
+                          for (final l in Level.values)
+                            DropdownMenuItem(
+                              value: l,
+                              child: Text(levelName(l)),
+                            ),
+                        ],
                       ),
                     ),
                     ListTile(
@@ -232,7 +259,13 @@ class GrownUpScreen extends ConsumerWidget {
                         onChanged: (v) {
                           if (v != null) c.setAboutLevel(v);
                         },
-                        items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                        items: [
+                          for (final l in Level.values)
+                            DropdownMenuItem(
+                              value: l,
+                              child: Text(levelName(l)),
+                            ),
+                        ],
                       ),
                     ),
                   ],
@@ -243,12 +276,17 @@ class GrownUpScreen extends ConsumerWidget {
                 SwitchListTile(
                   key: ValueKey('part-${p.name}'),
                   value: s.parts.contains(p) && partAllowed(p, full: full),
-                  onChanged: partAllowed(p, full: full) ? (v) => c.setPart(p, v) : null,
+                  onChanged: partAllowed(p, full: full)
+                      ? (v) => c.setPart(p, v)
+                      : null,
                   title: Text(partName(p)),
                   subtitle: !partAllowed(p, full: full)
                       ? locked
                       : (missing(p) && s.parts.contains(p)
-                            ? Text(t.aboutNeedsDetails, style: const TextStyle(color: RiseColors.muted))
+                            ? Text(
+                                t.aboutNeedsDetails,
+                                style: const TextStyle(color: RiseColors.muted),
+                              )
                             : null),
                 ),
               if (full && s.parts.contains(MorningPart.temperature))
@@ -289,13 +327,17 @@ class GrownUpScreen extends ConsumerWidget {
                 title: Text(t.myDayEdit),
                 subtitle: full ? null : locked,
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => push(full ? const ScheduleEditor() : const UnlockScreen()),
+                onTap: () =>
+                    push(full ? const ScheduleEditor() : const UnlockScreen()),
               ),
 
               heading(t.learnSettings),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-                child: Text(t.learnSettingsHint, style: const TextStyle(color: RiseColors.muted)),
+                child: Text(
+                  t.learnSettingsHint,
+                  style: const TextStyle(color: RiseColors.muted),
+                ),
               ),
               for (final tp in Topic.values)
                 SwitchListTile(
@@ -315,7 +357,10 @@ class GrownUpScreen extends ConsumerWidget {
                     for (final tp in Topic.values) ...[
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
-                        child: Text(topicName(t, tp), style: const TextStyle(fontWeight: FontWeight.w600)),
+                        child: Text(
+                          topicName(t, tp),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ),
                       DropdownButton<Level>(
                         key: ValueKey('learn-level-${tp.name}'),
@@ -324,7 +369,13 @@ class GrownUpScreen extends ConsumerWidget {
                         onChanged: (v) {
                           if (v != null) c.setLearnLevel(tp, v);
                         },
-                        items: [for (final l in Level.values) DropdownMenuItem(value: l, child: Text(levelName(l)))],
+                        items: [
+                          for (final l in Level.values)
+                            DropdownMenuItem(
+                              value: l,
+                              child: Text(levelName(l)),
+                            ),
+                        ],
                       ),
                     ],
                   ],
@@ -340,12 +391,19 @@ class GrownUpScreen extends ConsumerWidget {
                   subtitle: !full && th != StoryTheme.sharing
                       ? locked
                       : (th == StoryTheme.safety
-                            ? Text(t.storiesSafetyNote, style: const TextStyle(color: RiseColors.muted))
+                            ? Text(
+                                t.storiesSafetyNote,
+                                style: const TextStyle(color: RiseColors.muted),
+                              )
                             : null),
                 ),
 
               heading(t.voiceTitle),
-              SwitchListTile(value: s.voiceOn, onChanged: c.setVoiceOn, title: Text(t.voiceOn)),
+              SwitchListTile(
+                value: s.voiceOn,
+                onChanged: c.setVoiceOn,
+                title: Text(t.voiceOn),
+              ),
               RadioGroup<VoiceStyle>(
                 groupValue: s.voiceStyle,
                 onChanged: (v) {
@@ -354,7 +412,11 @@ class GrownUpScreen extends ConsumerWidget {
                   // Let the adult hear the difference straight away.
                   ref
                       .read(speechProvider)
-                      .say(t.goodMorning, Localizations.localeOf(context).languageCode, voice: voiceOf(v));
+                      .say(
+                        t.goodMorning,
+                        Localizations.localeOf(context).languageCode,
+                        voice: voiceOf(v),
+                      );
                 },
                 child: Column(
                   children: [
@@ -397,7 +459,11 @@ class GrownUpScreen extends ConsumerWidget {
                 onChanged: c.setSounds,
                 title: Text(t.soundEffects),
               ),
-              SwitchListTile(value: s.calm, onChanged: c.setCalm, title: Text(t.calmMode)),
+              SwitchListTile(
+                value: s.calm,
+                onChanged: c.setCalm,
+                title: Text(t.calmMode),
+              ),
 
               heading(t.progressTitle),
               ListTile(
@@ -406,7 +472,8 @@ class GrownUpScreen extends ConsumerWidget {
                 title: Text(t.progressOpen),
                 subtitle: full ? null : locked,
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => push(full ? const ProgressScreen() : const UnlockScreen()),
+                onTap: () =>
+                    push(full ? const ProgressScreen() : const UnlockScreen()),
               ),
               ListTile(
                 key: const ValueKey('open-chart'),
@@ -415,42 +482,69 @@ class GrownUpScreen extends ConsumerWidget {
                 title: Text(t.chartTitle),
                 subtitle: full ? null : locked,
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => push(full ? const WeatherChartScreen() : const UnlockScreen()),
+                onTap: () => push(
+                  full ? const WeatherChartScreen() : const UnlockScreen(),
+                ),
               ),
 
-              heading(t.language),
-              RadioGroup<String>(
-                groupValue: s.locale?.languageCode ?? 'device',
-                onChanged: (v) => c.setLocale(v == null || v == 'device' ? null : Locale(v)),
-                child: Column(
-                  children: [
-                    RadioListTile<String>(value: 'device', title: Text(t.langDevice)),
-                    const RadioListTile<String>(value: 'th', title: Text('ไทย')),
-                    const RadioListTile<String>(value: 'en', title: Text('English')),
-                  ],
+              // Thai comes later as its own version (Milestone 14): no language or Thai year choice until then.
+              if (ref.watch(thaiEnabledProvider)) ...[
+                heading(t.language),
+                RadioGroup<String>(
+                  groupValue: s.locale?.languageCode ?? 'device',
+                  onChanged: (v) => c.setLocale(
+                    v == null || v == 'device' ? null : Locale(v),
+                  ),
+                  child: Column(
+                    children: [
+                      RadioListTile<String>(
+                        value: 'device',
+                        title: Text(t.langDevice),
+                      ),
+                      const RadioListTile<String>(
+                        value: 'th',
+                        title: Text('ไทย'),
+                      ),
+                      const RadioListTile<String>(
+                        value: 'en',
+                        title: Text('English'),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              heading(t.yearStyle),
-              RadioGroup<bool>(
-                groupValue: s.buddhistYear,
-                onChanged: (v) => c.setBuddhistYear(v ?? true),
-                child: Column(
-                  children: [
-                    RadioListTile<bool>(value: true, title: Text(t.yearBuddhist)),
-                    RadioListTile<bool>(value: false, title: Text(t.yearChristian)),
-                  ],
+                heading(t.yearStyle),
+                RadioGroup<bool>(
+                  groupValue: s.buddhistYear,
+                  onChanged: (v) => c.setBuddhistYear(v ?? true),
+                  child: Column(
+                    children: [
+                      RadioListTile<bool>(
+                        value: true,
+                        title: Text(t.yearBuddhist),
+                      ),
+                      RadioListTile<bool>(
+                        value: false,
+                        title: Text(t.yearChristian),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
 
               if (full)
                 ListTile(
-                  leading: const Icon(Icons.verified_rounded, color: RiseColors.green),
+                  leading: const Icon(
+                    Icons.verified_rounded,
+                    color: RiseColors.green,
+                  ),
                   title: Text(t.fullOwned),
                 ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: FilledButton(
-                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
                   onPressed: () => Navigator.of(context).pop(),
                   child: Text(t.close),
                 ),
@@ -472,7 +566,14 @@ class HowToScreen extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(0, 20, 0, 6),
-      child: Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: RiseColors.blue)),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+          color: RiseColors.blue,
+        ),
+      ),
     );
     Widget para(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 8),

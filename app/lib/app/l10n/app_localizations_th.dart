@@ -1592,4 +1592,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String learnByDayLine(String topic, int level, int cards, int first) {
     return '$topic · ระดับ $level · $cards ใบ · ถูกตั้งแต่ครั้งแรก $first ใบ';
   }
+
+  @override
+  String fullSentenceUs(String day, String date, String month, String year) {
+    return 'วันนี้$dayที่ $date $month $year';
+  }
+
+  @override
+  String get seasonDry => 'หน้าแล้ง';
 }

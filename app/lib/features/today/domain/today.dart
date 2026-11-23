@@ -4,11 +4,13 @@ import '../../calendar/domain/weather_feelings.dart';
 enum Temperature { hot, warm, cool, cold }
 
 /// Seasons (SEA-1). Thai uses Thailand's three seasons; English the four.
-enum Season { spring, summer, fall, winter, hotSeason, rainySeason, coolSeason }
+enum Season { spring, summer, fall, winter, hotSeason, rainySeason, coolSeason, drySeason }
 
 List<Season> seasonsFor(String lang) => lang == 'th'
     ? const [Season.hotSeason, Season.rainySeason, Season.coolSeason]
-    : const [Season.spring, Season.summer, Season.fall, Season.winter];
+    // The binder's six season cards: four seasons, and rainy and dry seasons for
+    // warm countries (sold internationally, Milestone 14).
+    : const [Season.spring, Season.summer, Season.fall, Season.winter, Season.rainySeason, Season.drySeason];
 
 /// The binder's clothing pieces (SEA-2).
 enum Clothing {

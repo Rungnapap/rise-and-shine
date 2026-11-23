@@ -10,6 +10,7 @@ import '../features/learning/domain/learn_cards.dart';
 import '../features/stories/domain/stories.dart';
 import '../features/myday/domain/activities.dart';
 import '../features/today/domain/today.dart';
+import 'region.dart';
 import 'voices.dart';
 
 /// The parts of the morning a grown-up can switch on or off (ST-2).
@@ -246,7 +247,7 @@ class AppSettings {
   };
 
   /// Reads saved settings. Anything unknown (an older or newer app) is skipped.
-  factory AppSettings.fromJson(Map<String, Object?> j) {
+  factory AppSettings.fromJson(Map<String, Object?> j, {bool fahrenheitDefault = false}) {
     T? byName<T extends Enum>(List<T> values, Object? name) => values.where((v) => v.name == name).firstOrNull;
     final levels = <CalendarPart, Level>{};
     for (final e in (j['levels'] as Map? ?? const {}).entries) {
@@ -297,7 +298,7 @@ class AppSettings {
       storyThemes: j.containsKey('storyThemes')
           ? {for (final n in j['storyThemes'] as List) ?byName(StoryTheme.values, n)}
           : defaultStoryThemes,
-      fahrenheit: j['fahrenheit'] as bool? ?? false,
+      fahrenheit: j['fahrenheit'] as bool? ?? fahrenheitDefault,
       weatherLevel: byName(Level.values, j['weatherLevel']) ?? Level.match,
     );
   }
@@ -311,9 +312,11 @@ class SettingsController extends Notifier<AppSettings> {
   AppSettings build() {
     _key = watchChildKey(ref, 'settings');
     final saved = ref.read(prefsProvider).getString(_key);
-    if (saved == null) return const AppSettings();
+    // °F on a phone in the US (and a few other countries), °C elsewhere.
+    final f = usesFahrenheit(ref.read(countryProvider));
+    if (saved == null) return AppSettings(fahrenheit: f);
     try {
-      return AppSettings.fromJson(jsonDecode(saved) as Map<String, Object?>);
+      return AppSettings.fromJson(jsonDecode(saved) as Map<String, Object?>, fahrenheitDefault: f);
     } catch (_) {
       return const AppSettings();
     }

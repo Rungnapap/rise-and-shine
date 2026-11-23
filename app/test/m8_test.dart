@@ -218,7 +218,8 @@ void main() {
     testWidgets('my birthday: month, date, then how old I am', (tester) async {
       final app = await startWith(tester, about: {'birthday': '2020-3-14'}, parts: {MorningPart.aboutBirthday});
       await answers(tester, ['March', '14', '6']);
-      expect(saidText(app.speaker, 'My birthday is March 14. I am 6 years old.'), isTrue);
+      // British-style date outside the US (Milestone 14; the US says "March 14").
+      expect(saidText(app.speaker, 'My birthday is 14 March. I am 6 years old.'), isTrue);
       expect(find.text('Well done!'), findsOneWidget);
     });
 
