@@ -12,6 +12,7 @@ import '../../../core/speaker.dart';
 import '../../calendar/domain/calendar_steps.dart';
 import '../../calendar/presentation/sunny.dart';
 import '../../friends/friends.dart';
+import '../../../core/places.dart';
 import '../../home/main_menu.dart';
 import '../../unlock/store.dart';
 import '../data/learn_progress.dart';
@@ -334,6 +335,8 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
   }
 
   LearnCard get _card => _cards[_index];
+
+  String get _place => 'learn:${widget.topic.name}:${_level.name}';
   bool get _done => _index >= _cards.length;
 
   @override
@@ -344,6 +347,13 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
     final s = ref.read(settingsProvider);
     _level = levelAllowed(s.learnLevel(widget.topic), full: ref.read(fullProvider));
     _cards = learnCards(widget.topic, _level, Localizations.localeOf(context).languageCode);
+    // Going on where this child stopped in this set (after the app was closed).
+    final place = ref.read(placesProvider).read(_place);
+    final i = place?['i'];
+    if (i is int && i > 0 && i < _cards.length) {
+      _index = i;
+      _firstTry = place?['ok'] as int? ?? 0;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _ask());
   }
 
@@ -394,6 +404,7 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
       _wrongPick = null;
     });
     if (_done) {
+      ref.read(placesProvider).clear(_place);
       final t = AppLocalizations.of(context)!;
       ref.read(learnProgressProvider.notifier).setDone(widget.topic);
       _sfx(Sfx.tada);
@@ -403,6 +414,7 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
         _moveId++;
       });
     } else {
+      ref.read(placesProvider).save(_place, {'i': _index, 'ok': _firstTry});
       _ask();
     }
   }
@@ -443,6 +455,7 @@ class _LearnSessionScreenState extends ConsumerState<LearnSessionScreen> {
   }
 
   void _restart() {
+    ref.read(placesProvider).clear(_place);
     setState(() {
       _index = 0;
       _wrong = 0;

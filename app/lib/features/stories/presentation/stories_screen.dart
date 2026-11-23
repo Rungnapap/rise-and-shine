@@ -11,6 +11,7 @@ import '../../../core/sounds.dart';
 import '../../../core/speaker.dart';
 import '../../calendar/presentation/sunny.dart';
 import '../../friends/friends.dart';
+import '../../../core/places.dart';
 import '../../home/main_menu.dart';
 import '../../unlock/store.dart';
 import '../data/story_progress.dart';
@@ -268,6 +269,11 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
   /// -1 = Stop – Think – Choose.
   int _index = -1;
 
+  /// Where this child stopped in this theme last time (0 = the start).
+  int _resume = 0;
+
+  String get _place => 'story:${widget.theme.name}';
+
   /// Choices tried on this story that were not kind or safe.
   final Set<int> _tried = {};
 
@@ -290,6 +296,8 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
       for (final s in storiesOf(widget.theme))
         if (full || freeStories.contains(s.number)) s,
     ];
+    final i = ref.read(placesProvider).read(_place)?['i'];
+    if (i is int && i > 0 && i < _stories.length) _resume = i;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _readStopThink();
     });
@@ -319,11 +327,13 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
 
   void _next() {
     setState(() {
-      _index++;
+      // After Stop – Think – Choose: the story where the child stopped last time.
+      _index = _index < 0 && _resume > 0 ? _resume : _index + 1;
       _tried.clear();
       _picked = null;
     });
     if (_done) {
+      ref.read(placesProvider).clear(_place);
       final t = AppLocalizations.of(context)!;
       _sfx(Sfx.tada);
       _say(t.storiesThemeDone);
@@ -332,6 +342,7 @@ class _StoryThemeScreenState extends ConsumerState<StoryThemeScreen> {
         _moveId++;
       });
     } else {
+      ref.read(placesProvider).save(_place, {'i': _index});
       _readStory();
     }
   }

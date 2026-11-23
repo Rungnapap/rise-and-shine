@@ -38,7 +38,7 @@ const childColors = [
 const firstChild = 'c1';
 
 /// Everything saved for one child (Learning time progress since Milestone 10).
-const childBases = ['settings', 'progress', 'myday', 'about', 'learning', 'stories', 'learningDays', 'morningToday'];
+const childBases = ['settings', 'progress', 'myday', 'about', 'learning', 'stories', 'learningDays', 'morningToday', 'places'];
 
 /// Where a child's [base] data (one of [childBases]) is saved.
 String childKey(String id, String base) => id == firstChild ? base : '$base@$id';
