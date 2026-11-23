@@ -10,7 +10,7 @@ Google changes button names now and then; if one is missing, look for the neares
 | The app file | `store-upload\rise-and-shine-1.0.0-build1.aab` (signed with your upload key) |
 | Icon 512 × 512 | `docs\store\icon-512.png` |
 | Feature graphic 1024 × 500 | `docs\store\feature-graphic.png` |
-| 7 phone screenshots | `docs\store\screens\phone-en\` |
+| 8 phone screenshots (8: grown-up settings) | `docs\store\screens\phone-en\` |
 | 9 tablet screenshots (10-inch) | `docs\store\screens\tablet10-en\` (08 and 09: the grown-up settings) |
 | Demo video (silent, 1 min 45 s) | `docs\store\demo-tablet.mp4`: put it on YouTube first (step 2) |
 | Store text | `docs\STORE_LISTING.md` (English only for now) |
@@ -24,7 +24,7 @@ Google changes button names now and then; if one is missing, look for the neares
 ## 2. Store listing
 
 **Grow users → Store presence → Main store listing**: paste the short and full description from
-`docs\STORE_LISTING.md`, upload the icon, the feature graphic and the 7 screenshots. **Save**.
+`docs\STORE_LISTING.md`, upload the icon, the feature graphic and the 8 phone screenshots. **Save**.
 
 - **10-inch tablet screenshots**: further down the same page, under **10-inch tablet screenshots**, upload
   the 9 pictures from `docs\store\screens\tablet10-en\` (in number order).
