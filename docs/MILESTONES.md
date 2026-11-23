@@ -278,6 +278,19 @@ language at a time, **English version and English content first**, Thai later as
 - Store listing English only; privacy draft also mentions the US COPPA law (not legal advice).
 - Left for later: a Swedish version (like Thai: own menus and content), a choice of English voice.
 
+## Milestone 15 — The recorded voice "Heart" (owner's choice 2026-11-23)
+
+- The owner listened to the phone's voices and to free Kokoro TTS voices and chose **af_heart, cartoon**
+  (a little higher, about 2 semitones). Kokoro is free, runs on the computer (`C:\Users\pongs\kokoro-tts`)
+  and its licence (Apache 2.0) allows a paid app.
+- 1,486 English sentences and words (app texts, calendar words, numbers, letters, all cards and stories)
+  are recorded as MP3 (11.6 MB) in `app/assets/voice/heart/` by `app/tool/make_heart_voice.py`. After
+  changing texts: run the steps written at the top of that file; only new sentences are recorded.
+- "Heart" is a new voice choice and the default; the phone voices stay as choices. Anything not recorded
+  (a child's name, school, teachers typed by a grown-up) is said by the phone's English voice 8; a sentence
+  mostly not recorded is said by the phone as a whole.
+- Checked on the owner's phone: the recording plays (media player log). Not listened to by Claude.
+
 ## After launch
 
 Yesterday/tomorrow (CAL-5), what to wear (WX-2), first/then (DAY-3), several children (RW-3),
