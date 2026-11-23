@@ -10,12 +10,12 @@ from your story drawings; the three choice pictures are reused from the printed 
 You have a big bag of crackers. Sam forgot his snack today.
 
 - **A** Eat them all, fast.
-- **B** Ask Sam, “Do you want some?”
+- **B** Ask the teacher, “Can I share my crackers with Sam?”
 - **C** Tell the teacher Sam has no snack.
 
 - Best: B · also OK: C
-- Why: Sharing some crackers means you both have a snack. Telling the teacher helps too. Eating them all fast leaves Sam hungry and sad.
-- Talk: How do you feel when someone shares with you?
+- Why: Asking the teacher first is kind and safe: some children are allergic to some foods, and the class may have rules about sharing food. Telling the teacher helps Sam too. Eating them all fast leaves Sam hungry and sad.
+- Talk: Why should we ask a grown-up before we share food?
 
 ## 38. The Swing Line (sharing)
 
@@ -151,27 +151,27 @@ The tablet timer rang, but no one heard it. You could keep playing.
 
 ## 49. Lost in the Store (safety)
 
-You are at the store. You can’t see your grown-up anymore.
+You are at the store. You can’t see your grown-up anymore. You feel scared.
 
 - **A** Run outside to look.
-- **B** Stay there. Ask a store worker or a trusted adult for help.
-- **C** Hide and cry.
+- **B** Stay where you are. Ask a store worker or a trusted adult for help, and say your grown-up’s name.
+- **C** Walk off by yourself to look for them.
 
 - Best: B
-- Why: Staying where you are makes it easier for your grown-up to find you. A store worker is a safe grown-up to ask. Running outside is not safe.
+- Why: It is OK to feel scared or to cry. Stay where you are, so your grown-up can find you. Go to a store worker at the counter, or a grown-up with children, and tell them your grown-up’s name. Running outside or walking off alone is not safe.
 - Talk: Who are safe grown-ups to ask for help when you are lost?
 
 ## 50. Come With Me (safety)
 
-A grown-up you don’t know says, “Your mom sent me. Come with me.”
+After school a grown-up says, “Your mom sent me. Come with me.” Your teacher did not tell you.
 
 - **A** Go with them.
-- **B** Say “No!”, get away and tell a trusted adult.
+- **B** Say, “I have to check first!” Stay at school and tell a trusted adult, like your teacher.
 - **C** Stay and talk with them.
 
 - Best: B
-- Why: Never go with someone you don’t know. Say “No!”, get away and tell a trusted grown-up right away, even if the person seems nice.
-- Talk: Who are the grown-ups who may pick you up?
+- Why: Always check first with the grown-up in charge before you go anywhere with anyone, even someone you know. Stay where you are and tell a trusted adult right away.
+- Talk: Who are the grown-ups who may pick you up? How do you check?
 
 ## 51. A Hurt Arm (safety)
 
@@ -179,10 +179,10 @@ You fell on the playground. Your arm hurts a lot.
 
 - **A** Keep playing and say nothing.
 - **B** Tell a trusted adult, like your teacher, right away.
-- **C** Hide behind the slide and cry.
+- **C** Hide behind the slide so no one sees.
 
 - Best: B
-- Why: When you are hurt, tell a grown-up right away so they can help you. Hiding or saying nothing can make it worse.
+- Why: It is OK to cry when you are hurt. Go to a trusted adult, or ask a friend to get one, and show where it hurts. Hiding or saying nothing can make it worse.
 - Talk: Which grown-ups can help you at school when you are hurt?
 
 ## 52. A Scary Secret (safety)
@@ -190,36 +190,36 @@ You fell on the playground. Your arm hurts a lot.
 A big kid says, “Don’t tell anyone, or else.” You feel scared.
 
 - **A** Keep the secret.
-- **B** Tell a trusted adult.
+- **B** Tell a trusted adult, like a parent or your teacher.
 - **C** Promise the big kid you won’t tell.
 
 - Best: B
-- Why: A secret that makes you scared is not a good secret. Always tell a grown-up you trust. You will not be in trouble for telling.
+- Why: A secret that makes you scared is not a good secret. Tell a trusted adult. If they do not help, tell another one, until someone helps. You will not be in trouble for telling.
 - Talk: What is the difference between a surprise and a scary secret?
 
 ## 53. A Sick Friend (kindness)
 
 Amara is at home, sick, today.
 
-- **A** Make Amara a get-well card.
+- **A** Make Amara a card.
 - **B** Say, “Good, more toys for me!”
 - **C** Ask the teacher to send her a hello.
 
 - Best: A, C
-- Why: A card or a hello helps Amara feel she is missed and gets better soon. Being glad that she is away can hurt her feelings.
-- Talk: What makes you feel better when you are sick?
+- Why: A card or a hello shows Amara that you care and that her friends miss her. Being glad that she is away can hurt her feelings.
+- Talk: How do you show a friend that you care?
 
 ## 54. Grandpa Visits (kindness)
 
 Grandpa comes to visit. You are playing with your ball.
 
 - **A** Keep playing and don’t look up.
-- **B** Say, “Hi, Grandpa!” and give a hug.
+- **B** Say, “Hi, Grandpa!” with a wave, a high five or a hug: you choose.
 - **C** Ask Grandpa to play ball with you.
 
 - Best: B, C
-- Why: Saying hello and playing together shows Grandpa you are happy he came. Not looking up can make him feel he doesn’t matter.
-- Talk: How do you greet people you love?
+- Why: Saying hello and playing together shows Grandpa you are happy he came. A wave or a smile is just as kind as a hug: your body, your choice. Not looking up can make him feel he doesn’t matter.
+- Talk: How do you like to say hello to people you love?
 
 ## 55. The Tower Fell (kindness)
 
@@ -262,11 +262,11 @@ At lunch, you spill your milk on Ravi’s tray.
 You gave a wrong answer in front of the class.
 
 - **A** Say, “Oops! Let me try again.”
-- **B** Say, “I’m so dumb.”
+- **B** Ask for a hint or a little more time to think.
 - **C** Never put your hand up again.
 
-- Best: A
-- Why: Wrong answers help us learn. Trying again is brave. Calling yourself names or giving up makes learning harder.
+- Best: A, B
+- Why: Wrong answers help us learn, and everyone makes them. Trying again, asking for a hint or taking time to think are all brave. Giving up makes learning harder.
 - Talk: What can you say to yourself when you make a mistake?
 
 ## 59. The Lost Library Book (mistakes)
@@ -285,11 +285,11 @@ You can’t find your library book. It is due today.
 
 You ran too fast and knocked down Zoe’s block tower.
 
-- **A** Say sorry and help build it again.
+- **A** Say sorry and offer to help build it again.
 - **B** Run away.
 - **C** Say, “It was already falling.”
 
 - Best: A
-- Why: Saying sorry and helping fixes the mistake and keeps you friends. Running away or making excuses leaves Zoe sad.
+- Why: Saying sorry and offering to help is a kind way to make it better. Zoe may still feel upset for a while, and that is OK: give her time. Running away or making excuses does not help.
 - Talk: Where is a good place to run? Where should we walk?
 
