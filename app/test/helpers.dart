@@ -18,9 +18,13 @@ import 'package:rise_and_shine/features/unlock/store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Remembers everything the app said.
-class RecordingSpeaker implements Speaker {
+class RecordingSpeaker extends Speaker {
   final said = <(String, String)>[];
   final voices = <Voice>[];
+  int stops = 0;
+
+  @override
+  Future<void> stop() async => stops++;
 
   @override
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) async {
@@ -49,6 +53,12 @@ class SlowSpeaker extends RecordingSpeaker {
     final c = Completer<void>();
     _open.add(c);
     return c.future;
+  }
+
+  @override
+  Future<void> stop() async {
+    await super.stop();
+    finish();
   }
 
   /// The voice finishes everything it was saying.

@@ -30,14 +30,24 @@ class Voice {
 abstract class Speaker {
   /// Completes when the sentence has been said (or was cut off by the next one).
   Future<void> say(String text, String languageCode, {Voice voice});
+
+  /// Stops talking at once (the child's Stop button).
+  Future<void> stop() async {}
 }
 
 /// The tablet's own voice (free, works offline once the voice is installed),
 /// made higher, lower, faster or slower. A recorded child's voice can replace
 /// it later.
-class TtsSpeaker implements Speaker {
+class TtsSpeaker extends Speaker {
   final _tts = FlutterTts();
   String? _language;
+
+  @override
+  Future<void> stop() async {
+    try {
+      await _tts.stop();
+    } catch (_) {}
+  }
 
   /// Uses the voice called [name] if this phone has it (free, offline).
   Future<void> _preferVoice(String name, String locale) async {
@@ -88,7 +98,7 @@ class TtsSpeaker implements Speaker {
 }
 
 /// Used in tests, and before the real voice is set in main.dart.
-class SilentSpeaker implements Speaker {
+class SilentSpeaker extends Speaker {
   @override
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) async {}
 }
@@ -129,12 +139,27 @@ class Speech {
   /// Pause after the voice has finished, before the next page.
   static const pauseAfter = Duration(milliseconds: 500);
 
+  /// True while the app is talking (the Stop button shows).
+  final speaking = ValueNotifier<bool>(false);
+
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
     final f = _speaker
         .say(spoken(text, languageCode), languageCode, voice: gentleVoice(voice, languageCode))
         .catchError((Object _) {});
     _last = f;
+    speaking.value = true;
+    f.whenComplete(() {
+      if (identical(f, _last)) speaking.value = false;
+    });
     return f;
+  }
+
+  /// The child tapped Stop: quiet at once; a waiting page goes on.
+  Future<void> stop() async {
+    speaking.value = false;
+    try {
+      await _speaker.stop();
+    } catch (_) {}
   }
 
   /// Completes when nothing is being said (also after sentences started while waiting).

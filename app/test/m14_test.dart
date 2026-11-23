@@ -104,6 +104,29 @@ void main() {
     expect(find.text('Well done!'), findsOneWidget);
   });
 
+  testWidgets('the Stop button shows only while talking and stops the voice', (tester) async {
+    final voice = SlowSpeaker();
+    await startApp(tester, thai: false, voice: voice);
+    voice.finish();
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(const ValueKey('stop-voice')), findsNothing, reason: 'quiet: no button');
+    await tester.tap(card('Monday'));
+    await tester.pump();
+    final stop = find.byKey(const ValueKey('stop-voice'));
+    expect(stop, findsOneWidget);
+    expect(tester.getSize(stop).height, greaterThanOrEqualTo(64));
+    await tester.tap(stop);
+    await tester.pump();
+    await tester.pump();
+    expect(voice.stops, 1);
+    expect(find.byKey(const ValueKey('stop-voice')), findsNothing);
+    // The page goes on, as when the sentence has ended.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('The date is'), findsOneWidget);
+  });
+
   test('which countries use °F and US dates', () {
     expect(usesFahrenheit('US'), isTrue);
     expect(usesFahrenheit('SE'), isFalse);

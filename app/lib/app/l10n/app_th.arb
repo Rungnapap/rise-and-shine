@@ -526,5 +526,7 @@
   "fullSentenceUs": "วันนี้{day}ที่ {date} {month} {year}",
   "seasonDry": "หน้าแล้ง",
 
-  "voiceHeart": "Heart: เสียงที่อัดไว้ (ภาษาอังกฤษ)"
+  "voiceHeart": "Heart: เสียงที่อัดไว้ (ภาษาอังกฤษ)",
+
+  "stopVoice": "หยุด"
 }

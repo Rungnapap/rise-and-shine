@@ -1619,4 +1619,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceHeart => 'Heart: recorded voice (English)';
+
+  @override
+  String get stopVoice => 'Stop';
 }

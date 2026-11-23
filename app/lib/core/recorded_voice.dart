@@ -112,7 +112,7 @@ List<VoicePart> planSpeech(String text, Map<String, String> index) {
 
 /// Plays the recorded voice when [Voice.recorded] is set and the language is
 /// English; otherwise (and for anything not recorded) the phone's voice.
-class HeartSpeaker implements Speaker {
+class HeartSpeaker extends Speaker {
   HeartSpeaker(this._phone);
 
   final Speaker _phone;
@@ -152,13 +152,31 @@ class HeartSpeaker implements Speaker {
     }
   }
 
+  Completer<void>? _playing;
+
   Future<void> _play(String file) async {
+    final done = Completer<void>();
+    _playing = done;
+    final sub = _player.onPlayerComplete.listen((_) {
+      if (!done.isCompleted) done.complete();
+    });
     try {
-      final done = _player.onPlayerComplete.first;
       await _player.play(AssetSource('voice/heart/$file'));
-      await done.timeout(const Duration(seconds: 30));
+      await done.future.timeout(const Duration(seconds: 30));
     } catch (_) {
       // A missing or broken file: go on.
+    } finally {
+      await sub.cancel();
     }
+  }
+
+  @override
+  Future<void> stop() async {
+    _gen++;
+    if (_playing != null && !_playing!.isCompleted) _playing!.complete();
+    try {
+      await _player.stop();
+    } catch (_) {}
+    await _phone.stop();
   }
 }

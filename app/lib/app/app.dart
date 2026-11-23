@@ -5,6 +5,7 @@ import '../features/children/whose_turn.dart';
 import 'l10n/app_localizations.dart';
 import 'region.dart';
 import 'settings.dart';
+import 'stop_voice.dart';
 import 'tokens.dart';
 
 class RiseApp extends ConsumerWidget {
@@ -21,6 +22,8 @@ class RiseApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const HomeScreen(),
+      // The child's Stop button for the voice, on every screen while talking.
+      builder: (context, child) => StopVoiceLayer(child: child ?? const SizedBox.shrink()),
     );
   }
 }

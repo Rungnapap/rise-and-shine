@@ -3055,6 +3055,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Heart: recorded voice (English)'**
   String get voiceHeart;
+
+  /// No description provided for @stopVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopVoice;
 }
 
 class _AppLocalizationsDelegate
