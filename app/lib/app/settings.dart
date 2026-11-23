@@ -179,7 +179,7 @@ class AppSettings {
 
   /// The level shown as "all parts", or null when the parts differ.
   Level? get commonLevel {
-    final set = CalendarPart.values.map(levelFor).toSet();
+    final set = {...CalendarPart.values.map(levelFor), aboutLevel, weatherLevel};
     return set.length == 1 ? set.first : null;
   }
 
@@ -366,7 +366,15 @@ class SettingsController extends Notifier<AppSettings> {
   );
 
   /// The same level for every calendar part.
-  void setAllLevels(Level level) => _set(state.copyWith(levels: {for (final p in CalendarPart.values) p: level}));
+  /// One level for the whole morning: calendar, About me / My school, and
+  /// weather (owner's test 2026-11-23: About me kept its own level and looked unchanged).
+  void setAllLevels(Level level) => _set(
+    state.copyWith(
+      levels: {for (final p in CalendarPart.values) p: level},
+      aboutLevel: level,
+      weatherLevel: level,
+    ),
+  );
 
   void setLevel(CalendarPart part, Level level) => _set(state.copyWith(levels: {...state.levels, part: level}));
 

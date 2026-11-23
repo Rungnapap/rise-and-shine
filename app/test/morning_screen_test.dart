@@ -192,7 +192,11 @@ void main() {
       await writeOver(tester);
       await trace(tester, '2026');
       await next(tester);
-      await restOfMorning(tester, feeling: 'calm');
+      // Level 3 for all now includes the weather: pick it, then write the word.
+      await tapVisible(tester, pick('sunny'));
+      await writeOver(tester);
+      await tapAndNext(tester, pick('calm'));
+      await tapAndNext(tester, find.byKey(const ValueKey('ready')));
       expect(find.text('Well done!'), findsOneWidget);
     });
   });
