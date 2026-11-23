@@ -55,7 +55,7 @@ Under **Policy and programs → App content**, answer each:
 ## 5. The in-app product (the full version)
 
 **Monetize → Products → In-app products → Create product**: Product ID **`full_version`** (exactly),
-name "Full version", price **฿149** (let Google fill the other countries). **Activate**.
+name "Full version", price **฿199** (let Google fill the other countries; you keep about ฿158 after 7% Thai VAT and Google's 15% fee). **Activate**.
 (Google may only allow this after the first upload in step 6; then come back.)
 
 ## 6. Closed test

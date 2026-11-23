@@ -27,13 +27,13 @@ Then I swap the placeholder pictures for yours and check the words match the bin
 The app has a "Buy the full version" page that says "not available yet" until this is done.
 
 1. In Play Console, create the app and an in-app product (one-time), for example `full_version`,
-   price about ฿149 (49 kr in Sweden).
+   price ฿199 (owner's choice 2026-11-23).
 2. Payment service: the plan says RevenueCat (as in HukTalk). Create a project there for this app and
    give me the **public** Android API key (it goes in a build setting, not in git).
    Alternative: Google's own `in_app_purchase` plugin, no extra account. Tell me which you prefer.
 3. I connect it and test with a Play test account.
 
-To try the unlock without paying, the test file has a pretend store built in: "Buy for ฿149" unlocks
+To try the unlock without paying, the test file has a pretend store built in: "Buy for ฿199" unlocks
 everything for free. A store build will not have it.
 
 ## 5. Make the upload key (once)

@@ -240,7 +240,7 @@ void main() {
       final app = await startApp(tester, full: false, store: FakeStore());
       await openGrownUps(tester);
       await tapVisible(tester, find.text('Full version').first);
-      expect(find.text('Buy for ฿149'), findsOneWidget);
+      expect(find.text('Buy for ฿199'), findsOneWidget);
       await tapVisible(tester, find.byKey(const ValueKey('buy')));
       expect(find.text('Thank you! Everything is unlocked.'), findsOneWidget);
       expect(app.prefs.getBool('full'), isTrue);

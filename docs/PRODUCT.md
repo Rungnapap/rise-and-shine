@@ -249,6 +249,7 @@ book; the app's own interface text stays in the l10n files.
 
 | Date | Decision |
 |---|---|
+| 2026-11-23 | Full version ฿199 (was ฿149): after 7% Thai VAT and Google's 15% fee the owner keeps about ฿158; other countries converted by Google |
 | 2026-11-23 | Recorded English voice "Heart" (free Kokoro af_heart, cartoon) as the default; phone voices kept as choices |
 | 2026-11-23 | English first, sold internationally; Thai later as its own version (switched off, kept in the code). US: American dates and °F |
 | 2026-11-22 | Thai speech at the normal pitch (owner listened to samples; higher sounded hoarse) |
