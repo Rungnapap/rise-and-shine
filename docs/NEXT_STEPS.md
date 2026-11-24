@@ -26,33 +26,30 @@ and say: "Read docs/NEXT_STEPS.md and continue."
 - Kokoro voice tool: `C:\Users\pongs\kokoro-tts` (free). Remaking the recordings: see the top of
   `app/tool/make_heart_voice.py`.
 
-## Google Play status (2026-11-23, paused until Google approves the bank check)
+## Google Play status (2026-11-24)
 
-Done in Play Console: app created (`app.lem.rise_and_shine`); build 1 (1.0.0+1) on **Internal testing**
-(tester list "me", license testing on); merchant profile (individual, "RPro IT", support
-rproit.apps@gmail.com, card statement "LEM RISESHINE"); bank account added, **waiting for Google's small
-test deposit** (about 3 days); account group made for the 15% fee (terms not accepted yet: the button
-should appear after the bank check); privacy page online
-(https://sites.google.com/view/lem-rise-and-shine-privacy); content rating done (Everyone / PEGI 3).
-Price decided: **฿199** (owner, 2026-11-23).
+Done in Play Console: app created (`app.lem.rise_and_shine`); **build 2 (1.0.0+2, with the reviewer code)
+on Internal testing** (tester list "me", license testing on); merchant profile and bank verified;
+account group made for the 15% fee; privacy page online
+(https://sites.google.com/view/lem-rise-and-shine-privacy); all "Finish setting up your app" tasks done
+(sign in details with the reviewer code, ads, content rating Everyone/PEGI 3, target audience 5 and under
++ 6-8 with Teacher Approved, data safety "no data" + Families badge, trader yes, Education, store listing
+with icon, feature graphic, 8 phone + 9 tablet screenshots, YouTube video; icon and feature graphic
+labelled as AI-made); product **`full_version` active**, purchase option `buy` (backwards compatible),
+฿199 base price, 174 countries.
 
-Build 2 (1.0.0+2) is in the code but **not built or uploaded yet**: it adds the **reviewer code**
-("I have a code" on the Full version page) that Google's reviewers need. The code is in
-`app/review_code.txt` (git-ignored). Tests pass (215); not yet seen on a real screen.
+The reviewer code is in `app/review_code.txt` (git-ignored).
 
 ## Next, in this order
 
-1. Bank check: type the small GOOGLE deposit amount (Payments profile → Verify). Then accept the 15%
-   service fee terms (Payments profile → Enroll).
-2. Build 2: `cd app; .	ooluild_store.ps1` (it should say "Reviewer code: on"), upload to Internal
-   testing. Check "I have a code" on the phone.
-3. Play Console → Sign in details: text and tick in `docs/PLAY_CONSOLE_GUIDE.md` (with the code).
-   Then Target audience (5 and under, 6-8), Ads (no), Data safety (no data), Government / Financial /
-   Health (no), Trader status (yes), category Education + e-mail, store listing (all files in `docs/store/`).
-4. Create the product `full_version` at ฿199 and **test a real purchase** (license tester = free) on the
-   Huawei installed from the Internal testing link; also restore after reinstall.
-5. Closed test: 12+ testers for 14 days (`docs/LAUNCH_CHECKLIST.md`), then apply for production.
-6. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
+1. Check the 15% service fee terms were accepted (Payments profile).
+2. Buy test on the Huawei: owner uninstalls the old test copy (other signature), opens the Internal
+   testing opt-in link on the phone (Testers tab → Copy link), installs from Google Play. Then: doors locked;
+   Full version → "I have a code" unlocks; clear the app's storage; Buy ฿199 with the test card unlocks;
+   uninstall + install → "I already bought it" restores.
+3. Fix anything the test finds (new build number each upload).
+4. Closed test: 12+ testers for 14 days (`docs/LAUNCH_CHECKLIST.md`), then apply for production.
+5. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
 
 ## Not checked yet
 
