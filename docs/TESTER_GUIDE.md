@@ -32,7 +32,9 @@ Gmail address you gave me.
    If Google Play says "Item not found", wait 10–30 minutes and open the link again.
 4. Open the app and try it. You can use the free part, or try the full version (see below).
 5. **Please keep the app on your phone for 14 days** and open it now and then.
-   Google needs 12 testers for 14 days before the app can go public. Do not uninstall it before then.
+   Google needs 12 testers for 14 days before the app can go public. Do not uninstall it before then,
+   and do not tap "Leave test program".
+   You do **not** need to test every day: join, keep the app, and open it a few times. That's all.
 
 **Trying the full version (free for testers):**
 
@@ -73,6 +75,8 @@ Thank you so much! 🙏
 4. เปิดแอปและลองใช้งาน จะใช้ส่วนฟรี หรือลองเวอร์ชันเต็มก็ได้ (ดูด้านล่าง)
 5. **กรุณาเก็บแอปไว้ในเครื่อง 14 วัน** และเปิดใช้บ้างเป็นครั้งคราว
    Google ต้องการผู้ทดสอบ 12 คน เป็นเวลา 14 วัน ก่อนแอปจะเปิดให้ทุกคนได้ กรุณาอย่าลบแอปก่อนครบ
+   และอย่ากด "Leave test program / ออกจากโปรแกรมทดสอบ"
+   **ไม่ต้อง**ทดสอบทุกวัน แค่เข้าร่วม เก็บแอปไว้ และเปิดใช้บ้างสักสองสามครั้ง ก็พอแล้ว
 
 **ลองเวอร์ชันเต็ม (ฟรีสำหรับผู้ทดสอบ):**
 
