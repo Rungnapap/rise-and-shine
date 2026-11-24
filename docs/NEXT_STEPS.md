@@ -40,16 +40,19 @@ labelled as AI-made); product **`full_version` active**, purchase option `buy` (
 
 The reviewer code is in `app/review_code.txt` (git-ignored).
 
+**Buy test on the Huawei passed (2026-11-24):** build 2 installed from the Internal testing link
+(Google Play); the free version showed the real price from Google ("Buy for SEK 75.00" on a Swedish
+account); a license-test purchase unlocked all doors; after clearing the app's storage the app found the
+purchase by itself on start (restore works). The "I have a code" link shows; the code itself is checked
+by tests only (this test account already owns the full version). To try the code on a phone: refund the
+test order in Play Console (Order management) or use another tester account.
+
 ## Next, in this order
 
 1. Check the 15% service fee terms were accepted (Payments profile).
-2. Buy test on the Huawei: owner uninstalls the old test copy (other signature), opens the Internal
-   testing opt-in link on the phone (Testers tab → Copy link), installs from Google Play. Then: doors locked;
-   Full version → "I have a code" unlocks; clear the app's storage; Buy ฿199 with the test card unlocks;
-   uninstall + install → "I already bought it" restores.
-3. Fix anything the test finds (new build number each upload).
-4. Closed test: 12+ testers for 14 days (`docs/LAUNCH_CHECKLIST.md`), then apply for production.
-5. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
+2. Closed test: 12+ testers for 14 days (`docs/LAUNCH_CHECKLIST.md`, message in
+   `docs/PLAY_CONSOLE_GUIDE.md`), then apply for production.
+3. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
 
 ## Not checked yet
 
