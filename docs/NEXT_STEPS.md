@@ -55,7 +55,12 @@ test order in Play Console (Order management) or use another tester account.
    countries, tester list "Friends", advertising ID declared "No"). When approved: Testers tab → Copy link
    → message in `docs/TESTER_GUIDE.md` (also tick "Friends" under License testing so test purchases are
    free). 12+ testers opted in for 14 days in a row, then apply for production.
-3. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
+3. **Thursday 2026-11-26 (owner's plan): iPhone test.** Ask first whether the owner has a Mac.
+   Options: A) Mac + cable, free Apple ID, Xcode install on the owner's iPhone; B) no Mac: Flutter web
+   build opened in iPhone Safari for a quick look (voice/buying may differ); C) no Mac, real app: cloud
+   Mac (e.g. Codemagic) + Apple Developer Program $99/year + TestFlight. Suggested: B first. Apple has no
+   12-testers rule; Kids category review is strict (grown-up lock before buying: already there).
+4. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
 
 ## Not checked yet
 
