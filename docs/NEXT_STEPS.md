@@ -49,9 +49,12 @@ test order in Play Console (Order management) or use another tester account.
 
 ## Next, in this order
 
-1. Check the 15% service fee terms were accepted (Payments profile).
-2. Closed test: 12+ testers for 14 days (`docs/LAUNCH_CHECKLIST.md`, message in
-   `docs/PLAY_CONSOLE_GUIDE.md`), then apply for production.
+1. Check the 15% service fee terms were accepted (Payments profile; no accept button yet on 2026-11-24,
+   look again; it must be done before the app is public).
+2. Closed test **sent to Google for review on 2026-11-24** (Closed testing - Alpha, build 2, all
+   countries, tester list "Friends", advertising ID declared "No"). When approved: Testers tab → Copy link
+   → message in `docs/TESTER_GUIDE.md` (also tick "Friends" under License testing so test purchases are
+   free). 12+ testers opted in for 14 days in a row, then apply for production.
 3. Later: store description with search words, launch plan, Thai version, Swedish version, iPad.
 
 ## Not checked yet
