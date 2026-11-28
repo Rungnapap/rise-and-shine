@@ -291,6 +291,11 @@ language at a time, **English version and English content first**, Thai later as
   mostly not recorded is said by the phone as a whole.
 - Checked on the owner's phone: the recording plays (media player log). Not listened to by Claude.
 
+## Milestone 16 — iPhone and iPad first (owner's decision 2026-11-28; plan, not started)
+
+Plan and steps: `docs/APPLE_PLAN.md`. Cloud Mac (Codemagic), Apple Developer Program $99/year,
+TestFlight on the owner's iPhone 13, then App Review. The Google closed test keeps running.
+
 ## After launch
 
 Yesterday/tomorrow (CAL-5), what to wear (WX-2), first/then (DAY-3), several children (RW-3),
