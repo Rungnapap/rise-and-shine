@@ -59,6 +59,9 @@ the owner's **iPhone 13**.
   Google Sites, copyright "2026 RPro IT". Still missing: screenshots (iPhone 6.9", iPad 13"), app privacy
   answers, age rating, Kids category, review contact + reviewer code, build.
   The second tax row ("U.S. Certificate of Foreign Status…") was filled in and sent the same day.
+- 2026-11-28 later: **bank account added and active** (shown as "Swedbank AB", bank currency SEK,
+  proceeds currency USD). Both agreements (Free Apps and Paid Apps) and both tax forms are **active**.
+  The Business page is complete; selling and the sandbox buy test can now work.
 
 ## Steps
 
