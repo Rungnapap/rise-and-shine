@@ -48,6 +48,13 @@ the owner's **iPhone 13**.
 - 2026-11-28: in-app purchase created: non-consumable, product ID `full_version`, reference name
   "Full version" (Apple ID 6840337772). Still missing: price, display name and description, review
   screenshot. The first non-consumable must be sent together with a new app version.
+- 2026-11-28 Business page: legal details confirmed; **Paid Apps agreement accepted** (waiting for bank
+  + tax); **W-8BEN active** (Sweden treaty, box 9); **EU trader status (DSA) submitted, in review**.
+  **Bank not added:** Apple's form finds Alems Sparbank 8434-3 (Swedbank group) but then says "Bank Key
+  is longer than 04 characters"; with 4 digits "Bank key doesn't exist". Owner to ask Apple Developer
+  Support (Membership and Account → Banking). Not needed for TestFlight; needed before payouts.
+  The second tax row ("U.S. Certificate of Foreign Status…", missing) is the same W-8BEN family:
+  check it again after a day; it may clear by itself.
 
 ## Steps
 
