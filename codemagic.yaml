@@ -22,7 +22,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: app.lem.riseAndShine
       vars:
-        APP_STORE_APPLE_ID: 0 # set to the app's Apple ID from App Store Connect (App Information)
+        APP_STORE_APPLE_ID: 6840337687 # LEM Rise & Shine Morning in App Store Connect
     scripts:
       - name: Signing
         script: xcode-project use-profiles

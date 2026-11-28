@@ -42,6 +42,9 @@ the owner's **iPhone 13**.
   worked. Waiting for Apple's confirmation e-mail.
 - 2026-11-28: Codemagic account made (personal, signed in with the owner's existing GitHub account);
   no repository connected yet. TestFlight installed on the iPhone 13.
+- 2026-11-28: Apple accepted the account. Bundle ID `app.lem.riseAndShine` registered; app
+  **LEM Rise & Shine Morning** created in App Store Connect (Apple ID 6840337687, SKU rise-and-shine-1).
+  Project pushed to the private GitHub repository Rungnapap/rise-and-shine.
 
 ## Steps
 
