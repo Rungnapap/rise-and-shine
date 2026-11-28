@@ -116,10 +116,11 @@ void main() {
     final stop = find.byKey(const ValueKey('stop-voice'));
     expect(stop, findsOneWidget);
     expect(tester.getSize(stop).height, greaterThanOrEqualTo(64));
+    final before = voice.stops; // opening a page also quiets the voice
     await tester.tap(stop);
     await tester.pump();
     await tester.pump();
-    expect(voice.stops, 1);
+    expect(voice.stops, before + 1);
     expect(find.byKey(const ValueKey('stop-voice')), findsNothing);
     // The page goes on, as when the sentence has ended.
     await tester.pump(const Duration(seconds: 2));

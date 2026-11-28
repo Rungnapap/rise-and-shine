@@ -23,6 +23,8 @@ class RiseApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const HomeScreen(),
+      // A new or closed page stops the previous page's voice.
+      navigatorObservers: [ref.watch(voiceRouteObserverProvider)],
       // The child's Stop button for the voice, on every screen while talking.
       // On big tablets everything is drawn bigger (BigScreenScale).
       builder: (context, child) =>

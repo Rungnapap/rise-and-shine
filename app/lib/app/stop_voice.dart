@@ -71,6 +71,32 @@ class StopVoiceLayer extends ConsumerWidget {
   }
 }
 
+/// Owner's iPhone test 2026-11-28: after leaving a Learning topic the old
+/// sentence went on talking over the next page. Opening or closing a page now
+/// stops the voice at once; the new page then says its own words. Dialogs (the
+/// grown-up sum, "I have a code") do not count, so a word said just before one
+/// opens is not cut off.
+class VoiceRouteObserver extends NavigatorObserver {
+  VoiceRouteObserver(this._speech);
+
+  final Speech Function() _speech;
+
+  void _quiet(Route<dynamic>? route) {
+    if (route is PageRoute) _speech().stop();
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _quiet(route);
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _quiet(route);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) => _quiet(newRoute);
+}
+
+final voiceRouteObserverProvider = Provider<VoiceRouteObserver>((ref) => VoiceRouteObserver(() => ref.read(speechProvider)));
+
 /// Stops the voice when the phone goes to standby or the child leaves the app,
 /// and lets it talk again when the app is back (owner 2026-11-28).
 class VoiceLifecycle extends ConsumerStatefulWidget {
