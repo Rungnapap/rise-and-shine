@@ -434,7 +434,8 @@ List<LearnCard> _sight(Level level) => switch (level) {
   Level.choose => [
     for (final (i, (b, a, pic, o, w)) in const [
       ('I', 'a cat.', 'cat', ['the', 'my', 'see'], 'see'),
-      ('I', 'the sun.', 'sun', ['can', 'the', 'my'], 'can'),
+      // Owner 2026-11-28: "I can the sun." was not correct English.
+      ('I', 'see the sun.', 'sun', ['can', 'the', 'my'], 'can'),
       ('', 'dog is big.', 'dog', ['Is', 'The', 'Go'], 'The'),
       ('I like', 'hat.', 'hat', ['is', 'go', 'my'], 'my'),
       ('We', 'to the bus.', 'bus', ['go', 'my', 'the'], 'go'),
