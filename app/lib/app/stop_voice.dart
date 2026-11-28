@@ -70,3 +70,36 @@ class StopVoiceLayer extends ConsumerWidget {
     );
   }
 }
+
+/// Stops the voice when the phone goes to standby or the child leaves the app,
+/// and lets it talk again when the app is back (owner 2026-11-28).
+class VoiceLifecycle extends ConsumerStatefulWidget {
+  const VoiceLifecycle({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<VoiceLifecycle> createState() => _VoiceLifecycleState();
+}
+
+class _VoiceLifecycleState extends ConsumerState<VoiceLifecycle> {
+  late final AppLifecycleListener _listener;
+
+  @override
+  void initState() {
+    super.initState();
+    _listener = AppLifecycleListener(
+      onHide: () => ref.read(speechProvider).leave(),
+      onShow: () => ref.read(speechProvider).back(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _listener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

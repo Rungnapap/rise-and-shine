@@ -142,9 +142,26 @@ class Speech {
   /// True while the app is talking (the Stop button shows).
   final speaking = ValueNotifier<bool>(false);
 
+  /// The phone went to standby or the child left the app (owner 2026-11-28):
+  /// quiet at once, and anything new waits until [back].
+  Completer<void>? _away;
+
+  bool get away => _away != null;
+
+  void leave() {
+    _away ??= Completer<void>();
+    stop();
+  }
+
+  void back() {
+    _away?.complete();
+    _away = null;
+  }
+
   Future<void> say(String text, String languageCode, {Voice voice = const Voice(1.45, 0.45)}) {
-    final f = _speaker
-        .say(spoken(text, languageCode), languageCode, voice: gentleVoice(voice, languageCode))
+    final waitForBack = _away?.future ?? Future<void>.value();
+    final f = waitForBack
+        .then((_) => _speaker.say(spoken(text, languageCode), languageCode, voice: gentleVoice(voice, languageCode)))
         .catchError((Object _) {});
     _last = f;
     speaking.value = true;

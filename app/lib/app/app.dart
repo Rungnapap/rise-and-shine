@@ -26,7 +26,7 @@ class RiseApp extends ConsumerWidget {
       // The child's Stop button for the voice, on every screen while talking.
       // On big tablets everything is drawn bigger (BigScreenScale).
       builder: (context, child) =>
-          BigScreenScale(child: StopVoiceLayer(child: child ?? const SizedBox.shrink())),
+          VoiceLifecycle(child: BigScreenScale(child: StopVoiceLayer(child: child ?? const SizedBox.shrink()))),
     );
   }
 }
