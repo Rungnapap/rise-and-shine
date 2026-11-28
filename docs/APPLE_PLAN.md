@@ -53,8 +53,7 @@ the owner's **iPhone 13**.
   **Bank not added:** Apple's form finds Alems Sparbank 8434-3 (Swedbank group) but then says "Bank Key
   is longer than 04 characters"; with 4 digits "Bank key doesn't exist". Owner to ask Apple Developer
   Support (Membership and Account → Banking). Not needed for TestFlight; needed before payouts.
-  The second tax row ("U.S. Certificate of Foreign Status…", missing) is the same W-8BEN family:
-  check it again after a day; it may clear by itself.
+  The second tax row ("U.S. Certificate of Foreign Status…") was filled in and sent the same day.
 
 ## Steps
 
