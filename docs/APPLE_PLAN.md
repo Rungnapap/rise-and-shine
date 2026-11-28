@@ -71,6 +71,10 @@ the owner's **iPhone 13**.
   external-review step failed (missing beta test info), so `submit_to_testflight` is now false.
   Apple warning ITMS-90725: from April 2027 builds need the iOS 27 SDK (`xcode: latest` covers it).
   Internal group "Me" made with the owner as tester (invited); build 1 in the group.
+- 2026-11-28: build 1 had **no sound at all** on the iPhone 13 (the "ambient" audio type is muted by
+  the silent switch). Fixed with "playback" + mixWithOthers (commit f10b223); **build 2: sound works**
+  on the owner's iPhone 13. No **Buy** button yet: the in-app purchase still needs price, name and
+  description, review screenshot and availability before Apple returns it, even in TestFlight.
 
 ## Steps
 
