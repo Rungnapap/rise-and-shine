@@ -55,6 +55,9 @@ test order in Play Console (Order management) or use another tester account.
    countries, tester list "Friends", advertising ID declared "No"). When approved: Testers tab → Copy link
    → message in `docs/TESTER_GUIDE.md` (also tick "Friends" under License testing so test purchases are
    free). 12+ testers opted in for 14 days in a row, then apply for production.
+2b. **Build 3 (1.0.0+3) is ready** in `store-upload/rise-and-shine-1.0.0-build3.aab` (2026-11-28): the
+   voice stops when the phone goes to standby; iPhone icons. Not uploaded: upload to Closed testing after
+   Google has approved build 2. Owner sells on Apple first; Google later (`docs/APPLE_PLAN.md`).
 3. **Thursday 2026-11-26 (owner's plan): iPhone test.** Ask first whether the owner has a Mac.
    Options: A) Mac + cable, free Apple ID, Xcode install on the owner's iPhone; B) no Mac: Flutter web
    build opened in iPhone Safari for a quick look (voice/buying may differ); C) no Mac, real app: cloud
