@@ -53,6 +53,11 @@ the owner's **iPhone 13**.
   **Bank not added:** Apple's form finds Alems Sparbank 8434-3 (Swedbank group) but then says "Bank Key
   is longer than 04 characters"; with 4 digits "Bank key doesn't exist". Owner to ask Apple Developer
   Support (Membership and Account → Banking). Not needed for TestFlight; needed before payouts.
+- 2026-11-28: App Store page text for version 1.0 filled in and saved (not sent for review): promotional
+  text, description (from docs/STORE_LISTING.md, free part updated), keywords "morning routine,visual
+  schedule,calendar,special education,autism,circle time,kids,preschool", support URL = the privacy page on
+  Google Sites, copyright "2026 RPro IT". Still missing: screenshots (iPhone 6.9", iPad 13"), app privacy
+  answers, age rating, Kids category, review contact + reviewer code, build.
   The second tax row ("U.S. Certificate of Foreign Status…") was filled in and sent the same day.
 
 ## Steps
