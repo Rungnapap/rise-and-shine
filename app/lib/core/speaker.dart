@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -86,6 +87,15 @@ class TtsSpeaker extends Speaker {
         _voice = voice;
       }
       if (!_awaitSet) {
+        if (defaultTargetPlatform == TargetPlatform.iOS) {
+          // Heard even with the silent switch on, together with the app's sounds.
+          await _tts.setSharedInstance(true);
+          await _tts.setIosAudioCategory(
+            IosTextToSpeechAudioCategory.playback,
+            [IosTextToSpeechAudioCategoryOptions.mixWithOthers],
+            IosTextToSpeechAudioMode.defaultMode,
+          );
+        }
         // speak() now waits until the sentence has been said.
         await _tts.awaitSpeakCompletion(true);
         _awaitSet = true;

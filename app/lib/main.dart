@@ -1,3 +1,5 @@
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -21,6 +23,12 @@ Future<void> main() async {
   await initializeDateFormatting();
   final prefs = await SharedPreferences.getInstance();
   await seedDemo(prefs);
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+    // The recorded voice and the sounds are heard even with the silent switch on.
+    try {
+      await AudioPlayer.global.setAudioContext(AudioContext(iOS: iosAudio));
+    } catch (_) {}
+  }
   runApp(
     ProviderScope(
       overrides: [

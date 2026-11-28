@@ -20,6 +20,15 @@ abstract class SoundPlayer {
   Future<void> play(Sfx sfx);
 }
 
+/// iPhone/iPad (2026-11-28, first TestFlight test): "playback" so the voice and
+/// sounds are heard even when the phone's silent switch is on (like an audiobook
+/// app). "ambient" was muted by the switch: the owner heard nothing at all.
+/// mixWithOthers lets the voice and a chime play at the same time.
+final iosAudio = AudioContextIOS(
+  category: AVAudioSessionCategory.playback,
+  options: const {AVAudioSessionOptions.mixWithOthers},
+);
+
 /// Plays the sounds without taking the speaker away from the voice, so the
 /// tablet can talk and chime at the same time.
 class AudioSoundPlayer implements SoundPlayer {
@@ -28,7 +37,7 @@ class AudioSoundPlayer implements SoundPlayer {
       p.setAudioContext(
         AudioContext(
           android: const AudioContextAndroid(audioFocus: AndroidAudioFocus.none),
-          iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+          iOS: iosAudio,
         ),
       );
       p.setReleaseMode(ReleaseMode.stop);
