@@ -27,7 +27,7 @@ enum BuyResult {
 
 /// Buying the full version once (PAY-2) through the app store.
 abstract class PurchaseStore {
-  /// The price as the store shows it ("฿199"), or null when buying is not
+  /// The price as the store shows it ("฿149"), or null when buying is not
   /// available (no store connection, or not set up yet).
   Future<String?> price();
 
@@ -57,7 +57,7 @@ class UnavailableStore extends PurchaseStore {
 ///   flutter run --dart-define=FAKE_STORE=true
 class FakeStore extends PurchaseStore {
   @override
-  Future<String?> price() async => '฿199';
+  Future<String?> price() async => '฿149';
 
   @override
   Future<BuyResult> buy() async => BuyResult.owned;

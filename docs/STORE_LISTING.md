@@ -88,7 +88,7 @@ LEM Rise & Shine Morning เปลี่ยนแฟ้มกิจวัตร�
 - Free or paid: **Free** (with an in-app product)
 - Target audience (Play Console): ages **5 and under** and **6–8**
 - Contains ads: **No**
-- In-app product: ID `full_version`, one-time, ฿199 (owner's choice 2026-11-23; let Google fill the other countries,
+- In-app product: ID `full_version`, one-time, launch price ฿149 / 49 kr (owner's choice 2026-11-28, later ฿199; let Google fill the other countries,
   for example about US$3.99 / €3.99 / £3.49; check them in Play Console)
 - Contact e-mail: [your support e-mail]
 - Privacy policy URL: [the web address of `docs/store/privacy.html` once it is online]

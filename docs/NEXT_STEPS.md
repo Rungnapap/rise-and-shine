@@ -36,7 +36,7 @@ account group made for the 15% fee; privacy page online
 + 6-8 with Teacher Approved, data safety "no data" + Families badge, trader yes, Education, store listing
 with icon, feature graphic, 8 phone + 9 tablet screenshots, YouTube video; icon and feature graphic
 labelled as AI-made); product **`full_version` active**, purchase option `buy` (backwards compatible),
-฿199 base price, 174 countries.
+฿199 base price, 174 countries (owner chose a ฿149 / 49 kr launch price on 2026-11-28: change it in Play Console).
 
 The reviewer code is in `app/review_code.txt` (git-ignored).
 
