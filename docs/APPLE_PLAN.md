@@ -45,6 +45,9 @@ the owner's **iPhone 13**.
 - 2026-11-28: Apple accepted the account. Bundle ID `app.lem.riseAndShine` registered; app
   **LEM Rise & Shine Morning** created in App Store Connect (Apple ID 6840337687, SKU rise-and-shine-1).
   Project pushed to the private GitHub repository Rungnapap/rise-and-shine.
+- 2026-11-28: in-app purchase created: non-consumable, product ID `full_version`, reference name
+  "Full version" (Apple ID 6840337772). Still missing: price, display name and description, review
+  screenshot. The first non-consumable must be sent together with a new app version.
 
 ## Steps
 
