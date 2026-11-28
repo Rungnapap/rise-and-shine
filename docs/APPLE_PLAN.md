@@ -35,6 +35,12 @@ the owner's **iPhone 13**.
   use the iPhone's own English voice.
 - The web test on the owner's iPhone 13 (2026-11-28): screens and the Heart voice work.
 
+## Status
+
+- 2026-11-28: the owner enrolled on the **web** as **Individual / Sole Proprietor** and **paid**. The
+  iPhone app's ID scan did not accept the owner's Thai document for a Swedish account; the web enrollment
+  worked. Waiting for Apple's confirmation e-mail.
+
 ## Steps
 
 ### A. The owner (with Claude's help on each screen)
