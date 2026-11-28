@@ -1,0 +1,45 @@
+# Codemagic: builds the iPhone/iPad app on a cloud Mac and sends it to TestFlight
+# (Milestone 16, docs/APPLE_PLAN.md). No secrets in this file:
+# - "Rise and Shine ASC" is the App Store Connect API key, added in Codemagic under
+#   Team settings → Integrations → Developer Portal (the owner keeps the key file).
+# - REVIEW_CODE_SHA256 is in the Codemagic environment group "rise_shine" (secure):
+#   the SHA-256 of the reviewer code in app/review_code.txt (same as tool/build_store.ps1).
+workflows:
+  ios-testflight:
+    name: iPhone and iPad → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: app
+    integrations:
+      app_store_connect: Rise and Shine ASC
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - rise_shine
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.lem.riseAndShine
+      vars:
+        APP_STORE_APPLE_ID: 0 # set to the app's Apple ID from App Store Connect (App Information)
+    scripts:
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Packages
+        script: flutter pub get
+      - name: Tests
+        script: flutter test
+      - name: Build
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          flutter build ipa --release \
+            --build-number=$((LATEST + 1)) \
+            --dart-define=REVIEW_CODE_SHA256=$REVIEW_CODE_SHA256 \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
