@@ -75,6 +75,12 @@ the owner's **iPhone 13**.
   the silent switch). Fixed with "playback" + mixWithOthers (commit f10b223); **build 2: sound works**
   on the owner's iPhone 13. No **Buy** button yet: the in-app purchase still needs price, name and
   description, review screenshot and availability before Apple returns it, even in TestFlight.
+- 2026-11-28: **in-app purchase completed** (not sent for review): available in all 175 countries; base
+  price Thailand **฿149.00** (Sweden 49 kr, US $3.99, euro €3.99); English display name "Full version",
+  description "Unlocks all levels, stories and learning activities"; review screenshot 1290 x 2796 of the
+  buy screen (made by `app/tool/unlock_preview_test.dart`) and a review note. Status "Prepare for
+  Submission"; it goes to review together with app version 1.0. Family Sharing left off.
+  Buying in TestFlight is free (Apple's test environment with the owner's own Apple ID).
 
 ## Steps
 
