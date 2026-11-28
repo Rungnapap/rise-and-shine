@@ -40,6 +40,8 @@ the owner's **iPhone 13**.
 - 2026-11-28: the owner enrolled on the **web** as **Individual / Sole Proprietor** and **paid**. The
   iPhone app's ID scan did not accept the owner's Thai document for a Swedish account; the web enrollment
   worked. Waiting for Apple's confirmation e-mail.
+- 2026-11-28: Codemagic account made (personal, signed in with the owner's existing GitHub account);
+  no repository connected yet. TestFlight installed on the iPhone 13.
 
 ## Steps
 
