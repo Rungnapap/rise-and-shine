@@ -116,7 +116,8 @@ class HeartSpeaker extends Speaker {
   HeartSpeaker(this._phone);
 
   final Speaker _phone;
-  final _player = AudioPlayer();
+  // ReleaseMode.stop keeps the player ready for the next sentence (iPhone).
+  final _player = AudioPlayer()..setReleaseMode(ReleaseMode.stop);
   Map<String, String>? _index;
   int _gen = 0;
 
@@ -157,17 +158,39 @@ class HeartSpeaker extends Speaker {
   Future<void> _play(String file) async {
     final done = Completer<void>();
     _playing = done;
-    final sub = _player.onPlayerComplete.listen((_) {
+    void finished() {
       if (!done.isCompleted) done.complete();
+    }
+
+    final sub = _player.onPlayerComplete.listen((_) => finished());
+    final state = _player.onPlayerStateChanged.listen((s) {
+      if (s == PlayerState.completed) finished();
     });
     try {
       await _player.play(AssetSource('voice/heart/$file'));
-      await done.future.timeout(const Duration(seconds: 30));
+      // Owner's iPhone test 2026-11-28: a story stopped after its title. Do not
+      // rely only on the "finished" signal: go on when the recording's length
+      // has passed.
+      final length = await _length();
+      await done.future.timeout(length == null ? const Duration(seconds: 30) : length + const Duration(milliseconds: 300));
     } catch (_) {
-      // A missing or broken file: go on.
+      // A missing or broken file, or no "finished" signal: go on.
     } finally {
       await sub.cancel();
+      await state.cancel();
     }
+  }
+
+  /// The recording's length, once the player knows it (null if it never does).
+  Future<Duration?> _length() async {
+    for (var i = 0; i < 20; i++) {
+      try {
+        final d = await _player.getDuration();
+        if (d != null && d > Duration.zero) return d;
+      } catch (_) {}
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    return null;
   }
 
   @override
