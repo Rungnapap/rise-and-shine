@@ -167,10 +167,15 @@ class HeartSpeaker extends Speaker {
       if (s == PlayerState.completed) finished();
     });
     try {
-      await _player.play(AssetSource('voice/heart/$file'));
-      // Owner's iPhone test 2026-11-28: a story stopped after its title. Do not
-      // rely only on the "finished" signal: go on when the recording's length
-      // has passed.
+      // Owner's iPhone test 2026-11-28: stories stopped after the title and the
+      // morning did not go on after "Saturday" (not even after a long wait).
+      // Never wait for the player without a time limit: not for "started", and
+      // not only for "finished". Go on when the recording's length has passed.
+      try {
+        await _player.play(AssetSource('voice/heart/$file')).timeout(const Duration(seconds: 3));
+      } on TimeoutException {
+        // It may still be playing: the length below decides.
+      }
       final length = await _length();
       await done.future.timeout(length == null ? const Duration(seconds: 30) : length + const Duration(milliseconds: 300));
     } catch (_) {
