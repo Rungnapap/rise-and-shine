@@ -81,6 +81,11 @@ the owner's **iPhone 13**.
   buy screen (made by `app/tool/unlock_preview_test.dart`) and a review note. Status "Prepare for
   Submission"; it goes to review together with app version 1.0. Family Sharing left off.
   Buying in TestFlight is free (Apple's test environment with the owner's own Apple ID).
+- 2026-11-28/29: owner's iPhone test of build 2 found: the morning did not go on after "Saturday" and
+  stories stopped after the title (the iPhone player's "started"/"finished" signals: now never waited
+  for without a time limit), the old voice went on after leaving a page (now stopped on every page
+  change), and the card "I can the sun." (now "I can see the sun."). **Build 3 (commit 9d75e5b): owner
+  tested, looks OK.**
 
 ## Steps
 
