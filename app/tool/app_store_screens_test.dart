@@ -1,5 +1,5 @@
 ﻿// App Store pictures drawn from the real app with its real font (Milestone 16):
-// iPhone 6.9" (1290 x 2796, portrait) and iPad 13" (2752 x 2064, landscape).
+// iPhone 6.3" (1206 x 2622, portrait; Apple scales it for the other iPhones) and iPad 13" (2752 x 2064, landscape).
 //   flutter test tool/app_store_screens_test.dart
 // Writes docs/store/screens/iphone-en/*.png and docs/store/screens/ipad-en/*.png.
 import 'dart:convert';
@@ -125,15 +125,38 @@ Future<void> _home(WidgetTester tester) async {
   await _settle(tester);
 }
 
+/// Where the pale word starts and its font size, as the app's _WritePainter draws it.
+(Offset, double) _guide(String text, Size size) {
+  var fontSize = size.height * 0.6;
+  late TextPainter tp;
+  for (var k = 0; k < 8; k++) {
+    tp = TextPainter(
+      text: TextSpan(text: text, style: TextStyle(fontFamily: 'Playpen Sans', fontSize: fontSize, fontWeight: FontWeight.w600)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    if (tp.width <= size.width * 0.92) break;
+    fontSize *= 0.8;
+  }
+  return (Offset((size.width - tp.width) / 2, (size.height - tp.height) / 2), fontSize);
+}
+
 /// The child has traced half of the day's name, as in the middle of writing.
 Future<void> _traceHalf(WidgetTester tester, String text) async {
   // The day is written over its pale guide (key 'write', Level 3).
   final area = find.byKey(const ValueKey('write'));
-  final origin = tester.getTopLeft(area);
-  // "Mon" written by a child's finger over the pale "Monday" (positions measured
-  // on the iPhone picture, scaled to the box so the iPad matches too).
-  final box = tester.getSize(area);
-  Offset at(double x, double y) => Offset(x / 386 * box.width, y / 276 * box.height);
+  // "Mon" written by a child's finger over the pale "Monday". The pale word is
+  // laid out like the app's _WritePainter (stages_about.dart); the stroke
+  // positions were measured in a 386 x 276 box. On big screens the whole page
+  // is drawn bigger (BigScreenScale), so the box's own size and its size on
+  // the screen differ: points are made in the box, then scaled to the screen.
+  final box = (tester.renderObject(area) as RenderBox).size;
+  final onScreen = tester.getRect(area);
+  final zoom = onScreen.width / box.width;
+  final ref = _guide(text, const Size(386, 276));
+  final now = _guide(text, box);
+  final k = now.$2 / ref.$2;
+  final origin = onScreen.topLeft;
+  Offset at(double x, double y) => (now.$1 + (Offset(x, y) - ref.$1) * k) * zoom;
   final circle = [
     for (var a = 0.0; a <= 6.5; a += 0.35) at(129 + 21 * math.cos(a - 1.6), 147 + 24 * math.sin(a - 1.6)),
   ];
@@ -157,7 +180,7 @@ Future<void> _traceHalf(WidgetTester tester, String text) async {
 
 void main() {
   for (final (folder, logical, ratio) in const [
-    ('iphone-en', Size(430, 932), 3.0),
+    ('iphone-en', Size(402, 874), 3.0),
     ('ipad-en', Size(1376, 1032), 2.0),
   ]) {
     testWidgets('App Store pictures $folder', (tester) async {
