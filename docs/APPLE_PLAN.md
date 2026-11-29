@@ -86,6 +86,9 @@ the owner's **iPhone 13**.
   for without a time limit), the old voice went on after leaving a page (now stopped on every page
   change), and the card "I can the sun." (now "I can see the sun."). **Build 3 (commit 9d75e5b): owner
   tested, looks OK.**
+- 2026-11-29: **App Store pictures uploaded** to version 1.0: 8 for iPhone 6.3" (1206 x 2622) and 8 for
+  iPad 13" (2752 x 2064), drawn from the app by `app/tool/app_store_screens_test.dart` (whose turn with
+  three children, menu, writing by hand, My day, Learning, Stories, level settings, options).
 
 ## Steps
 
