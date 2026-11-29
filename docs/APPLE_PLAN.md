@@ -95,8 +95,10 @@ the owner's **iPhone 13**.
   attached to version 1.0 (release: automatically after approval, Apple's default).
   **Content Rights** answered by the owner: Yes, third-party content with the necessary rights (Playpen
   Sans font, OFL; Kokoro "af_heart" voice, Apache 2.0; the pictures and texts come from the owner's own
-  PDFs, no bought clipart). **Still for the owner:** App Review contact (name, phone, e-mail); the Buy
-  test on the iPhone; then "Add for Review" on the in-app purchase and on version 1.0, and submit.
+  PDFs, no bought clipart). App Review contact filled in by the owner.
+- 2026-11-29: **Buy test passed on the iPhone 13** (TestFlight, Apple's test environment): bought once;
+  after deleting and reinstalling, the full version came back by itself (restore on start).
+  Next: "Add for Review" on the in-app purchase and on version 1.0, then submit (owner presses).
 
 ## Steps
 
