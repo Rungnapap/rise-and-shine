@@ -103,6 +103,10 @@ the owner's **iPhone 13**.
   by the owner (no personal services); **mainland China removed** from the app's availability (174
   countries; China needs a safety assessment, an AI-content declaration and an ICP licence; can be added
   back later). The in-app purchase is in the draft submission.
+- **2026-11-29 14:22: SUBMITTED for App Review** by the owner: iOS app 1.0 (build 1.0.0 (3)) + in-app
+  purchase "Full version". Apple: review up to 48 hours, e-mail when done; release automatically after
+  approval. **Still to do:** join the App Store Small Business Program (15% instead of 30%);
+  optional App Store header picture; mainland China later if wanted.
 
 ## Steps
 
