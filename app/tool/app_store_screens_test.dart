@@ -21,6 +21,7 @@ import 'package:rise_and_shine/core/speaker.dart';
 import 'package:rise_and_shine/core/storage.dart';
 import 'package:rise_and_shine/features/calendar/domain/calendar_steps.dart';
 import 'package:rise_and_shine/features/grownup/lock.dart';
+import 'package:rise_and_shine/features/learning/domain/learn_cards.dart' show Topic;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/helpers.dart' show RecordingSpeaker, monday;
@@ -46,13 +47,28 @@ Future<void> _start(WidgetTester tester, Size logical, double ratio) async {
   BigScreenScale.enabled = logical.shortestSide >= 600;
   addTearDown(() => BigScreenScale.enabled = true);
   // ignore: invalid_use_of_visible_for_testing_member
+  String settings(Level level) => jsonEncode({
+        'parts': ['day', 'date', 'month', 'year', 'weather', 'feeling', 'myDay'],
+        'partsKnown': [for (final p in MorningPart.values) p.name],
+        'levels': {for (final p in CalendarPart.values) p.name: level.name},
+        'aboutLevel': level.name,
+        'weatherLevel': level.name,
+        'learnLevels': {for (final t in Topic.values) t.name: level.name},
+      });
+  // Three children, each at their own level (the pictures follow Leo, Level 3).
   SharedPreferences.setMockInitialValues({
     'full': true,
-    'settings': jsonEncode({
-      'parts': ['day', 'date', 'month', 'year', 'weather', 'feeling', 'myDay'],
-      'partsKnown': [for (final p in MorningPart.values) p.name],
-      'levels': {CalendarPart.day.name: Level.trace.name},
-    }),
+    'children': jsonEncode([
+      {'id': 'c1', 'animal': 'bunny', 'color': 0},
+      {'id': 'c2', 'animal': 'owl', 'color': 1},
+      {'id': 'c3', 'animal': 'cat', 'color': 2},
+    ]),
+    'about': jsonEncode({'name': 'Mia'}),
+    'about@c2': jsonEncode({'name': 'Leo'}),
+    'about@c3': jsonEncode({'name': 'Noa'}),
+    'settings': settings(Level.match),
+    'settings@c2': settings(Level.trace),
+    'settings@c3': settings(Level.choose),
   });
   final prefs = await SharedPreferences.getInstance();
   tester.platformDispatcher.localesTestValue = const [Locale('en')];
@@ -115,6 +131,14 @@ Future<void> _save(WidgetTester tester, String folder, String name, double ratio
     final dir = Directory('../docs/store/screens/$folder')..createSync(recursive: true);
     await File('${dir.path}/$name.png').writeAsBytes(png!.buffer.asUint8List());
   });
+}
+
+/// Scrolls the list so [f] is near the top of the screen.
+Future<void> _top(WidgetTester tester, Finder f) async {
+  await tester.scrollUntilVisible(f.first, 200, scrollable: find.byType(Scrollable).last);
+  await tester.pump();
+  await Scrollable.ensureVisible(tester.element(f.first), alignment: 0.12);
+  await _settle(tester);
 }
 
 /// Back to the main menu, from the morning (home button) or any other page.
@@ -188,25 +212,40 @@ void main() {
       await _start(tester, logical, ratio);
       Future<void> shot(String name) => _save(tester, folder, name, ratio);
 
-      await shot('1-menu');
+      await shot('1-whose-turn');
+
+      await _tap(tester, find.byKey(const ValueKey('child-c2')));
+      await shot('2-menu');
 
       await _tap(tester, find.byKey(const ValueKey('door-morning')));
       await _traceHalf(tester, 'Monday');
-      await shot('2-write-by-hand');
+      await shot('3-write-by-hand');
 
       await _home(tester);
       await _tap(tester, find.byKey(const ValueKey('door-myDay')));
-      await shot('3-my-day');
+      await shot('4-my-day');
 
       await _home(tester);
       await _tap(tester, find.byKey(const ValueKey('door-learning')));
       final go = find.byKey(const ValueKey('fe-go'));
       if (go.evaluate().isNotEmpty) await _tap(tester, go);
-      await shot('4-learning');
+      await shot('5-learning');
 
       await _home(tester);
       await _tap(tester, find.byKey(const ValueKey('door-stories')));
-      await shot('5-stories');
+      await shot('6-stories');
+
+      // The grown-up area (hold 3 seconds, answer 3 + 4): each child's level, then the options.
+      await _home(tester);
+      final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('grown-up'))));
+      await tester.pump(const Duration(milliseconds: 3100));
+      await hold.up();
+      await _settle(tester);
+      await _tap(tester, find.byKey(const ValueKey('sum-7')));
+      await _top(tester, find.text('Level 1: Match'));
+      await shot('7-levels');
+      await _top(tester, find.text('Read words aloud'));
+      await shot('8-options');
     });
   }
 }
