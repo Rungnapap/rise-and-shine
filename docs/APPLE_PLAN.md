@@ -99,6 +99,10 @@ the owner's **iPhone 13**.
 - 2026-11-29: **Buy test passed on the iPhone 13** (TestFlight, Apple's test environment): bought once;
   after deleting and reinstalling, the full version came back by itself (restore on start).
   Next: "Add for Review" on the in-app purchase and on version 1.0, then submit (owner presses).
+- 2026-11-29: blockers fixed before submitting: Content Rights saved; **app price Free**; DAC7 answered
+  by the owner (no personal services); **mainland China removed** from the app's availability (174
+  countries; China needs a safety assessment, an AI-content declaration and an ICP licence; can be added
+  back later). The in-app purchase is in the draft submission.
 
 ## Steps
 
