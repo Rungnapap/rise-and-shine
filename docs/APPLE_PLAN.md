@@ -89,6 +89,13 @@ the owner's **iPhone 13**.
 - 2026-11-29: **App Store pictures uploaded** to version 1.0: 8 for iPhone 6.3" (1206 x 2622) and 8 for
   iPad 13" (2752 x 2064), drawn from the app by `app/tool/app_store_screens_test.dart` (whose turn with
   three children, menu, writing by hand, My day, Learning, Stories, level settings, options).
+- 2026-11-29 (owner's OK): privacy policy URL set and **Data Not Collected** published; category
+  **Education**; age rating questions all None/No → **4+**, **Made for Kids, 5 and under** (Apple: cannot be
+  removed after approval); App Review notes with the reviewer code, sign-in not required; **build 3**
+  attached to version 1.0 (release: automatically after approval, Apple's default).
+  **Still for the owner:** App Review contact (name, phone, e-mail); Content Rights question (third-party
+  content: Playpen Sans font, OFL; Kokoro "af_heart" voice, Apache 2.0); the Buy test on the iPhone;
+  then "Add for Review" on the in-app purchase and on version 1.0, and submit.
 
 ## Steps
 
