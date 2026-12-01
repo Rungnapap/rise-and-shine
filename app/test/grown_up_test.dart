@@ -30,11 +30,36 @@ void main() {
 
     testWidgets('a 3-second hold asks a sum; only the right answer opens the settings', (tester) async {
       await startApp(tester);
-      await openGrownUps(tester, answer: 8);
+      await openGrownUps(tester, answer: 13);
       expect(find.text('Grown-up settings'), findsNothing, reason: 'wrong answer');
       await openGrownUps(tester);
       expect(find.text('Grown-up settings'), findsOneWidget);
-      expect(find.text('What is 3 + 4?'), findsNothing);
+      expect(find.text('What is three times four?'), findsNothing);
+    });
+
+    testWidgets('Apple 1.3: the answer is typed (no answers to pick), numbers are words, Thai too', (tester) async {
+      await startApp(tester, lang: 'th', thai: true);
+      final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('grown-up'))));
+      await tester.pump(const Duration(milliseconds: 3100));
+      await hold.up();
+      await tester.pumpAndSettle();
+      expect(find.text('สาม คูณ สี่ เท่ากับเท่าไร'), findsOneWidget);
+      expect(find.byKey(const ValueKey('lock-answer')), findsOneWidget);
+      expect(find.text('12'), findsNothing, reason: 'the answer is never shown as a choice');
+      await answerLock(tester, 12);
+      expect(find.text('สำหรับผู้ใหญ่เท่านั้น'), findsNothing);
+    });
+
+    testWidgets('only digits can be typed; an empty answer keeps the door shut', (tester) async {
+      await startApp(tester);
+      final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('grown-up'))));
+      await tester.pump(const Duration(milliseconds: 3100));
+      await hold.up();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('lock-answer')), 'ab');
+      await tester.pumpAndSettle();
+      await tapVisible(tester, find.byKey(const ValueKey('lock-ok')));
+      expect(find.text('Grown-up settings'), findsNothing);
     });
   });
 

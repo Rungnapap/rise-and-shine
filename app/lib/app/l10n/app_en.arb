@@ -92,8 +92,11 @@
   "back": "Back",
 
   "lockTitle": "Grown-ups only",
-  "lockQuestion": "What is {a} + {b}?",
-  "@lockQuestion": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
+  "lockQuestion": "What is {a} times {b}?",
+  "@lockQuestion": {"placeholders": {"a": {"type": "String"}, "b": {"type": "String"}}},
+  "lockNumbers": "zero,one,two,three,four,five,six,seven,eight,nine",
+  "lockAnswerLabel": "Type the answer",
+  "lockOk": "OK",
   "lockedHint": "In the full version",
   "levelsEach": "A level for each part",
   "partsTitle": "Parts of the morning",

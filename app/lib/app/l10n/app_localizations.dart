@@ -539,8 +539,26 @@ abstract class AppLocalizations {
   /// No description provided for @lockQuestion.
   ///
   /// In en, this message translates to:
-  /// **'What is {a} + {b}?'**
-  String lockQuestion(int a, int b);
+  /// **'What is {a} times {b}?'**
+  String lockQuestion(String a, String b);
+
+  /// No description provided for @lockNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'zero,one,two,three,four,five,six,seven,eight,nine'**
+  String get lockNumbers;
+
+  /// No description provided for @lockAnswerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the answer'**
+  String get lockAnswerLabel;
+
+  /// No description provided for @lockOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get lockOk;
 
   /// No description provided for @lockedHint.
   ///

@@ -250,8 +250,8 @@ void main() {
       await tapVisible(tester, find.byKey(const ValueKey('topic-letters')));
       // A locked topic: "Ask a grown-up", then the grown-up sum (a wrong answer closes it).
       expect(app.speaker.said.last.$1, 'Ask a grown-up');
-      expect(find.text('What is 3 + 4?'), findsOneWidget);
-      await tapVisible(tester, find.byKey(const ValueKey('sum-6')));
+      expect(find.text('What is three times four?'), findsOneWidget);
+      await answerLock(tester, 11);
       expect(find.byKey(const ValueKey('learn-listen')), findsNothing, reason: 'no cards opened');
       await tapVisible(tester, find.byKey(const ValueKey('topic-counting')));
       expect(find.text('Find the same number of dots.'), findsOneWidget, reason: 'Level 1 in the free version');

@@ -2,44 +2,100 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/l10n/app_localizations.dart';
 import '../../app/tokens.dart';
 
-/// The sum a grown-up answers to get in (ST-1). Random each time; tests fix it.
+/// The two numbers a grown-up multiplies to get in (ST-1, Apple Guideline 1.3).
+/// Random each time (3 to 9 each, so the answer is 9 to 81); tests fix them.
 final lockSumProvider = Provider<(int, int) Function()>((ref) {
   final random = Random();
-  return () => (2 + random.nextInt(7), 2 + random.nextInt(7));
+  return () => (3 + random.nextInt(7), 3 + random.nextInt(7));
 });
 
-/// Asks a simple sum. Returns true when the grown-up answers it.
+/// Asks "What is seven times six?" (numbers written as words). The grown-up
+/// types the answer on a number pad; there are no answers to pick from, so a
+/// child cannot guess their way in. Returns true for the right answer; a
+/// wrong answer closes it, and the next try gets a new question.
 /// (The 3-second hold before it is on the button that opens this.)
 Future<bool> askGrownUpSum(BuildContext context, WidgetRef ref) async {
   final (a, b) = ref.read(lockSumProvider)();
-  final answer = a + b;
-  // The right answer is always one of three, never in the same place.
-  final choices = [answer - 1, answer, answer + 1]..shuffle(Random(a * 31 + b));
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (context) {
-      final t = AppLocalizations.of(context)!;
-      return AlertDialog(
-        title: Text(t.lockTitle),
-        content: Text(t.lockQuestion(a, b), style: const TextStyle(fontSize: 22)),
-        actions: [
-          for (final c in choices)
-            TextButton(
-              key: ValueKey('sum-$c'),
-              style: TextButton.styleFrom(minimumSize: const Size(64, 48)),
-              onPressed: () => Navigator.of(context).pop(c == answer),
-              child: Text('$c', style: const TextStyle(fontSize: 22)),
-            ),
-        ],
-      );
-    },
-  );
+  final ok = await showDialog<bool>(context: context, builder: (_) => _LockDialog(a: a, b: b));
   return ok ?? false;
+}
+
+/// A number 0-9 as a word in the app's language ("seven", "เจ็ด").
+String lockNumberWord(AppLocalizations t, int n) => t.lockNumbers.split(',')[n].trim();
+
+class _LockDialog extends StatefulWidget {
+  const _LockDialog({required this.a, required this.b});
+
+  final int a;
+  final int b;
+
+  @override
+  State<_LockDialog> createState() => _LockDialogState();
+}
+
+class _LockDialogState extends State<_LockDialog> {
+  final _answer = TextEditingController();
+
+  @override
+  void dispose() {
+    _answer.dispose();
+    super.dispose();
+  }
+
+  void _check() => Navigator.of(context).pop(int.tryParse(_answer.text.trim()) == widget.a * widget.b);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    return AlertDialog(
+      // Scrolls on a small phone with big text (200%) and the keyboard open.
+      scrollable: true,
+      title: Text(t.lockTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            t.lockQuestion(lockNumberWord(t, widget.a), lockNumberWord(t, widget.b)),
+            key: const ValueKey('lock-question'),
+            style: const TextStyle(fontSize: 22),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const ValueKey('lock-answer'),
+            controller: _answer,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _check(),
+            style: const TextStyle(fontSize: 22),
+            decoration: InputDecoration(labelText: t.lockAnswerLabel),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('lock-cancel'),
+          style: TextButton.styleFrom(minimumSize: const Size(64, 48)),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(t.cancel),
+        ),
+        TextButton(
+          key: const ValueKey('lock-ok'),
+          style: TextButton.styleFrom(minimumSize: const Size(64, 48)),
+          onPressed: _check,
+          child: Text(t.lockOk),
+        ),
+      ],
+    );
+  }
 }
 
 /// The grown-up button (ST-1): hold it for 3 seconds, then answer a sum.

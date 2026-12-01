@@ -85,7 +85,7 @@ const classicParts = {
 };
 
 /// Starts the app like a fresh install (unless [prefs] is given), with the
-/// full version unless [full] is false. The grown-up sum is always 3 + 4.
+/// full version unless [full] is false. The grown-up question is always 3 times 4.
 Future<({RecordingSpeaker speaker, SharedPreferences prefs, SilentSoundPlayer sounds})> startApp(
   WidgetTester tester, {
   String lang = 'en',
@@ -216,14 +216,20 @@ Future<void> backToMenu(WidgetTester tester) => tapVisible(tester, find.byKey(co
 
 Finder lockOn(String door) => find.byKey(ValueKey('lock-$door'));
 
-/// Hold the grown-up button for 3 seconds and answer 3 + 4.
-Future<void> openGrownUps(WidgetTester tester, {int answer = 7}) async {
+/// Type an answer to the grown-up question and press OK (tests ask 3 times 4 = 12).
+Future<void> answerLock(WidgetTester tester, int answer) async {
+  await tester.enterText(find.byKey(const ValueKey('lock-answer')), '$answer');
+  await tester.pumpAndSettle();
+  await tapVisible(tester, find.byKey(const ValueKey('lock-ok')));
+}
+
+/// Hold the grown-up button for 3 seconds and answer 3 times 4.
+Future<void> openGrownUps(WidgetTester tester, {int answer = 12}) async {
   final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('grown-up'))));
   await tester.pump(const Duration(milliseconds: 3100));
   await hold.up();
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(ValueKey('sum-$answer')));
-  await tester.pumpAndSettle();
+  await answerLock(tester, answer);
 }
 
 Future<void> closeGrownUps(WidgetTester tester) async {

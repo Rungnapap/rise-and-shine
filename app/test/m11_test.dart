@@ -137,8 +137,8 @@ void main() {
       await tapVisible(tester, find.byKey(const ValueKey('theme-kindness')));
       expect(find.byKey(const ValueKey('stop-think')), findsNothing);
       // Locked: the grown-up check comes up; a child closes it with a wrong sum.
-      expect(find.text('What is 3 + 4?'), findsOneWidget);
-      await tapVisible(tester, find.byKey(const ValueKey('sum-8')));
+      expect(find.text('What is three times four?'), findsOneWidget);
+      await answerLock(tester, 13);
       await tapVisible(tester, find.byKey(const ValueKey('theme-sharing')));
       await tapVisible(tester, find.byKey(const ValueKey('story-start')));
       for (final n in freeStories) {

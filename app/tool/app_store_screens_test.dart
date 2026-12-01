@@ -235,13 +235,15 @@ void main() {
       await _tap(tester, find.byKey(const ValueKey('door-stories')));
       await shot('6-stories');
 
-      // The grown-up area (hold 3 seconds, answer 3 + 4): each child's level, then the options.
+      // The grown-up area (hold 3 seconds, answer 3 times 4): each child's level, then the options.
       await _home(tester);
       final hold = await tester.startGesture(tester.getCenter(find.byKey(const ValueKey('grown-up'))));
       await tester.pump(const Duration(milliseconds: 3100));
       await hold.up();
       await _settle(tester);
-      await _tap(tester, find.byKey(const ValueKey('sum-7')));
+      await tester.enterText(find.byKey(const ValueKey('lock-answer')), '12');
+      await _settle(tester);
+      await _tap(tester, find.byKey(const ValueKey('lock-ok')));
       await _top(tester, find.text('Level 1: Match'));
       await shot('7-levels');
       await _top(tester, find.text('Read words aloud'));

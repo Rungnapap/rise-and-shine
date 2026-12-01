@@ -245,9 +245,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get lockTitle => 'สำหรับผู้ใหญ่เท่านั้น';
 
   @override
-  String lockQuestion(int a, int b) {
-    return '$a + $b เท่ากับเท่าไร';
+  String lockQuestion(String a, String b) {
+    return '$a คูณ $b เท่ากับเท่าไร';
   }
+
+  @override
+  String get lockNumbers => 'ศูนย์,หนึ่ง,สอง,สาม,สี่,ห้า,หก,เจ็ด,แปด,เก้า';
+
+  @override
+  String get lockAnswerLabel => 'พิมพ์คำตอบ';
+
+  @override
+  String get lockOk => 'ตกลง';
 
   @override
   String get lockedHint => 'มีในเวอร์ชันเต็ม';

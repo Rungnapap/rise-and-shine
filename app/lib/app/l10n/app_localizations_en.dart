@@ -245,9 +245,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockTitle => 'Grown-ups only';
 
   @override
-  String lockQuestion(int a, int b) {
-    return 'What is $a + $b?';
+  String lockQuestion(String a, String b) {
+    return 'What is $a times $b?';
   }
+
+  @override
+  String get lockNumbers => 'zero,one,two,three,four,five,six,seven,eight,nine';
+
+  @override
+  String get lockAnswerLabel => 'Type the answer';
+
+  @override
+  String get lockOk => 'OK';
 
   @override
   String get lockedHint => 'In the full version';

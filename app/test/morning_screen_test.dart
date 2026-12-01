@@ -247,7 +247,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 3100));
       await hold.up();
       await frames();
-      await tester.tap(find.byKey(const ValueKey('sum-7')));
+      await tester.enterText(find.byKey(const ValueKey('lock-answer')), '12');
+      await frames();
+      await tester.tap(find.byKey(const ValueKey('lock-ok')));
       await frames();
       await tester.ensureVisible(find.text('Calm mode: Sunny stays still'));
       await frames();

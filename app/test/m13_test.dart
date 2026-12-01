@@ -51,7 +51,7 @@ void main() {
       await tester.tap(button());
       await tester.pump();
       expect(find.text('Hold for 3 seconds'), findsOneWidget);
-      expect(find.text('What is 3 + 4?'), findsNothing);
+      expect(find.text('What is three times four?'), findsNothing);
       expect(app.speaker.said.length, said, reason: 'the hint is not spoken');
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('Grown-ups'), findsOneWidget, reason: 'the hint goes away again');
@@ -70,7 +70,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 900));
       await hold.up();
       await tester.pumpAndSettle();
-      expect(find.text('What is 3 + 4?'), findsOneWidget);
+      expect(find.text('What is three times four?'), findsOneWidget);
     });
 
     testWidgets('sliding the finger away starts again', (tester) async {
@@ -81,7 +81,7 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
       await hold.up();
       await tester.pumpAndSettle();
-      expect(find.text('What is 3 + 4?'), findsNothing);
+      expect(find.text('What is three times four?'), findsNothing);
     });
 
     testWidgets('the button is big and says "Grown-ups"', (tester) async {
@@ -124,17 +124,17 @@ void main() {
       expect(lockOn('learning'), findsNothing, reason: 'Counting is free');
       await tapVisible(tester, find.byKey(const ValueKey('door-myDay')));
       expect(app.speaker.said.last.$1, 'Ask a grown-up');
-      await tapVisible(tester, find.byKey(const ValueKey('sum-7')));
+      await answerLock(tester, 12);
       expect(find.byKey(const ValueKey('unavailable')), findsOneWidget, reason: 'the Full version page');
     });
 
     testWidgets('"Full version" in the corner: a wrong sum keeps children out', (tester) async {
       await startApp(tester, full: false, menu: true);
       await tapVisible(tester, find.byKey(const ValueKey('menu-full')));
-      await tapVisible(tester, find.byKey(const ValueKey('sum-8')));
+      await answerLock(tester, 13);
       expect(find.byKey(const ValueKey('unavailable')), findsNothing);
       await tapVisible(tester, find.byKey(const ValueKey('menu-full')));
-      await tapVisible(tester, find.byKey(const ValueKey('sum-7')));
+      await answerLock(tester, 12);
       expect(find.byKey(const ValueKey('unavailable')), findsOneWidget);
     });
 
