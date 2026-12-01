@@ -119,7 +119,9 @@ the owner's **iPhone 13**.
   13 (right answer opens the settings, wrong answer closes the box). Google Sites privacy page updated and
   published (new date, Apple App Store, typed question). **Reply sent to Apple 20:34**, answering their 4
   questions (analytics, advertising, sharing, other data use: all no / on device only) plus the gate and
-  the privacy link. Still to do: attach build 4 to version 1.0, then "Update Review".
+  the privacy link. Build 4 attached to version 1.0 (build 3 removed) and saved; the owner reports
+  pressing "Update Review" (resubmitted). Privacy page check: public page shows the new text.
+  Waiting for Apple (usually 1-2 days). Small Business Program (15%) still to join.
 
 ## Steps
 
