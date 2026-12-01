@@ -106,7 +106,7 @@ Sunny moves at moments, not all the time, so the child can concentrate. A profes
 
 | ID | Feature | What it does |
 |---|---|---|
-| ST-1 | Grown-up lock | A simple adult check (for example, hold a button for 3 seconds and answer a sum) |
+| ST-1 | Grown-up lock | Hold a button for 3 seconds, then type the answer to a multiplication written in words ("What is seven times six?", 3–9 each); no answers to pick from (Apple Guideline 1.3, 2026-12-01) |
 | ST-2 | Choose parts and order | Turn parts on or off, change the order |
 | ST-3 | Language | Thai or English (Swedish later), for words on screen and spoken words |
 | ST-4 | Sound and voice | Voice on/off, speed, sound effects on/off. **Child-like voice** (the tablet voice raised in pitch) is on by default, owner's request 2026-11-22; a real recorded child's voice is planned before launch (needs written parental permission if the child is not the owner's) |

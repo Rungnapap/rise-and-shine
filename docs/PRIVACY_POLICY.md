@@ -6,7 +6,7 @@ The web page version (Thai and English) is `docs/store/privacy.html`. Change bot
 > children's privacy law COPPA). Not legal advice.** Have it checked (Thai PDPA, EU GDPR, US COPPA,
 > Google Play Families policy) before publishing. Filled in 2026-11-23 (owner: name "RPro IT" only).
 
-**Last updated:** 23 November 2026
+**Last updated:** 1 December 2026
 
 LEM Rise & Shine Morning ("the app") is made by RPro IT, Sweden ("we").
 Contact: rproit.apps@gmail.com.
@@ -14,7 +14,7 @@ Contact: rproit.apps@gmail.com.
 ## The short version
 
 - **We collect nothing.** The app has no account, no sign-in, no ads, no analytics and no tracking.
-- **Everything stays on the tablet.** The app uses the internet only to talk to Google Play when a
+- **Everything stays on the device.** The app uses the internet only to talk to Google Play or the Apple App Store when a
   grown-up buys the full version, or to check an earlier purchase.
 - **Children can use it safely.** No child's name, voice, picture or answer ever leaves the device.
 
@@ -40,23 +40,23 @@ the grown-up area ("Remove this child"). Everything is deleted when the app is u
 
 Most English sentences are played from voice recordings that are part of the app itself. Other words
 are read aloud using the text-to-speech engine that is already installed on the device
-(for example Google's speech engine). The app gives it the words to say on the device; the app itself
+(for example Google's speech engine on Android, or the iPhone's own voice). The app gives it the words to say on the device; the app itself
 sends nothing over the internet. The speech engine is made by another company and has its own privacy
 terms.
 
 ## Buying the full version
 
-Payments are handled entirely by Google Play. We never see card details or who bought. Google tells
-the app only whether the full version was bought on this Google account. When the app starts without
-the full version, it asks Google Play once whether it was bought before (for example on a new tablet);
-without internet it simply skips this. No other payment service is used. Google's privacy policy
-applies to the payment.
+Payments are handled entirely by Google Play (on Android) or the Apple App Store (on iPhone and iPad).
+We never see card details or who bought. The store tells the app only whether the full version was
+bought on this Google account or Apple ID. When the app starts without the full version, it asks the
+store once whether it was bought before (for example on a new tablet); without internet it simply skips
+this. No other payment service is used. Google's or Apple's privacy policy applies to the payment.
 
 ## Children
 
 The app is made for children together with their teachers and parents. It does not collect personal
 information from children. Settings and purchases are behind a grown-up lock (hold for 3 seconds, then
-answer a sum).
+answer a multiplication question by typing the answer).
 
 ## Your rights
 

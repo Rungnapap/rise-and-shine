@@ -107,6 +107,14 @@ the owner's **iPhone 13**.
   purchase "Full version". Apple: review up to 48 hours, e-mail when done; release automatically after
   approval. **Still to do:** join the App Store Small Business Program (15% instead of 30%);
   optional App Store header picture; mainland China later if wanted.
+- **2026-12-01: REJECTED** (Guideline 2.1.0 App Completeness): Apple's automated Kids Category message asks
+  for details on how the app follows Guideline 1.3 (questions to answer in App Store Connect). Before
+  replying: the grown-up check was too easy (one-digit sum, 3 answers to pick: a guessing child got in 1
+  time in 3). **Now:** hold 3 seconds, then **type** the answer to a multiplication written in words
+  ("What is seven times six?", Thai too), no answers to pick. Privacy policy now names the Apple App
+  Store too (docs/PRIVACY_POLICY.md and docs/store/privacy.html; **the owner copies it to the Google
+  Sites page**). Next: build 4 on Codemagic, owner tests it on the iPhone 13, attach build 4 to version
+  1.0, reply to Apple's questions, then "Resubmit to App Review".
 
 ## Steps
 
