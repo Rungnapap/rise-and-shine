@@ -115,6 +115,11 @@ the owner's **iPhone 13**.
   Store too (docs/PRIVACY_POLICY.md and docs/store/privacy.html; **the owner copies it to the Google
   Sites page**). Next: build 4 on Codemagic, owner tests it on the iPhone 13, attach build 4 to version
   1.0, reply to Apple's questions, then "Resubmit to App Review".
+- 2026-12-01 evening: **build 4** built on Codemagic (commit be65bc5) and tested by the owner on the iPhone
+  13 (right answer opens the settings, wrong answer closes the box). Google Sites privacy page updated and
+  published (new date, Apple App Store, typed question). **Reply sent to Apple 20:34**, answering their 4
+  questions (analytics, advertising, sharing, other data use: all no / on device only) plus the gate and
+  the privacy link. Still to do: attach build 4 to version 1.0, then "Update Review".
 
 ## Steps
 
